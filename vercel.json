@@ -1,6 +1,11 @@
 {
   "version": 2,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/crm", "destination": "https://smartsbookings.com/admin/crm", "permanent": true },
+    { "source": "/crm/", "destination": "https://smartsbookings.com/admin/crm", "permanent": true },
+    { "source": "/crm.html", "destination": "https://smartsbookings.com/admin/crm", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/villa-claudia", "destination": "/villa-claudia.html" },
     { "source": "/foglio-lavori", "destination": "/foglio-lavori.html" },
@@ -8,7 +13,6 @@
     { "source": "/preventivo-tipo", "destination": "/preventivo-tipo.html" },
     { "source": "/stato-cantiere", "destination": "/stato-cantiere.html" },
     { "source": "/blog", "destination": "/blog.html" },
-    { "source": "/crm", "destination": "/crm.html" },
     { "source": "/partner", "destination": "/partner-architetti-agenzie-property-manager-toscana.html" },
     { "source": "/partner-architetti-agenzie-property-manager-toscana", "destination": "/partner-architetti-agenzie-property-manager-toscana.html" },
     { "source": "/kit-commerciale", "destination": "/kit-commerciale.html" },
@@ -41,7 +45,7 @@
         { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://wa.me mailto:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.supabase.co https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://aherreras.app.n8n.cloud https://aunnoivzjeiyiczsxzbp.supabase.co wss://aunnoivzjeiyiczsxzbp.supabase.co https://palazzobluearroyo.it https://palazzina-holding-blue-arroyo.vercel.app https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com http://localhost:3001; worker-src 'self' blob:;"
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self' https://wa.me mailto:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.supabase.co https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://aherreras.app.n8n.cloud https://aunnoivzjeiyiczsxzbp.supabase.co wss://aunnoivzjeiyiczsxzbp.supabase.co https://palazzobluearroyo.it https://palazzina-holding-blue-arroyo.vercel.app https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; worker-src 'self' blob:;"
         }
       ]
     },
@@ -55,7 +59,7 @@
       ]
     },
     {
-      "source": "/(crm|crm\\.html|kit-commerciale|kit-commerciale\\.html|stato-cantiere|stato-cantiere\\.html|styleguide|styleguide\\.html)",
+      "source": "/(kit-commerciale|kit-commerciale\\.html|stato-cantiere|stato-cantiere\\.html|styleguide|styleguide\\.html)",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]

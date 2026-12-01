@@ -38,11 +38,10 @@ const DESKTOP_ROUTES = [
   '/stato-cantiere.html',
   '/blog.html',
   '/partner-architetti-agenzie-property-manager-toscana.html',
-  '/tuscany-renovation-contractor.html',
-  '/crm.html?demo=1'
+  '/tuscany-renovation-contractor.html'
 ];
 
-// Tutte le 26 pagine pubbliche e interne (IT + EN) + i 5 ruoli interni + CRM + i livelli della Cipolla
+// Tutte le pagine pubbliche e interne (IT + EN) + i 5 ruoli interni + i livelli della Cipolla
 const ROUTES_ALL = [
   { url: '/index.html', name: 'index-it', fullMatrix: true, hasMenu: true },
   { url: '/tuscany-renovation-contractor.html', name: 'index-en', fullMatrix: true, hasMenu: true },
@@ -73,8 +72,7 @@ const ROUTES_ALL = [
   { url: '/ristrutturazione-casale-toscano.html', name: 'seo-casale-toscano', fullMatrix: true },
   { url: '/ristrutturazione-toscana.html', name: 'seo-ristrutturazione-toscana', fullMatrix: true },
   { url: '/student-housing-pbsa-firenze-pisa.html', name: 'seo-student-housing', fullMatrix: true },
-  { url: '/sviluppo-immobili-short-medium-term-firenze.html', name: 'seo-sviluppo-firenze', fullMatrix: true },
-  { url: '/crm.html?demo=1', name: 'crm-demo', fullMatrix: true }
+  { url: '/sviluppo-immobili-short-medium-term-firenze.html', name: 'seo-sviluppo-firenze', fullMatrix: true }
 ];
 
 function startStaticServer(rootDir) {
@@ -137,7 +135,7 @@ function startStaticServer(rootDir) {
 }
 
 function runStaticCodeAudit() {
-  const htmlFiles = fs.readdirSync(ROOT_DIR).filter(f => f.endsWith('.html') && f !== 'crm.html');
+  const htmlFiles = fs.readdirSync(ROOT_DIR).filter(f => f.endsWith('.html'));
   const cssFiles = fs.readdirSync(ROOT_DIR).filter(f => f.endsWith('.css'));
   const violations = [];
 

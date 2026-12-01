@@ -21,7 +21,7 @@ function fail(scope, msg) {
 }
 
 const htmlFiles = fs.readdirSync(ROOT).filter(f => f.endsWith('.html')).sort();
-const toscanHtmlFiles = htmlFiles.filter(f => f !== 'crm.html');
+const toscanHtmlFiles = htmlFiles;
 const cssFiles = fs.readdirSync(ROOT).filter(f => f.endsWith('.css')).sort();
 
 // 1. Verifica HTML Toscan (Brand, Regola Zero, Flow 2026, Sicurezza DOM, Assets)
@@ -107,32 +107,11 @@ if (!indexRaw.includes('07480210488') || !indexRaw.includes('Via Matteo Palmieri
   fail('index.html', 'Dati societari ufficiali BLUEARROYO S.R.L. assenti');
 }
 
-// 2. Verifica crm.html separatamente (parita CRM PBA preservata, ma controlli noindex, zero emoji Flow 2026, zero Agnolo/Corridoni/localhost:3000 e zero segreti privati)
+// 2. Verifica assenza crm.html pubblico (deve redirigere verso https://smartsbookings.com/admin/crm)
 const crmPath = path.join(ROOT, 'crm.html');
+checksRun++;
 if (fs.existsSync(crmPath)) {
-  checksRun++;
-  const crmRaw = fs.readFileSync(crmPath, 'utf8');
-  if (!/noindex,\s*nofollow/i.test(crmRaw)) {
-    fail('crm.html', 'crm.html deve mantenere meta robots noindex, nofollow');
-  }
-  if (/service_role|BEGIN [A-Z ]*PRIVATE KEY/i.test(crmRaw)) {
-    fail('crm.html', 'Trovata chiave privata/service_role vietata in crm.html');
-  }
-  const crmEmojis = crmRaw.match(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2B50\u23F3\u23F1]/gu);
-  if (crmEmojis) {
-    fail('crm.html', `Trovate emoji Unicode vietate da Flow 2026 (${crmEmojis.slice(0, 5).join(' ')})`);
-  }
-  if (/Via dell['’]?Agnolo|Corridoni/i.test(crmRaw)) {
-    fail('crm.html', 'Trovato indirizzo operativo interno vietato su sito web (Via dell\'Agnolo / Corridoni)');
-  }
-  if (/localhost:3000/i.test(crmRaw)) {
-    fail('crm.html', 'Trovato endpoint locale obsoleto localhost:3000 (ufficiale Holding: 3001)');
-  }
-  for (const rel of ['src/brand/tokens.css', 'src/brand/logo-drop.svg', 'src/brand/brand-components.js']) {
-    if (!fs.existsSync(path.join(ROOT, rel))) {
-      fail('crm.html', `Dipendenza CRM mancante su disco: ${rel}`);
-    }
-  }
+  fail('crm.html', 'crm.html deve essere rimosso dal deploy pubblico (redirect obbligatorio verso https://smartsbookings.com/admin/crm)');
 }
 
 // Verifica assenza localhost:3000 e indirizzi operativi vietati su tutti gli HTML Toscan
@@ -188,9 +167,24 @@ try {
       fail('vercel.json', `Rewrite ${rw.source} punta a file inesistente: ${dest}`);
     }
   }
+  const redirects = vc.redirects || [];
+  for (const crmSrc of ['/crm', '/crm.html']) {
+    const hasCrmRedirect = redirects.some(rd =>
+      rd.source === crmSrc &&
+      rd.destination === 'https://smartsbookings.com/admin/crm' &&
+      (rd.permanent === true || rd.statusCode === 308 || rd.statusCode === 307)
+    );
+    if (!hasCrmRedirect) {
+      fail('vercel.json', `Manca redirect 308/307 da ${crmSrc} verso https://smartsbookings.com/admin/crm`);
+    }
+  }
   const allHeaders = (vc.headers || []).flatMap(h => h.headers || []).map(x => x.key.toLowerCase());
   for (const reqHdr of ['content-security-policy', 'x-frame-options', 'x-content-type-options', 'referrer-policy', 'permissions-policy']) {
     if (!allHeaders.includes(reqHdr)) fail('vercel.json', `Header di sicurezza mancante: ${reqHdr}`);
+  }
+  const cspHeader = (vc.headers || []).flatMap(h => h.headers || []).find(x => x.key.toLowerCase() === 'content-security-policy');
+  if (cspHeader && /http:\/\/localhost/i.test(cspHeader.value || '')) {
+    fail('vercel.json', 'CSP di produzione non deve contenere endpoint http://localhost');
   }
   const hasVercelNoindex = (vc.headers || []).some(rule =>
     (rule.has || []).some(cond => cond.type === 'host' && String(cond.value || '').includes('vercel\\.app')) &&
@@ -234,6 +228,8 @@ const secretPatterns = [
   /\bsbp_[a-f0-9]{20,}\b/i,
   /\bsk-[A-Za-z0-9_-]{20,}\b/,
   /\bghp_[A-Za-z0-9]{20,}\b/,
+  /\beyJhbGciOi[A-Za-z0-9._-]{20,}\b/,
+  /\bSB_KEY\b/,
   /service_role/i
 ];
 for (const f of fs.readdirSync(ROOT)) {
