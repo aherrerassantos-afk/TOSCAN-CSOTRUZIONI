@@ -107,7 +107,7 @@ if (!indexRaw.includes('07480210488') || !indexRaw.includes('Via Matteo Palmieri
   fail('index.html', 'Dati societari ufficiali BLUEARROYO S.R.L. assenti');
 }
 
-// 2. Verifica crm.html separatamente (parita CRM PBA preservata, ma controlli noindex e zero segreti privati)
+// 2. Verifica crm.html separatamente (parita CRM PBA preservata, ma controlli noindex, zero emoji Flow 2026, zero Agnolo/Corridoni/localhost:3000 e zero segreti privati)
 const crmPath = path.join(ROOT, 'crm.html');
 if (fs.existsSync(crmPath)) {
   checksRun++;
@@ -118,10 +118,32 @@ if (fs.existsSync(crmPath)) {
   if (/service_role|BEGIN [A-Z ]*PRIVATE KEY/i.test(crmRaw)) {
     fail('crm.html', 'Trovata chiave privata/service_role vietata in crm.html');
   }
+  const crmEmojis = crmRaw.match(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2B50\u23F3\u23F1]/gu);
+  if (crmEmojis) {
+    fail('crm.html', `Trovate emoji Unicode vietate da Flow 2026 (${crmEmojis.slice(0, 5).join(' ')})`);
+  }
+  if (/Via dell['’]?Agnolo|Corridoni/i.test(crmRaw)) {
+    fail('crm.html', 'Trovato indirizzo operativo interno vietato su sito web (Via dell\'Agnolo / Corridoni)');
+  }
+  if (/localhost:3000/i.test(crmRaw)) {
+    fail('crm.html', 'Trovato endpoint locale obsoleto localhost:3000 (ufficiale Holding: 3001)');
+  }
   for (const rel of ['src/brand/tokens.css', 'src/brand/logo-drop.svg', 'src/brand/brand-components.js']) {
     if (!fs.existsSync(path.join(ROOT, rel))) {
       fail('crm.html', `Dipendenza CRM mancante su disco: ${rel}`);
     }
+  }
+}
+
+// Verifica assenza localhost:3000 e indirizzi operativi vietati su tutti gli HTML Toscan
+for (const file of toscanHtmlFiles) {
+  const raw = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  checksRun++;
+  if (/localhost:3000/i.test(raw)) {
+    fail(file, 'Trovato endpoint locale obsoleto localhost:3000 (ufficiale Holding: 3001)');
+  }
+  if (/Via dell['’]?Agnolo|Corridoni/i.test(raw)) {
+    fail(file, 'Trovato indirizzo operativo interno vietato su sito web (Via dell\'Agnolo / Corridoni)');
   }
 }
 

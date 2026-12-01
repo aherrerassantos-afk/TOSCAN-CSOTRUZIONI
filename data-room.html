@@ -741,11 +741,13 @@
             localStorage.setItem('tc_contratto_feq_archiviato_v1', JSON.stringify(payload));
           } catch (e) {}
 
-          fetch('http://localhost:3000/api/amministrazione/company-input', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          }).catch(function(){});
+          if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            fetch('http://localhost:3001/api/amministrazione/company-input', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            }).catch(function(){});
+          }
 
           if (feqFeedback) {
             feqFeedback.style.display = 'block';

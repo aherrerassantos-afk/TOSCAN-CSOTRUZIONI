@@ -1682,8 +1682,7 @@
     <div class="sb-sidebar-footer">
       BLUE ARROYO S.R.L.<br>
       Ufficio: Via Matteo Palmieri 20R · Firenze<br>
-      Magazzino: Via dell'Agnolo 72R · Firenze<br>
-      P.IVA 07480210488 · SDI M5UXCR1
+            P.IVA 07480210488 · SDI M5UXCR1
     </div>
   </aside>
 
@@ -1730,16 +1729,16 @@
           <span class="crm-suite-badge">Super Admin Suite · Blue Arroyo</span>
         </div>
         <p class="crm-hero-desc">
-          Dall'<strong>indagine e scouting</strong> dell'immobile in ZTL fino alla <strong>cold call</strong>, al <strong>sopralluogo</strong> e alla <strong>firma del contratto</strong> per il <strong>Turnover Certificato 5★</strong> con <strong>Forniture a Ricarica Continua</strong> incluse a €0.
+          Dall'<strong>indagine e scouting</strong> dell'immobile in ZTL fino alla <strong>cold call</strong>, al <strong>sopralluogo</strong> e alla <strong>firma del contratto</strong> per il <strong>Turnover Certificato 5 Stelle</strong> con <strong>Forniture a Ricarica Continua</strong> incluse a €0.
         </p>
       </div>
 
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0;max-width:100%;">
         <button type="button" class="btn-secondary-large" id="btnToggleCrmGrowthHub" onclick="toggleCrmGrowthHub()" style="min-height:48px;border-color:var(--brand-gold);color:var(--brand-navy);">
-          <span>📊 Hub Crescita (#19 · #20 · #98)</span>
+          <span>Hub Crescita (#19 · #20 · #98)</span>
         </button>
         <a href="/checklist" class="btn-secondary-large" style="min-height:48px;text-decoration:none;">
-          <span>📋 Checklist 102</span>
+          <span>Checklist 102</span>
         </a>
         <button type="button" class="btn-primary-large" onclick="openNewProspectModal()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -1748,10 +1747,10 @@
       </div>
     </section>
 
-    <!-- ── 📊 HUB CRESCITA COMMERCIALE: FUNNEL KPI REALI (#20) · TARGET PM FIRENZE (#19) · RECENSIONI & CASE STUDY (#98) ── -->
+    <!-- ── HUB CRESCITA COMMERCIALE: FUNNEL KPI REALI (#20) · TARGET PM FIRENZE (#19) · RECENSIONI & CASE STUDY (#98) ── -->
     <section id="crmGrowthHubSection" aria-label="Hub Crescita Commerciale, Funnel KPI Reali, Target PM Firenze e Case Study" style="display:none;margin-bottom:20px;width:100%;max-width:100%;box-sizing:border-box;"></section>
 
-    <!-- ── 🤖 SCHEDA ARM (AUTO-RIEMPIMENTO INFORMAZIONI PER IL COMMERCIALE) & CONSOLE FOLLOW-BACK (PROSPECT → CLIENTE) ── -->
+    <!-- ── SCHEDA ARM (AUTO-RIEMPIMENTO INFORMAZIONI PER IL COMMERCIALE) & CONSOLE FOLLOW-BACK (PROSPECT → CLIENTE) ── -->
     <section id="armConsoleSection" aria-label="Scheda ARM Auto-Riempimento Informazioni per il Commerciale e Console Follow-Back" style="margin-bottom:20px;"></section>
 
     <!-- ── METRICHE KPI & PERFORMANCE PIPELINE (5 Card Identiche a SB) ── -->
@@ -1869,7 +1868,7 @@
           placeholder="Cerca referente, alloggio, telefono, via, zona, note indagine..."
           oninput="onSearchChange(this.value)"
         >
-        <button type="button" id="crmSearchClearBtn" class="crm-search-clear" style="display:none;" onclick="onSearchChange('')" aria-label="Pulisci ricerca">✕</button>
+        <button type="button" id="crmSearchClearBtn" class="crm-search-clear" style="display:none;" onclick="onSearchChange('')" aria-label="Pulisci ricerca">×</button>
       </div>
 
       <div class="crm-filters-group">
@@ -1881,7 +1880,7 @@
           </button>
           <div class="crm-dd-menu">
             <div class="crm-dd-header">Canale Origine</div>
-            <button type="button" class="crm-dd-item selected" data-val="ALL" onclick="selectBrandFromDd('ALL', 'Tutti i Canali')"><span>Tutti i Canali</span><span>✓</span></button>
+            <button type="button" class="crm-dd-item selected" data-val="ALL" onclick="selectBrandFromDd('ALL', 'Tutti i Canali')"><span>Tutti i Canali</span><span>OK</span></button>
             <button type="button" class="crm-dd-item" data-val="PALAZZO_BLUE_ARROYO" onclick="selectBrandFromDd('PALAZZO_BLUE_ARROYO', 'Preventivi PBA')"><span>Preventivi PBA (palazzobluearroyo.it)</span><span></span></button>
             <button type="button" class="crm-dd-item" data-val="IT_ASSISTANCE" onclick="selectBrandFromDd('IT_ASSISTANCE', 'IT Assistance')"><span>IT Assistance (itadreamteam.com)</span><span></span></button>
             <button type="button" class="crm-dd-item" data-val="SMARTSBOOKINGS" onclick="selectBrandFromDd('SMARTSBOOKINGS', 'SmartsBookings')"><span>SmartsBookings (smartsbookings.com)</span><span></span></button>
@@ -1899,7 +1898,7 @@
           </button>
           <div class="crm-dd-menu" id="ddMenuCity">
             <div class="crm-dd-header">Città &amp; Presidio</div>
-            <button type="button" class="crm-dd-item selected" data-val="ALL" onclick="selectCityFilter('ALL', 'Tutte le Città')"><span>Tutte le Città</span><span>✓</span></button>
+            <button type="button" class="crm-dd-item selected" data-val="ALL" onclick="selectCityFilter('ALL', 'Tutte le Città')"><span>Tutte le Città</span><span>OK</span></button>
             <button type="button" class="crm-dd-item" data-val="Firenze" onclick="selectCityFilter('Firenze', 'Firenze')"><span>Firenze (Centro ZTL)</span><span></span></button>
           </div>
         </div>
@@ -1912,7 +1911,7 @@
           </button>
           <div class="crm-dd-menu">
             <div class="crm-dd-header">Priorità Commerciale</div>
-            <button type="button" class="crm-dd-item selected" data-val="ALL" onclick="selectPriorityFilter('ALL', 'Tutte le Priorità')"><span>Tutte le Priorità</span><span>✓</span></button>
+            <button type="button" class="crm-dd-item selected" data-val="ALL" onclick="selectPriorityFilter('ALL', 'Tutte le Priorità')"><span>Tutte le Priorità</span><span>OK</span></button>
             <button type="button" class="crm-dd-item" data-val="HOT" onclick="selectPriorityFilter('HOT', 'Caldo (Hot)')"><span>Caldo (Hot)</span><span></span></button>
             <button type="button" class="crm-dd-item" data-val="HIGH" onclick="selectPriorityFilter('HIGH', 'Alta')"><span>Alta</span><span></span></button>
             <button type="button" class="crm-dd-item" data-val="MEDIUM" onclick="selectPriorityFilter('MEDIUM', 'Media')"><span>Media</span><span></span></button>
@@ -2019,7 +2018,7 @@
           </div>
           <p id="detailModalSubtitle" style="font-size:0.76rem;color:#CBD5E1;margin-top:4px;"></p>
         </div>
-        <button type="button" class="crm-modal-close" onclick="closeProspectDetailModal()" aria-label="Chiudi scheda">✕</button>
+        <button type="button" class="crm-modal-close" onclick="closeProspectDetailModal()" aria-label="Chiudi scheda">×</button>
       </div>
 
       <!-- Stepper Fase Pipeline Interattivo (1-Click Advance) -->
@@ -2237,7 +2236,7 @@
           </h2>
           <p style="font-size:0.7rem;color:#CBD5E1;margin-top:2px;">3 Punti Chiave + Note Essenziali (Zero Attrito)</p>
         </div>
-        <button type="button" class="crm-modal-close" onclick="closeNewProspectModal()" aria-label="Chiudi">✕</button>
+        <button type="button" class="crm-modal-close" onclick="closeNewProspectModal()" aria-label="Chiudi">×</button>
       </div>
 
       <form onsubmit="event.preventDefault(); submitCreateProspect();" class="crm-modal-body" style="display:flex;flex-direction:column;gap:14px;">
@@ -2378,9 +2377,9 @@
         <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:14px;padding:14px;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
             <label class="crm-label" for="npNotes" style="color:#78350F;margin:0;">Note Essenziali (Solo il 20% più importante)</label>
-            <span style="font-size:0.66rem;color:#92400E;font-weight:600;">Decisore · Biancheria 90°C · Magazzino Via dell'Agnolo 72R · Orari</span>
+            <span style="font-size:0.66rem;color:#92400E;font-weight:600;">Decisore · Biancheria 90°C · Orari</span>
           </div>
-          <textarea id="npNotes" class="crm-textarea" style="min-height:60px;border-color:#FCD34D;" placeholder="Scrivi solo le note essenziali: chi decide, fornitura biancheria Grand Hotel richiesta, logistica Magazzino Via dell'Agnolo 72R, accordi tariffa turnover..."></textarea>
+          <textarea id="npNotes" class="crm-textarea" style="min-height:60px;border-color:#FCD34D;" placeholder="Scrivi solo le note essenziali: chi decide, fornitura biancheria Grand Hotel richiesta, accordi tariffa turnover..."></textarea>
         </div>
 
         <!-- Opzioni Secondarie Collassabili -->
@@ -2398,8 +2397,8 @@
             <div>
               <label class="crm-label" for="npHubZtl">Sede &amp; Magazzino ZTL Firenze</label>
               <select id="npHubZtl" class="crm-select">
-                <option value="Ufficio Via Matteo Palmieri 20R · Magazzino Via dell'Agnolo 72R (Santa Croce)">Ufficio Palmieri 20R · Magazzino Via dell'Agnolo 72R (Santa Croce)</option>
-                <option value="Magazzino Operativo · Via dell'Agnolo 72R (Santa Croce, Firenze)">Magazzino Operativo · Via dell'Agnolo 72R (Santa Croce)</option>
+                <option value="Ufficio Via Matteo Palmieri 20R">Ufficio Palmieri 20R</option>
+                <option value="Logistica Operativa Firenze Centro">Logistica Operativa Firenze Centro</option>
                 <option value="Ufficio & Front Desk · Via Matteo Palmieri 20R (Santa Croce, Firenze)">Ufficio &amp; Front Desk · Via Matteo Palmieri 20R (Santa Croce)</option>
               </select>
             </div>
@@ -2519,7 +2518,7 @@
         key: 'NEGOTIATION',
         label: 'Negoziazione & Accordi',
         shortLabel: 'Negoziazione & Accordi',
-        description: 'Accordi su tariffe turnover, divano letto e Magazzino Via dell\'Agnolo 72R',
+        description: 'Accordi su tariffe turnover e divano letto',
         colClass: 'col-NEGOTIATION'
       },
       {
@@ -2560,8 +2559,8 @@
 
     const PACK_LABELS = {
       PACK_1_BASE: 'Pack 1 Base Operativo',
-      PACK_2_STANDARD: '⚠️ Pack 2 Storico (SmartsBookings)',
-      PACK_3_PRIORITARIO: '⚠️ Pack 3 Storico (Itassistance)',
+      PACK_2_STANDARD: 'Pack 2 Storico (SmartsBookings)',
+      PACK_3_PRIORITARIO: 'Pack 3 Storico (Itassistance)',
       OPTION_3: 'Pack 1 Base Operativo + Sinergia Gruppo',
       OPTION_2: 'Pack 1 Base Operativo + Dirette',
       OPTION_1: 'Pack 1 Base Operativo'
@@ -2640,7 +2639,7 @@
         channel: 'FORM_PALAZZO_BLUE_ARROYO',
         city: 'Firenze',
         address: 'Firenze Centro Storico ZTL',
-        hubZtl: 'Ufficio Via Matteo Palmieri 20R · Magazzino Via dell\'Agnolo 72R (Santa Croce)',
+        hubZtl: 'Ufficio Via Matteo Palmieri 20R',
         propertyType: 'APARTMENT',
         estimatedUnits: 1,
         targetPlan: 'PACK_1_BASE',
@@ -2695,7 +2694,7 @@
         channel: 'FORM_PALAZZO_BLUE_ARROYO',
         city: 'Firenze',
         address: 'Centro Storico ZTL, Firenze',
-        hubZtl: 'Ufficio Via Matteo Palmieri 20R · Magazzino Via dell\'Agnolo 72R (Santa Croce)',
+        hubZtl: 'Ufficio Via Matteo Palmieri 20R',
         propertyType: 'APARTMENT',
         estimatedUnits: 1,
         targetPlan: 'PACK_1_BASE',
@@ -2748,7 +2747,7 @@
         channel: 'FORM_PALAZZO_BLUE_ARROYO',
         city: 'Firenze',
         address: 'Centro Storico ZTL, Firenze',
-        hubZtl: 'Ufficio Via Matteo Palmieri 20R · Magazzino Via dell\'Agnolo 72R (Santa Croce)',
+        hubZtl: 'Ufficio Via Matteo Palmieri 20R',
         propertyType: 'APARTMENT',
         estimatedUnits: 1,
         targetPlan: 'PACK_1_BASE',
@@ -2801,7 +2800,7 @@
         channel: 'FORM_PALAZZO_BLUE_ARROYO',
         city: 'Firenze',
         address: 'Borgo Allegri 14, 50122 Firenze',
-        hubZtl: 'Ufficio Via Matteo Palmieri 20R · Magazzino Via dell\'Agnolo 72R (Santa Croce)',
+        hubZtl: 'Ufficio Via Matteo Palmieri 20R',
         propertyType: 'APARTMENT',
         estimatedUnits: 1,
         targetPlan: 'PACK_1_BASE',
@@ -2836,7 +2835,7 @@
             prospectId: 'pba-prospect-francesca',
             type: 'PROPOSAL',
             summary: 'Preventivo PBA inviato (€71 / turnover)',
-            notes: 'Struttura: il pozzo dei desideri (Santa Croce). Riferimento ufficio Via Matteo Palmieri 20R e magazzino Via dell\'Agnolo 72R.',
+            notes: 'Struttura: il pozzo dei desideri (Santa Croce). Riferimento ufficio Via Matteo Palmieri 20R e logistica Firenze Centro.',
             performedBy: 'Sistema CRM Lead Inbound',
             outcome: 'ANSWERED',
             nextAction: 'Follow-up telefonico per attivazione primo turnover',
@@ -2854,7 +2853,7 @@
         channel: 'FORM_PALAZZO_BLUE_ARROYO',
         city: 'Firenze',
         address: 'Via Faenza 34, 50123 Firenze',
-        hubZtl: 'Ufficio Via Matteo Palmieri 20R · Magazzino Via dell\'Agnolo 72R (Santa Croce)',
+        hubZtl: 'Ufficio Via Matteo Palmieri 20R',
         propertyType: 'APARTMENT',
         estimatedUnits: 1,
         targetPlan: 'PACK_1_BASE',
@@ -2874,7 +2873,7 @@
         cucine: 1,
         currentChannelManager: 'Octorate',
         painPoints: 'Alloggio grande con alta rotazione; richiede standard 5 stelle costante e certificazione fotografica SHA-256 anti-contestazione.',
-        investigationNotes: 'Preventivo PBA inviato: €159/turnover. Rifornimento dal magazzino di Via dell\'Agnolo 72R (con ufficio in Via Matteo Palmieri 20R, Santa Croce).',
+        investigationNotes: 'Preventivo PBA inviato: €159/turnover. Rifornimento logistica Firenze Centro (Sede legale Via Matteo Palmieri 20/R, Firenze).',
         otaListingUrl: '',
         assignedTo: 'Commerciale Blue Arroyo',
         nextFollowUpDate: '2026-10-29T14:00:00.000Z',
@@ -3126,7 +3125,7 @@
     }
 
     function inferHubZtl(addressOrNotes) {
-      return 'Ufficio Via Matteo Palmieri 20R · Magazzino Via dell\'Agnolo 72R (Santa Croce)';
+      return 'Ufficio Via Matteo Palmieri 20R';
     }
 
     /* ==========================================================================
@@ -3593,7 +3592,7 @@
                 estimatedTurnoverPrice: price,
                 monthlySupplySavings: units > 1 ? 232 : 68,
                 currentChannelManager: 'Diretto / OTA',
-                painPoints: 'Richiesta preventivo online su palazzobluearroyo.it per Turnover Certificato 5★ e Forniture €0.',
+                painPoints: 'Richiesta preventivo online su palazzobluearroyo.it per Turnover Certificato 5 Stelle e Forniture €0.',
                 investigationNotes: `Preventivo PBA #${row.id} calcolato online.${row.metratura ? ' Metratura: ' + row.metratura + ' m².' : ''}${row.note ? ' Note: ' + row.note : ''}`,
                 otaListingUrl: firstS.linkOta || '',
                 assignedTo: 'Commerciale Blue Arroyo',
@@ -3724,10 +3723,10 @@
       const menuCity = document.getElementById('ddMenuCity');
       if (menuCity) {
         let html = `<div class="crm-dd-header">Città &amp; Presidio</div>`;
-        html += `<button type="button" class="crm-dd-item ${selectedCity === 'ALL' ? 'selected' : ''}" onclick="selectCityFilter('ALL', 'Tutte le Città')"><span>Tutte le Città</span><span>${selectedCity === 'ALL' ? '✓' : ''}</span></button>`;
+        html += `<button type="button" class="crm-dd-item ${selectedCity === 'ALL' ? 'selected' : ''}" onclick="selectCityFilter('ALL', 'Tutte le Città')"><span>Tutte le Città</span><span>${selectedCity === 'ALL' ? 'OK' : ''}</span></button>`;
         cities.forEach(c => {
           const isSel = selectedCity.toLowerCase() === c.toLowerCase();
-          html += `<button type="button" class="crm-dd-item ${isSel ? 'selected' : ''}" onclick="selectCityFilter('${escapeHtml(c)}', '${escapeHtml(c)}')"><span>${escapeHtml(c)}</span><span>${isSel ? '✓' : ''}</span></button>`;
+          html += `<button type="button" class="crm-dd-item ${isSel ? 'selected' : ''}" onclick="selectCityFilter('${escapeHtml(c)}', '${escapeHtml(c)}')"><span>${escapeHtml(c)}</span><span>${isSel ? 'OK' : ''}</span></button>`;
         });
         menuCity.innerHTML = html;
       }
@@ -4005,7 +4004,7 @@
                   </div>
                   <div style="display:flex;justify-content:space-between;">
                     <span>Sede &amp; Magazzino ZTL:</span>
-                    <strong style="color:#8C6D32;">${escapeHtml(p.hubZtl || 'Ufficio Via Matteo Palmieri 20R · Magazzino Via dell\'Agnolo 72R')}</strong>
+                    <strong style="color:#8C6D32;">${escapeHtml(p.hubZtl || 'Ufficio Via Matteo Palmieri 20R')}</strong>
                   </div>
                   <div style="display:flex;justify-content:space-between;">
                     <span>Unità &amp; Tariffa Turnover:</span>
@@ -4253,7 +4252,7 @@
       document.getElementById('detailCityBadge').textContent = p.city || 'Firenze';
       document.getElementById('detailModalSubtitle').innerHTML = `${
         p.companyName ? escapeHtml(p.companyName) + ' · ' : ''
-      }Sede: <strong>${escapeHtml(p.hubZtl || 'Ufficio Via Matteo Palmieri 20R · Magazzino Via dell\'Agnolo 72R')}</strong> · Assegnato a: <strong>${escapeHtml(
+      }Sede: <strong>${escapeHtml(p.hubZtl || 'Ufficio Via Matteo Palmieri 20R')}</strong> · Assegnato a: <strong>${escapeHtml(
         p.assignedTo || 'Commerciale Blue Arroyo'
       )}</strong>`;
 
@@ -4322,7 +4321,7 @@
           </div>
 
           <div style="padding:12px 14px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;color:#334155;line-height:1.5;">
-            <strong>Workflow CRM &amp; Piano degli Input Blue Arroyo:</strong> Questa scheda centralizza l'indagine dell'alloggio in ZTL, il calcolo del <strong>Turnover Certificato 5★</strong> e il passaggio a contratto in <strong>1 clic e 0 campi da ridigitare</strong>.
+            <strong>Workflow CRM &amp; Piano degli Input Blue Arroyo:</strong> Questa scheda centralizza l'indagine dell'alloggio in ZTL, il calcolo del <strong>Turnover Certificato 5 Stelle</strong> e il passaggio a contratto in <strong>1 clic e 0 campi da ridigitare</strong>.
           </div>
 
           <div style="padding:14px 16px;border-radius:12px;background:${brand.lightBg};border:1px solid ${brand.lightBorder};color:${brand.lightText};display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
@@ -4338,7 +4337,7 @@
               <strong style="font-size:0.72rem;text-transform:uppercase;color:#0F172A;">Dati Localizzazione &amp; Sede ZTL</strong>
               <div><span style="color:#64748B;">Città:</span> <strong>${escapeHtml(p.city || 'Firenze')}</strong></div>
               <div><span style="color:#64748B;">Indirizzo:</span> <strong>${escapeHtml(p.address || 'Centro Storico ZTL')}</strong></div>
-              <div><span style="color:#64748B;">Sede &amp; Magazzino:</span> <strong style="color:#8C6D32;">${escapeHtml(p.hubZtl || 'Ufficio Via Matteo Palmieri 20R · Magazzino Via dell\'Agnolo 72R')}</strong></div>
+              <div><span style="color:#64748B;">Sede &amp; Magazzino:</span> <strong style="color:#8C6D32;">${escapeHtml(p.hubZtl || 'Ufficio Via Matteo Palmieri 20R')}</strong></div>
               <div><span style="color:#64748B;">Unità stimate:</span> <strong style="color:#112239;">${p.estimatedUnits || 1} (${escapeHtml(p.propertyType || 'APARTMENT')})</strong></div>
             </div>
 
@@ -4410,14 +4409,14 @@
       propPane.innerHTML = `
         <div style="display:flex;flex-direction:column;gap:16px;font-size:0.82rem;min-width:0;max-width:100%;box-sizing:border-box;">
           <div style="display:flex;align-items:center;gap:8px;min-width:0;"><span style="flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--brand-navy);color:var(--brand-white);font-size:0.72rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">1</span><strong style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--brand-navy);overflow-wrap:anywhere;">Riepilogo e prezzo</strong></div>
-          <div style="padding:12px 16px;border:1px solid var(--brand-border-gold);border-radius:14px;background:var(--brand-white);font-weight:800;color:var(--brand-navy);overflow-wrap:anywhere;">Prezzo al cliente: € ${calc.invalid ? '⏳ In attesa di prezzo valido…' : calc.price.toFixed(2)} · Costo vivo: € ${crmE(calc,calc.costoVivo)}${calc.linenUnconfirmedCount > 0 && calc.tipologiaBiancheria !== 'NESSUNA' ? ' <span style="color:var(--brand-warning);">[Capi lavanderia DA CONFERMARE]</span>' : ''} · Margine: ${calc.invalid ? '—' : calc.marginePerc.toFixed(2) + '%'}</div>
+          <div style="padding:12px 16px;border:1px solid var(--brand-border-gold);border-radius:14px;background:var(--brand-white);font-weight:800;color:var(--brand-navy);overflow-wrap:anywhere;">Prezzo al cliente: € ${calc.invalid ? 'In attesa di prezzo valido…' : calc.price.toFixed(2)} · Costo vivo: € ${crmE(calc,calc.costoVivo)}${calc.linenUnconfirmedCount > 0 && calc.tipologiaBiancheria !== 'NESSUNA' ? ' <span style="color:var(--brand-warning);">[Capi lavanderia DA CONFERMARE]</span>' : ''} · Margine: ${calc.invalid ? '—' : calc.marginePerc.toFixed(2) + '%'}</div>
           <div style="padding:16px;background:var(--brand-success-bg);border:1px solid var(--brand-success-border);border-radius:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
             <div style="min-width:0;flex:1 1 220px;">
               <strong style="display:block;font-size:0.8rem;text-transform:uppercase;color:var(--brand-success);margin-bottom:4px;overflow-wrap:anywhere;">
                 Scheda Tecnica &amp; Margine Operativo PBA · ${escapeHtml(calc.packLabel)}
               </strong>
               <p style="color:var(--brand-success);line-height:1.5;margin:0;overflow-wrap:anywhere;">
-                Include <strong>Turnover Certificato 5★</strong> (10:00–14:30), <strong>${escapeHtml(calc.linenLabel)}</strong>, <strong>Kit Cortesia dal 1° Bagno</strong> e <strong>Sigillo SHA-256</strong>.
+                Include <strong>Turnover Certificato 5 Stelle</strong> (10:00–14:30), <strong>${escapeHtml(calc.linenLabel)}</strong>, <strong>Kit Cortesia dal 1° Bagno</strong> e <strong>Sigillo SHA-256</strong>.
               </p>
             </div>
             <span style="padding:4px 10px;border-radius:999px;font-size:0.74rem;font-weight:800;background:${calc.semBg};color:${calc.semColor};border:1px solid ${calc.semBorder};">
@@ -4434,13 +4433,13 @@
                 <span style="font-size:0.7rem;color:var(--brand-muted);display:block;overflow-wrap:anywhere;">Manodopera a 15,00 €/h al minuto · Kit Bagno calcolato sempre dal 1° bagno · Scendibagno e Canovaccio separati</span>
               </div>
               <button type="button" onclick="applyCrmRecommendedQuotePrice('${p.id}')" style="min-height:48px;padding:8px 14px;border-radius:8px;border:1px solid var(--brand-gold);background:var(--brand-cream-alt);color:var(--brand-navy);font-size:0.72rem;font-weight:800;cursor:pointer;max-width:100%;white-space:normal;">
-                ⚡ Applica Tariffa Calcolatore (€ ${calc.recommendedPrice.toFixed(2)})
+                Applica Tariffa Calcolatore (€ ${calc.recommendedPrice.toFixed(2)})
               </button>
             </div>
 
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-bottom:12px;">
               <div style="padding:10px;border-radius:10px;border:1.5px solid var(--brand-gold);background:var(--brand-cream-alt);min-width:0;">
-                <label style="font-size:0.68rem;text-transform:uppercase;font-weight:800;color:var(--brand-navy);display:block;margin-bottom:4px;">🧼 Pack Pulizie Scelto</label>
+                <label style="font-size:0.68rem;text-transform:uppercase;font-weight:800;color:var(--brand-navy);display:block;margin-bottom:4px;">Pack Pulizie Scelto</label>
                 <select class="crm-select" onchange="updateCrmCalculatorField('${p.id}','packPulizie',this.value)" style="font-weight:800;font-size:0.78rem;background:var(--brand-white);width:100%;max-width:100%;">
 ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml(calc.packLabel)} — pack gestito da altra società</option>` : ''}
                   <option value="PACK_1_BASE" ${calc.packPulizie === 'PACK_1_BASE' ? 'selected' : ''}>Pack 1 Base Operativo (Pulizia + Biancheria Essenziale)</option>
@@ -4450,13 +4449,13 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
                 </select>
               </div>
               <div style="padding:10px;border-radius:10px;border:1.5px solid var(--brand-navy);background:var(--brand-white);min-width:0;">
-                <label style="font-size:0.68rem;text-transform:uppercase;font-weight:800;color:var(--brand-navy);display:block;margin-bottom:4px;">🧺 Tipologia Biancheria</label>
+                <label style="font-size:0.68rem;text-transform:uppercase;font-weight:800;color:var(--brand-navy);display:block;margin-bottom:4px;">Tipologia Biancheria</label>
                 <select class="crm-select" onchange="updateCrmCalculatorField('${p.id}','tipologiaBiancheria',this.value)" style="font-weight:800;font-size:0.78rem;background:var(--brand-cream);width:100%;max-width:100%;">
-                  <option value="GRAND_HOTEL" ${calc.tipologiaBiancheria === 'GRAND_HOTEL' ? 'selected' : ''}>🌟 Linea Grand Hotel Stirata a Rullo 90°C (Capi singoli)</option>
-                  <option value="STD" ${calc.tipologiaBiancheria === 'STD' ? 'selected' : ''}>🧺 Linea Comfort Standard (Capi singoli)</option>
-                  <option value="LUXURY_SUITE" ${calc.tipologiaBiancheria === 'LUXURY_SUITE' ? 'selected' : ''}>👑 Linea Luxury / Suite Raso 300TC (Capi singoli)</option>
-                  <option value="PROPRIETARIO" ${calc.tipologiaBiancheria === 'PROPRIETARIO' ? 'selected' : ''}>🏠 Biancheria Proprietario / Conto Terzi</option>
-                  <option value="NESSUNA" ${calc.tipologiaBiancheria === 'NESSUNA' ? 'selected' : ''}>🚫 Nessuna Biancheria / Solo Pulizia (0 capi)</option>
+                  <option value="GRAND_HOTEL" ${calc.tipologiaBiancheria === 'GRAND_HOTEL' ? 'selected' : ''}>Linea Grand Hotel Stirata a Rullo 90°C (Capi singoli)</option>
+                  <option value="STD" ${calc.tipologiaBiancheria === 'STD' ? 'selected' : ''}>Linea Comfort Standard (Capi singoli)</option>
+                  <option value="LUXURY_SUITE" ${calc.tipologiaBiancheria === 'LUXURY_SUITE' ? 'selected' : ''}>Linea Luxury / Suite Raso 300TC (Capi singoli)</option>
+                  <option value="PROPRIETARIO" ${calc.tipologiaBiancheria === 'PROPRIETARIO' ? 'selected' : ''}>Biancheria Proprietario / Conto Terzi</option>
+                  <option value="NESSUNA" ${calc.tipologiaBiancheria === 'NESSUNA' ? 'selected' : ''}>Nessuna Biancheria / Solo Pulizia (0 capi)</option>
                 </select>
               </div>
             </div>
@@ -4467,31 +4466,31 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
                 <input type="text" id="propTurnoverPriceInput" class="crm-input" style="font-weight:800;margin-top:3px;width:100%;box-sizing:border-box;" value="${escapeHtml(String(crmCalcRaw(p,'price',calc.price)))}" data-calc-field="price" inputmode="decimal" oninput="updateCrmCalculatorField('${p.id}','price',this.value,true)">
               </div>
               <div style="padding:8px;background:var(--brand-white);border:1px solid var(--brand-border);border-radius:8px;min-width:0;">
-                <span style="font-size:0.66rem;text-transform:uppercase;font-weight:700;color:var(--brand-muted);display:block;">🛏️ Matrimoniali</span>
+                <span style="font-size:0.66rem;text-transform:uppercase;font-weight:700;color:var(--brand-muted);display:block;">Matrimoniali</span>
                 <input type="text" class="crm-input" style="font-weight:800;margin-top:3px;width:100%;box-sizing:border-box;" value="${escapeHtml(String(crmCalcRaw(p,'matrimoniali',calc.matrimoniali)))}" data-calc-field="matrimoniali" inputmode="decimal" oninput="updateCrmCalculatorField('${p.id}','matrimoniali',this.value,true)">
               </div>
               <div style="padding:8px;background:var(--brand-white);border:1px solid var(--brand-border);border-radius:8px;min-width:0;">
-                <span style="font-size:0.66rem;text-transform:uppercase;font-weight:700;color:var(--brand-muted);display:block;">🛏️ Singoli</span>
+                <span style="font-size:0.66rem;text-transform:uppercase;font-weight:700;color:var(--brand-muted);display:block;">Singoli</span>
                 <input type="text" class="crm-input" style="font-weight:800;margin-top:3px;width:100%;box-sizing:border-box;" value="${escapeHtml(String(crmCalcRaw(p,'singoli',calc.singoli)))}" data-calc-field="singoli" inputmode="decimal" oninput="updateCrmCalculatorField('${p.id}','singoli',this.value,true)">
               </div>
               <div style="padding:8px;background:var(--brand-white);border:1px solid var(--brand-border);border-radius:8px;min-width:0;">
-                <span style="font-size:0.66rem;text-transform:uppercase;font-weight:700;color:var(--brand-muted);display:block;">🚿 Bagni (dal 1°)</span>
+                <span style="font-size:0.66rem;text-transform:uppercase;font-weight:700;color:var(--brand-muted);display:block;">Bagni (dal 1°)</span>
                 <input type="text" class="crm-input" style="font-weight:800;margin-top:3px;width:100%;box-sizing:border-box;" value="${escapeHtml(String(crmCalcRaw(p,'bagni',calc.bagni)))}" data-calc-field="bagni" inputmode="decimal" oninput="updateCrmCalculatorField('${p.id}','bagni',this.value,true)">
               </div>
               <div style="padding:8px;background:var(--brand-white);border:1px solid var(--brand-border);border-radius:8px;min-width:0;">
-                <span style="font-size:0.66rem;text-transform:uppercase;font-weight:700;color:var(--brand-muted);display:block;">🍳 Cucine</span>
+                <span style="font-size:0.66rem;text-transform:uppercase;font-weight:700;color:var(--brand-muted);display:block;">Cucine</span>
                 <input type="text" class="crm-input" style="font-weight:800;margin-top:3px;width:100%;box-sizing:border-box;" value="${escapeHtml(String(crmCalcRaw(p,'cucine',calc.cucine)))}" data-calc-field="cucine" inputmode="decimal" oninput="updateCrmCalculatorField('${p.id}','cucine',this.value,true)">
               </div>
               <div style="padding:8px;background:var(--brand-white);border:1px solid var(--brand-border);border-radius:8px;min-width:0;">
-                <span style="font-size:0.66rem;text-transform:uppercase;font-weight:700;color:var(--brand-muted);display:block;">⏱️ Minuti Pulizia</span>
+                <span style="font-size:0.66rem;text-transform:uppercase;font-weight:700;color:var(--brand-muted);display:block;">Minuti Pulizia</span>
                 <input type="text" class="crm-input" style="font-weight:800;margin-top:3px;width:100%;box-sizing:border-box;" value="${escapeHtml(String(crmCalcRaw(p,'timingMinuti',calc.timingMinuti)))}" data-calc-field="timingMinuti" inputmode="decimal" oninput="updateCrmCalculatorField('${p.id}','timingMinuti',this.value,true)">
               </div>
               <div style="padding:8px;background:var(--brand-white);border:1px solid var(--brand-border);border-radius:8px;min-width:0;">
-                <span style="font-size:0.66rem;text-transform:uppercase;font-weight:700;color:var(--brand-muted);display:block;">🚐 Trasporto (€)</span>
+                <span style="font-size:0.66rem;text-transform:uppercase;font-weight:700;color:var(--brand-muted);display:block;">Trasporto (€)</span>
                 <input type="text" class="crm-input" style="font-weight:800;margin-top:3px;width:100%;box-sizing:border-box;" value="${escapeHtml(String(crmCalcRaw(p,'transportCost', calc.transportMissing ? '' : calc.costoTrasportoVivo)))}" placeholder="[DA CONFERMARE]" data-calc-field="transportCost" inputmode="decimal" oninput="updateCrmCalculatorField('${p.id}','transportCost',this.value,true)">
               </div>
               <div style="padding:8px;background:var(--brand-white);border:1px solid var(--brand-border);border-radius:8px;min-width:0;">
-                <span style="font-size:0.66rem;text-transform:uppercase;font-weight:700;color:var(--brand-muted);display:block;">👷 Costo Orario (€/h)</span>
+                <span style="font-size:0.66rem;text-transform:uppercase;font-weight:700;color:var(--brand-muted);display:block;">Costo Orario (€/h)</span>
                 <input type="text" class="crm-input" style="font-weight:800;margin-top:3px;width:100%;box-sizing:border-box;" value="${escapeHtml(String(crmCalcRaw(p,'hourlyRate',calc.hourlyRate)))}" data-calc-field="hourlyRate" inputmode="decimal" oninput="updateCrmCalculatorField('${p.id}','hourlyRate',this.value,true)">
               </div>
             </div>
@@ -4500,11 +4499,11 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
             <div style="background:var(--brand-white);border:1px solid var(--brand-border-gold);border-radius:10px;padding:12px;margin-bottom:12px;min-width:0;max-width:100%;box-sizing:border-box;">
               <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
                 <div style="min-width:0;flex:1 1 200px;">
-                  <strong style="font-size:0.74rem;text-transform:uppercase;color:var(--brand-navy);display:block;overflow-wrap:anywhere;">🧺 Dotazione Singoli Capi Biancheria &amp; Kit Ospite (12 Voci Separate)</strong>
+                  <strong style="font-size:0.74rem;text-transform:uppercase;color:var(--brand-navy);display:block;overflow-wrap:anywhere;">Dotazione Singoli Capi Biancheria &amp; Kit Ospite (12 Voci Separate)</strong>
                   <span style="font-size:0.68rem;color:var(--brand-muted);display:block;overflow-wrap:anywhere;">Analisi interna = puro costo vivo · Preventivo cliente = costo vivo + 80% (×1,80) · Scendibagno e Canovaccio separati</span>
                 </div>
                 <button type="button" onclick="resetCrmLinenQuantities('${p.id}')" style="min-height:38px;padding:6px 10px;border-radius:8px;border:1px solid var(--brand-border);background:var(--brand-cream);color:var(--brand-navy);font-size:0.68rem;font-weight:700;cursor:pointer;">
-                  ↺ Riallinea Q.tà da Letti/Bagni
+                  Riallinea Q.tà da Letti/Bagni
                 </button>
               </div>
 
@@ -4535,7 +4534,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
               <!-- EDITOR RAPIDO LISTINO FORNITORE CAPI SINGOLI (pba_linen_catalog_v1) -->
               <details style="margin-top:10px;border-top:1px solid var(--brand-border);padding-top:8px;">
                 <summary style="cursor:pointer;font-size:0.72rem;font-weight:800;color:var(--brand-navy);overflow-wrap:anywhere;">
-                  ⚙️ Listino Costi Vivi Fornitore Singoli Capi (<code>pba_linen_catalog_v1</code>) — Regola Zero: vuoto = [DA CONFERMARE] ▾
+                  Listino Costi Vivi Fornitore Singoli Capi (<code>pba_linen_catalog_v1</code>) — Regola Zero: vuoto = [DA CONFERMARE]
                 </summary>
                 <div style="margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:8px;">
                   ${catalogList.map(cat => `
@@ -4562,20 +4561,20 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
               </div>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:8px;font-family:var(--font-mono);font-size:0.74rem;">
                 <div style="padding:8px;background:var(--brand-cream);border:1px solid var(--brand-border);border-radius:6px;min-width:0;">
-                  <span style="font-size:0.62rem;color:var(--brand-muted);display:block;">👷 Manodopera (${calc.timingMinuti}m × €${calc.hourlyRate.toFixed(2)}/h)</span>
+                  <span style="font-size:0.62rem;color:var(--brand-muted);display:block;">Manodopera (${calc.timingMinuti}m × €${calc.hourlyRate.toFixed(2)}/h)</span>
                   <strong>€ ${crmE(calc,calc.costoManodopera)}</strong>
                 </div>
                 <div style="padding:8px;background:var(--brand-cream);border:1px solid var(--brand-border);border-radius:6px;min-width:0;">
-                  <span style="font-size:0.62rem;color:var(--brand-muted);display:block;">🧺 Biancheria Capi (Costo Vivo)</span>
+                  <span style="font-size:0.62rem;color:var(--brand-muted);display:block;">Biancheria Capi (Costo Vivo)</span>
                   <strong>${calc.linenUnconfirmedCount > 0 && calc.tipologiaBiancheria !== 'NESSUNA' && calc.costoBiancheria === 0 ? '[DA CONFERMARE]' : ('€ ' + crmE(calc,calc.costoBiancheria) + (calc.linenUnconfirmedCount > 0 && calc.tipologiaBiancheria !== 'NESSUNA' ? ' + [DA CONF.]' : ''))}</strong>
                 </div>
                 <div style="padding:8px;background:var(--brand-cream);border:1px solid var(--brand-border);border-radius:6px;min-width:0;">
-                  <span style="font-size:0.62rem;color:var(--brand-muted);display:block;">🧴 Kit (dal 1° Bagno) &amp; Prodotti</span>
+                  <span style="font-size:0.62rem;color:var(--brand-muted);display:block;">Kit (dal 1° Bagno) &amp; Prodotti</span>
                   <strong>€ ${crmE(calc,calc.costoKitForniture)}</strong>
                   <span style="font-size:0.58rem;color:var(--brand-muted);display:block;">Bagni €${calc.costoKitCortesiaBagno.toFixed(2)} · Cuc. €${calc.costoKitCucina.toFixed(2)} · Prod. €${calc.costoProdottiPulizia.toFixed(2)}</span>
                 </div>
                 <div style="padding:8px;background:var(--brand-cream);border:1px solid var(--brand-border);border-radius:6px;min-width:0;">
-                  <span style="font-size:0.62rem;color:var(--brand-muted);display:block;">🚐 Logistica ZTL</span>
+                  <span style="font-size:0.62rem;color:var(--brand-muted);display:block;">Logistica ZTL</span>
                   <strong>${calc.transportMissing && !calc.invalid ? '[DA CONFERMARE]' : '€ ' + crmE(calc,calc.costoTrasportoVivo)}</strong>
                 </div>
                 <div style="padding:8px;background:var(--brand-navy);color:var(--brand-white);border:1px solid var(--brand-gold);border-radius:6px;min-width:0;">
@@ -4590,11 +4589,11 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
               <strong style="font-size:0.72rem;text-transform:uppercase;color:var(--brand-navy);display:block;margin-bottom:6px;overflow-wrap:anywhere;">2. Voci Mostrate sul Preventivo Cliente &amp; PDF (Formula JUL-053 · Mai Costi Vivi Interni)</strong>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:8px;font-family:var(--font-mono);font-size:0.74rem;">
                 <div style="padding:8px;background:var(--brand-white);border:1px solid var(--brand-border);border-radius:6px;min-width:0;">
-                  <span style="font-size:0.62rem;color:var(--brand-muted);display:block;">🧺 Totale Biancheria &amp; Kit (+80%)</span>
+                  <span style="font-size:0.62rem;color:var(--brand-muted);display:block;">Totale Biancheria &amp; Kit (+80%)</span>
                   <strong>€ ${crmE(calc,calc.totaleBiancheriaCliente)}${calc.anyItemUnconfirmed ? ' <span style="font-size:0.6rem;color:var(--brand-warning);">[parz. DA CONF.]</span>' : ''}</strong>
                 </div>
                 <div style="padding:8px;background:var(--brand-white);border:1px solid var(--brand-border);border-radius:6px;min-width:0;">
-                  <span style="font-size:0.62rem;color:var(--brand-muted);display:block;">✨ Costo pulizie prodotti inclusi</span>
+                  <span style="font-size:0.62rem;color:var(--brand-muted);display:block;">Costo pulizie prodotti inclusi</span>
                   <strong>€ ${crmE(calc,calc.costoPulizieProdottiInclusi)}</strong>
                 </div>
                 <div style="padding:8px;background:var(--brand-success-bg);border:1px solid var(--brand-success-border);border-radius:6px;min-width:0;">
@@ -4649,7 +4648,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
               <span style="font-size:0.74rem;color:var(--brand-navy-mid);overflow-wrap:anywhere;">Scarica il PDF Preventivo Ufficiale per il Cliente (con dettaglio singoli capi e senza costi vivi interni) o apri il Generatore Contratti Blue Arroyo S.r.l.</span>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="modal-action-pill brass" style="min-height:48px;" onclick="armDownloadCombinedPdf('${p.id}', event)">📄 Scarica PDF Preventivo</button>
+              <button type="button" class="modal-action-pill brass" style="min-height:48px;" onclick="armDownloadCombinedPdf('${p.id}', event)">Scarica PDF Preventivo</button>
               <button type="button" class="modal-action-pill purple" onclick="openInPreventivatoreFromDetail()">Apri in Preventivatore PBA</button>
               <button type="button" class="modal-action-pill brass" onclick="exportToContractFromDetail()">Genera Contratto PDF (1 Clic) &rarr;</button>
             </div>
@@ -4662,7 +4661,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
     }
 
     const CRM_PACK_TIERS = {
-      PACK_2_STANDARD: { label: 'Pack Standard Turnover 5★ (Pulizia + Biancheria + Kit)', base: { mono: 38, bilo: 42, trilo: 50, quadri: 62, penta: 78 }, prodottiCost: 2.40, kitCost: 4.20, kitPrice: 5.00 },
+      PACK_2_STANDARD: { label: 'Pack Standard Turnover 5 Stelle (Pulizia + Biancheria + Kit)', base: { mono: 38, bilo: 42, trilo: 50, quadri: 62, penta: 78 }, prodottiCost: 2.40, kitCost: 4.20, kitPrice: 5.00 },
       PACK_TURNOVER_BIANCHERIA: { label: 'Pack Turnover + Biancheria Completa 90°C', base: { mono: 35, bilo: 39, trilo: 46, quadri: 58, penta: 72 }, prodottiCost: 1.50, kitCost: 2.70, kitPrice: 3.50 },
       PACK_3_ALL_INCLUSIVE: { label: 'Pack All-Inclusive / Full Hospitality VIP', base: { mono: 48, bilo: 54, trilo: 64, quadri: 78, penta: 96 }, prodottiCost: 5.00, kitCost: 6.80, kitPrice: 12.00 },
       PACK_DEEP_CLEANING: { label: 'Pack Deep Cleaning / Pulizia Straordinaria a Fondo', base: { mono: 65, bilo: 78, trilo: 95, quadri: 120, penta: 145 }, prodottiCost: 3.70, kitCost: 5.50, kitPrice: 9.00 },
@@ -4943,7 +4942,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
         semBg: isGreen ? 'var(--brand-success-bg)' : (isYellow ? 'var(--brand-warning-bg)' : 'var(--brand-danger-bg)'),
         semBorder: isGreen ? 'var(--brand-success-border)' : (isYellow ? 'var(--brand-warning-border)' : 'var(--brand-danger-border)'),
         semColor: isGreen ? 'var(--brand-success)' : (isYellow ? 'var(--brand-warning)' : 'var(--brand-danger)'),
-        semaforoLabel: isGreen ? '🟢 Sostenibile (≥ 30%)' : (isYellow ? '🟡 Attenzione (15%–29%)' : '🔴 Critico / Sotto Soglia')
+        semaforoLabel: isGreen ? 'Sostenibile (≥ 30%)' : (isYellow ? 'Attenzione (15%–29%)' : 'Critico / Sotto Soglia')
       };
     }
 
@@ -4955,7 +4954,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
     };
 
     function crmE(calc, n) {
-      return calc.invalid ? '⏳ In attesa di prezzo valido…' : n.toFixed(2);
+      return calc.invalid ? 'In attesa di prezzo valido…' : n.toFixed(2);
     }
 
     function crmCalcRaw(p, field, fallback) {
@@ -5210,7 +5209,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
         unita: p.estimatedUnits || 1,
         prezzoTurnover: p.estimatedTurnoverPrice || 70,
         pack: p.targetPlan || 'PACK_1_BASE',
-        hubZtl: p.hubZtl || 'Ufficio Via Matteo Palmieri 20R · Magazzino Via dell\'Agnolo 72R (Santa Croce)',
+        hubZtl: p.hubZtl || 'Ufficio Via Matteo Palmieri 20R',
         note: p.investigationNotes || ''
       };
       try {
@@ -5327,7 +5326,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
         `• *Accesso 1-Tap (Magic Link):* ${info.magicLink}`,
         `• *Email:* ${info.cred.email}`,
         `• *PIN Personale:* ${info.pin}`,
-        `• *Tariffa Turnover 5★:* €${price}/cambio`,
+        `• *Tariffa Turnover 5 Stelle:* €${price}/cambio`,
         `• *Risparmio Forniture €0:* -€${savings}/mese inclusi nel canone`,
         ``,
         `Aprendo il link entra direttamente nella Console Live con Foto Check-in/out e Forniture a Ricarica Continua €0.`
@@ -5369,7 +5368,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
       const btn = document.getElementById(`btnCopyDemoLink_${prospectId}`);
       if (btn) {
         const orig = btn.innerHTML;
-        btn.innerHTML = '<span>Invito &amp; Link Copiati ✓</span>';
+        btn.innerHTML = '<span>Invito &amp; Link Copiati</span>';
         setTimeout(() => { btn.innerHTML = orig; }, 2000);
       }
     }
@@ -5419,7 +5418,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
       armApproveAndConvertClient(selectedProspectId);
     }
 
-    // ── 🤖 SCHEDA ARM (AUTO-RIEMPIMENTO INFORMAZIONI PER IL COMMERCIALE) & CONSOLE FOLLOW-BACK (PROSPECT → CLIENTE) ──
+    // ── SCHEDA ARM (AUTO-RIEMPIMENTO INFORMAZIONI PER IL COMMERCIALE) & CONSOLE FOLLOW-BACK (PROSPECT → CLIENTE) ──
     function isLocalItassSyncAllowed() {
       const h = (typeof window !== 'undefined' && window.location && window.location.hostname) ? window.location.hostname : '';
       return h === 'localhost' || h === '127.0.0.1';
@@ -5450,7 +5449,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
     async function fetchCrmItassitanceTariff() {
       if (!isLocalItassSyncAllowed()) return window._crmItassTariffCache;
       try {
-        const res = await fetch('http://localhost:3000/api/crm/itassitance-tariff', { method: 'GET' });
+        const res = await fetch('http://localhost:3001/api/crm/itassitance-tariff', { method: 'GET' });
         if (res && res.ok) {
           const data = await res.json();
           if (data) {
@@ -5504,14 +5503,14 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
 
       const statusBadgeHtml = isApproved
         ? `<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#064E3B;color:#FFFFFF;font-size:0.76rem;font-weight:800;border:1px solid #34D399;">
-            <span>✅ CLIENTE APPROVATO &amp; ATTIVO (Area PM Dedicata + Area Cliente PBA + Scheda Tecnica ${escapeHtml(arm.schedaTecnicaId)})</span>
+            <span>CLIENTE APPROVATO &amp; ATTIVO (Area PM Dedicata + Area Cliente PBA + Scheda Tecnica ${escapeHtml(arm.schedaTecnicaId)})</span>
            </span>`
         : isSopralluogo
           ? `<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#78350F;color:#FEF3C7;font-size:0.76rem;font-weight:800;border:1px solid #FCD34D;">
-              <span>📅 SOPRALLUOGO TECNICO ZTL FISSATO · In attesa di Approvazione Finale</span>
+              <span>SOPRALLUOGO TECNICO ZTL FISSATO · In attesa di Approvazione Finale</span>
              </span>`
           : `<span style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#112239;color:#FED488;font-size:0.76rem;font-weight:800;border:1px solid #B8924A;">
-              <span>⏳ PROSPECT IN ATTESA DI APPROVAZIONE COMMERCIALE (Isolamento Multi-Tenant Attivo)</span>
+              <span>PROSPECT IN ATTESA DI APPROVAZIONE COMMERCIALE (Isolamento Multi-Tenant Attivo)</span>
              </span>`;
 
       wrap.innerHTML = `
@@ -5534,7 +5533,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
                 </span>
               </div>
               <h2 style="font-size:1.15rem;font-weight:800;color:#FFFFFF;margin:0;">
-                🤖 Scheda ARM (Auto-Riempimento Informazioni per il Commerciale) &amp; Console Follow-Back (Prospect &rarr; Cliente)
+                Scheda ARM (Auto-Riempimento Informazioni per il Commerciale) &amp; Console Follow-Back (Prospect &rarr; Cliente)
               </h2>
               <p style="font-size:0.78rem;color:#CBD5E1;margin-top:3px;">
                 Scheda attiva per <strong>${escapeHtml(refLabel)}</strong> con preventivo congiunto <strong>Turnover PBA (${escapeHtml(turnoverDisplay)}/cambio) + Servizio Itassitance (€ ${fmtE(itassMonthly)}/mese)</strong> e PDF scaricabile per singolo capo.
@@ -5633,27 +5632,27 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
 
               <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
                 <button type="button" id="btnArmDownloadPdf" onclick="armDownloadCombinedPdf('${p.id}', event)" style="min-height:48px;padding:10px 18px;border-radius:12px;border:2px solid #B8924A;background:#112239;color:#F5F1E8;font-weight:800;font-size:0.82rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(13,27,42,0.18);">
-                  <span>📄 Scarica Preventivo PDF Cliente (Dettaglio Capi + Costo Pulizie Prodotti Inclusi)</span>
+                  <span>Scarica Preventivo PDF Cliente (Dettaglio Capi + Costo Pulizie Prodotti Inclusi)</span>
                 </button>
 
                 <button type="button" onclick="armFollowBackWhatsApp('${p.id}')" style="min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid #047857;background:#ECFDF5;color:#064E3B;font-weight:800;font-size:0.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
-                  <span>💬 WhatsApp Follow-Back 1-Clic</span>
+                  <span>WhatsApp Follow-Back 1-Clic</span>
                 </button>
 
                 <button type="button" onclick="armFollowBackCall('${p.id}')" style="min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid #0D1B2A;background:#F2ECE1;color:#0D1B2A;font-weight:800;font-size:0.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
-                  <span>📞 Registra Chiamata / Contatto</span>
+                  <span>Registra Chiamata / Contatto</span>
                 </button>
 
                 <button type="button" onclick="armFollowBackSopralluogo('${p.id}')" style="min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid #B8924A;background:#FFFBEB;color:#78350F;font-weight:800;font-size:0.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
-                  <span>📅 Fissa Sopralluogo Tecnico ZTL</span>
+                  <span>Fissa Sopralluogo Tecnico ZTL</span>
                 </button>
 
                 <button type="button" onclick="armFollowBackNote('${p.id}')" style="min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid #475569;background:#FFFFFF;color:#0F172A;font-weight:800;font-size:0.8rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
-                  <span>📝 Aggiungi Nota Follow-Back</span>
+                  <span>Aggiungi Nota Follow-Back</span>
                 </button>
 
                 <button type="button" id="btnArmApproveConvert" onclick="armApproveAndConvertClient('${p.id}')" style="min-height:48px;padding:12px 20px;border-radius:12px;border:2px solid #B8924A;background:#0D1B2A;color:#FED488;font-weight:800;font-size:0.84rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(13,27,42,0.2);">
-                  <span>✅ APPROVA PREVENTIVO &amp; CONVERTI IN CLIENTE (Crea Area PM Dedicata + Area Cliente PBA + Scheda Tecnica Apt)</span>
+                  <span>APPROVA PREVENTIVO &amp; CONVERTI IN CLIENTE (Crea Area PM Dedicata + Area Cliente PBA + Scheda Tecnica Apt)</span>
                 </button>
               </div>
             </div>
@@ -5663,7 +5662,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
               <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
                 <div>
                   <strong style="font-size:0.88rem;color:#064E3B;display:block;">
-                    🎉 ${escapeHtml(refLabel)} Approvato e Convertito in Cliente Ufficiale! (Scheda Tecnica #${escapeHtml(arm.schedaTecnicaId)} Attiva)
+                    ${escapeHtml(refLabel)} Approvato e Convertito in Cliente Ufficiale! (Scheda Tecnica #${escapeHtml(arm.schedaTecnicaId)} Attiva)
                   </strong>
                   <span style="font-size:0.76rem;color:#047857;">
                     L'account <code>${escapeHtml(emailDisplay)}</code> è ora abilitato con portafoglio dedicato (${escapeHtml(dedicatedScope)}).
@@ -5676,10 +5675,10 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
 
               <div style="display:flex;flex-wrap:wrap;gap:10px;">
                 <a href="/area-pm.html?client=${encodeURIComponent(dedicatedScope)}&amp;email=${encodeURIComponent(p.email || '')}" style="min-height:48px;padding:10px 16px;border-radius:12px;background:#0D1B2A;color:#F5F1E8;border:1px solid #B8924A;font-weight:800;font-size:0.8rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
-                  <span>🏢 Apri Area PM Dedicata (${escapeHtml(arm.schedaTecnicaId)}) &rarr;</span>
+                  <span>Apri Area PM Dedicata (${escapeHtml(arm.schedaTecnicaId)}) &rarr;</span>
                 </a>
                 <a href="/area-clienti.html?client=${encodeURIComponent(p.id)}&amp;email=${encodeURIComponent(p.email || '')}" style="min-height:48px;padding:10px 16px;border-radius:12px;background:#064E3B;color:#FFFFFF;border:1px solid #34D399;font-weight:800;font-size:0.8rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
-                  <span>🏛️ Apri Area Cliente PBA + Scheda Tecnica Appartamento &rarr;</span>
+                  <span>Apri Area Cliente PBA + Scheda Tecnica Appartamento &rarr;</span>
                 </a>
               </div>
             </div>
@@ -5720,7 +5719,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
     async function postFollowUpToItassistance(payload) {
       if (!isLocalItassSyncAllowed()) return;
       try {
-        await fetch('http://localhost:3000/api/crm/followup', {
+        await fetch('http://localhost:3001/api/crm/followup', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
@@ -5739,7 +5738,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
       const originalHtml = btn ? btn.innerHTML : '';
       if (btn) {
         btn.disabled = true;
-        btn.innerHTML = '<span>⏳ Generazione Preventivo PDF Cliente...</span>';
+        btn.innerHTML = '<span>Generazione Preventivo PDF Cliente...</span>';
       }
 
       await fetchCrmItassitanceTariff();
@@ -5814,7 +5813,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
                       stack: [
                         { text: 'PALAZZO BY BLUE ARROYO', fontSize: 14, bold: true, color: '#0D1B2A' },
                         { text: PBA_VISURA_FOOTER_FULL, fontSize: 7.4, color: '#475569', margin: [0, 2, 0, 0] },
-                        { text: 'Magazzino operativo ZTL: Via dell\'Agnolo 72R, 50122 Firenze (Santa Croce)', fontSize: 7.4, color: '#64748B', margin: [0, 1, 0, 0] }
+                        { text: 'Sede operativa e coordinamento: Via Matteo Palmieri 20/R, 50122 Firenze (FI)', fontSize: 7.4, color: '#64748B', margin: [0, 1, 0, 0] }
                       ],
                       border: [false, false, false, false]
                     },
@@ -5958,7 +5957,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
           id: 'act-arm-pdf-' + Date.now(),
           prospectId: p.id,
           type: 'PROPOSAL',
-          summary: `📄 Scaricato Preventivo PDF Cliente (${totalePreventivoStr})`,
+          summary: `Scaricato Preventivo PDF Cliente (${totalePreventivoStr})`,
           notes: `File generato: ${fileName} · Biancheria € ${fmtE(calcPdf.totaleBiancheriaCliente)} · Pulizie prodotti inclusi ${costoPulizieStr}.`,
           performedBy: 'Commerciale Blue Arroyo',
           outcome: 'ANSWERED',
@@ -5969,7 +5968,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
         p.updatedAt = new Date().toISOString();
         saveProspectsToStorage();
         renderAll();
-        setArmFeedback(`✓ Scaricato ${fileName} (${totalePreventivoStr})!`);
+        setArmFeedback(`Scaricato ${fileName} (${totalePreventivoStr})!`);
       } catch (err) {
         console.error('Errore generazione PDF ARM:', err);
       } finally {
@@ -6026,7 +6025,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
         notes: `Inviato Follow-Back WhatsApp 1-Clic (${priceLabel})`
       });
       renderAll();
-      setArmFeedback('✓ Follow-Back WhatsApp registrato!');
+      setArmFeedback('Follow-Back WhatsApp registrato!');
       window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(text)}`, '_blank');
     }
 
@@ -6062,7 +6061,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
         notes: noteText
       });
       renderAll();
-      setArmFeedback('✓ Chiamata commerciale registrata nella Scheda ARM!');
+      setArmFeedback('Chiamata commerciale registrata nella Scheda ARM!');
     }
 
     function armFollowBackSopralluogo(prospectId) {
@@ -6078,7 +6077,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
         id: 'act-arm-visit-' + Date.now(),
         prospectId: p.id,
         type: 'MEETING_SOPRALLUOGO',
-        summary: '📅 Sopralluogo Tecnico ZTL Fissato (Verifica Alloggio & Dotazione Capi)',
+        summary: 'Sopralluogo Tecnico ZTL Fissato (Verifica Alloggio & Dotazione Capi)',
         notes: noteText,
         performedBy: 'Commerciale Blue Arroyo & Operations Manager',
         outcome: 'MEETING_CONFIRMED',
@@ -6096,7 +6095,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
         notes: noteText
       });
       renderAll();
-      setArmFeedback('✓ Stato aggiornato a SOPRALLUOGO_FISSATO!');
+      setArmFeedback('Stato aggiornato a SOPRALLUOGO_FISSATO!');
     }
 
     function armFollowBackNote(prospectId) {
@@ -6109,7 +6108,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
         id: 'act-arm-note-' + Date.now(),
         prospectId: p.id,
         type: 'NOTE',
-        summary: '📝 Nota Follow-Back Commerciale aggiunta alla Scheda ARM',
+        summary: 'Nota Follow-Back Commerciale aggiunta alla Scheda ARM',
         notes: noteText,
         performedBy: 'Commerciale Blue Arroyo',
         outcome: 'ANSWERED',
@@ -6127,7 +6126,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
         notes: noteText
       });
       renderAll();
-      setArmFeedback('✓ Nota Follow-Back salvata nella cronistoria ARM!');
+      setArmFeedback('Nota Follow-Back salvata nella cronistoria ARM!');
     }
 
     async function armApproveAndConvertClient(prospectId) {
@@ -6176,7 +6175,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
         totaleBiancheriaCliente: calcApp.totaleBiancheriaCliente,
         costoPulizieProdottiInclusi: calcApp.costoPulizieProdottiInclusi,
         linenItems: calcApp.linenItems,
-        hubZtlAssegnato: p.hubZtl || 'Ufficio Via Matteo Palmieri 20R · Magazzino Via dell\'Agnolo 72R (Santa Croce)',
+        hubZtlAssegnato: p.hubZtl || 'Ufficio Via Matteo Palmieri 20R',
         finestraOperativa: '10:00 – 14:30',
         protocolloQualita: 'Check-out fotografico certificato SHA-256 + Checklist 72 punti Grand Hotel',
         pbaAreaPmUrl: `/area-pm.html?client=${encodeURIComponent(dedicatedScope)}&email=${encodeURIComponent(cleanEmail)}`,
@@ -6212,7 +6211,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
         id: 'act-arm-approved-' + Date.now(),
         prospectId: p.id,
         type: 'CONTRACT',
-        summary: `✅ PREVENTIVO APPROVATO & CONVERTITO IN CLIENTE UFFICIALE (Scheda Tecnica ${schedaTecnicaId})`,
+        summary: `PREVENTIVO APPROVATO & CONVERTITO IN CLIENTE UFFICIALE (Scheda Tecnica ${schedaTecnicaId})`,
         notes: `Creata Area PM Dedicata (${dedicatedScope}), Area Cliente PBA e Scheda Tecnica (${schedaTecnicaId}).`,
         performedBy: 'Commerciale Blue Arroyo (admin@bluearroyo.it)',
         outcome: 'ANSWERED',
@@ -6231,7 +6230,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
 
       if (isLocalItassSyncAllowed()) {
         try {
-          await fetch('http://localhost:3000/api/crm/approve-client', {
+          await fetch('http://localhost:3001/api/crm/approve-client', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -6248,13 +6247,13 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
       }
 
       renderAll();
-      setArmFeedback(`✅ ${refName} approvato! Area PM Dedicata (${dedicatedScope}) e Scheda Tecnica ${schedaTecnicaId} generate.`);
+      setArmFeedback(`${refName} approvato! Area PM Dedicata (${dedicatedScope}) e Scheda Tecnica ${schedaTecnicaId} generate.`);
     }
 
     async function syncWithItassistanceCrmBackend() {
       if (!isLocalItassSyncAllowed()) return;
       try {
-        const res = await fetch('http://localhost:3000/api/crm/prospects');
+        const res = await fetch('http://localhost:3001/api/crm/prospects');
         if (res.ok) {
           const data = await res.json();
           const remoteList = Array.isArray(data) ? data : (Array.isArray(data.prospects) ? data.prospects : []);
@@ -6557,7 +6556,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
       const units = parseInt(document.getElementById('npUnits')?.value, 10) || 1;
       if (!Number.isFinite(price)) {
         const lblWait = document.getElementById('npMonthlyEstimateLabel');
-        if (lblWait) lblWait.textContent = '⏳ In attesa di prezzo valido…';
+        if (lblWait) lblWait.textContent = 'In attesa di prezzo valido…';
         return;
       }
       const monthly = Math.round(price * units * 5.5 * 10) / 10;
@@ -6868,14 +6867,14 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
               <h2 style="font-family:var(--font-display);font-size:1.5rem;color:var(--brand-navy);margin:2px 0 0;">Hub Crescita Commerciale: Funnel KPI (#20) · Outreach PM (#19) · Case Study (#98)</h2>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="pba-btn pba-btn--secondary pba-btn--compact" style="min-height:44px;" onclick="exportCrmFunnelCsv()">📥 Esporta Report Funnel CSV (#20)</button>
-              <button type="button" class="pba-btn pba-btn--ghost pba-btn--compact" style="min-height:44px;" onclick="toggleCrmGrowthHub()">Chiudi ✕</button>
+              <button type="button" class="pba-btn pba-btn--secondary pba-btn--compact" style="min-height:44px;" onclick="exportCrmFunnelCsv()">Esporta Report Funnel CSV (#20)</button>
+              <button type="button" class="pba-btn pba-btn--ghost pba-btn--compact" style="min-height:44px;" onclick="toggleCrmGrowthHub()">Chiudi ×</button>
             </div>
           </div>
 
           <!-- TASK #20: KPI FUNNEL REALE -->
           <div style="background:var(--brand-cream);border:1px solid var(--brand-border);border-radius:var(--radius-card);padding:16px;">
-            <div style="font-size:0.78rem;font-weight:700;color:var(--brand-navy);margin-bottom:10px;">📊 Task #20 — KPI Funnel Reale Lead → Sopralluogo/Prova → Preventivo → Contratto</div>
+            <div style="font-size:0.78rem;font-weight:700;color:var(--brand-navy);margin-bottom:10px;">Task #20 — KPI Funnel Reale Lead → Sopralluogo/Prova → Preventivo → Contratto</div>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px;">
               <div style="background:var(--brand-white);padding:12px;border-radius:var(--radius-btn-compact);border:1px solid var(--brand-border);">
                 <div style="font-size:0.7rem;color:var(--brand-muted);font-weight:600;">PROSPECT TOTALI REALI</div>
@@ -6906,7 +6905,7 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
             <!-- TASK #19 -->
             <div style="border:1px solid var(--brand-border);border-radius:var(--radius-card);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0;">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                <strong style="font-size:0.86rem;color:var(--brand-navy);">🎯 Task #19 — Lista Target PM Firenze &amp; Piano Outreach</strong>
+                <strong style="font-size:0.86rem;color:var(--brand-navy);">Task #19 — Lista Target PM Firenze &amp; Piano Outreach</strong>
                 <button type="button" class="pba-btn pba-btn--secondary pba-btn--compact" style="min-height:38px;" onclick="exportOutreachTargetsCsv()">CSV Target</button>
               </div>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;">
@@ -6922,8 +6921,8 @@ ${calc.packExternal ? `<option value="${calc.packPulizie}" selected>${escapeHtml
             <!-- TASK #98 -->
             <div style="border:1px solid var(--brand-border);border-radius:var(--radius-card);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0;">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                <strong style="font-size:0.86rem;color:var(--brand-navy);">⭐ Task #98 — Raccolta Recensioni PM &amp; Case Study Verificati</strong>
-                <a href="https://wa.me/?text=${encodeURIComponent('Buongiorno da Palazzo by Blue Arroyo! Saremmo felici di ricevere un vostro breve riscontro sul servizio Turnover Certificato 5★ Pack 1 per il nostro registro qualità. Grazie!')}" target="_blank" rel="noopener" class="pba-btn pba-btn--secondary pba-btn--compact" style="min-height:38px;text-decoration:none;">💬 Richiedi via WhatsApp</a>
+                <strong style="font-size:0.86rem;color:var(--brand-navy);">Task #98 — Raccolta Recensioni PM &amp; Case Study Verificati</strong>
+                <a href="https://wa.me/?text=${encodeURIComponent('Buongiorno da Palazzo by Blue Arroyo! Saremmo felici di ricevere un vostro breve riscontro sul servizio Turnover Certificato 5 Stelle Pack 1 per il nostro registro qualità. Grazie!')}" target="_blank" rel="noopener" class="pba-btn pba-btn--secondary pba-btn--compact" style="min-height:38px;text-decoration:none;">Richiedi via WhatsApp</a>
               </div>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;">
                 <input type="text" id="csClientName" placeholder="Cliente / PM Verificato *" style="padding:9px 10px;border:1px solid var(--brand-border-strong);border-radius:var(--radius-btn-compact);font-size:0.82rem;width:100%;box-sizing:border-box;">

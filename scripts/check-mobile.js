@@ -74,7 +74,7 @@ const ROUTES_ALL = [
   { url: '/ristrutturazione-toscana.html', name: 'seo-ristrutturazione-toscana', fullMatrix: true },
   { url: '/student-housing-pbsa-firenze-pisa.html', name: 'seo-student-housing', fullMatrix: true },
   { url: '/sviluppo-immobili-short-medium-term-firenze.html', name: 'seo-sviluppo-firenze', fullMatrix: true },
-  { url: '/crm.html?demo=1', name: 'crm-demo', fullMatrix: false, skipCssStatic: true }
+  { url: '/crm.html?demo=1', name: 'crm-demo', fullMatrix: true }
 ];
 
 function startStaticServer(rootDir) {
@@ -411,10 +411,8 @@ async function runDesktopAndSecurityAudit(browser, baseUrl, allErrors) {
     await page.goto(`${baseUrl}${r}`, { waitUntil: 'load' });
     await page.waitForTimeout(60);
     desktopChecks++;
-    if (r !== '/crm.html?demo=1') {
-      const errs = await evaluateViewportState(page, `desktop-1280x800`);
-      for (const e of errs) allErrors.push(`[Desktop-1280x800 | ${r}] ${e}`);
-    }
+    const errs = await evaluateViewportState(page, `desktop-1280x800`);
+    for (const e of errs) allErrors.push(`[Desktop-1280x800 | ${r}] ${e}`);
   }
 
   // Interactive Red Team + Estimator + BA + Staircase + XSS Prefill su Desktop

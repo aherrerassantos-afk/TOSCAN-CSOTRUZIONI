@@ -1,6 +1,6 @@
 # BOARD DI COORDINAMENTO — TOSCAN COSTRUZIONI (Piano 1 · Toscan Costruzioni)
 
-**Ultimo aggiornamento:** 11/11/2026 (`JUL-055` A5 + Chiusura definitiva `Task #102` e `YV-mw9mxsq8` · Avanzamento **100% (`102/102 Fatto` · `DEPLOY-READY toscan-100`)**: confermato ufficialmente che **Toscan Costruzioni opera sotto `BLUEARROYO S.R.L.` – Sede legale: Via Matteo Palmieri 20/R, 50122 Firenze (FI) · P.IVA / C.F. 07480210488 · REA FI-706161 · SDI M5UXCR1 · PEC: bluearroyosrl@pec.it · Capitale sociale: € 50.000,00 i.v.** e che i moduli admin locali restano attivi e aggregati da `/amministrazione` Holding)  
+**Ultimo aggiornamento:** 01/12/2026 (Chiusura Red Team Pre-Deploy, Flow 2026 su `crm.html`, CSP `vercel.json`, port `3001`, `.graphifyignore` + chiusura `inbox-manager.md` · Avanzamento tecnico **100% (`102/102 Fatto`)** · Restano 3 dati reali `[DA CONFERMARE]` in Holding per sblocco Regola Zero: metriche cantieri chiusi, testimonianze firmate, estremi polizze CAR/Decennale)  
 **Manager:** `pm-toscan`  
 **Riferimento modello economico:** `docs/modello-economico.md`  
 **Riferimento checklist:** `docs/checklist.csv` (**100% — 102/102 task `Fatto`**: 100 base + #101 Connettore Additivo + #102 Chiusa definitivamente su conferma di Julian `11/11`)  

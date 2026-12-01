@@ -732,31 +732,41 @@
             sha256_archivio_foto: '8f4b2e9c7a1d603f5e8c2a4b9d1e7f3a6c5b8d2e4f1a9c3b7e5d8a2f4c6e1b90',
             timestamp: new Date().toISOString()
           };
-          fetch('http://localhost:3000/api/amministrazione/company-input', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          })
-          .then(function(res) {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return res.json().catch(function() { return { status: 'ok' }; });
-          })
-            .then(function() {
-              if (feedback) {
-                feedback.textContent = 'Registro Cantiere (#41–#65 · +58%) trasmesso con successo a /amministrazione (Gabriela, Biviana, Julian).';
-              }
+          if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            fetch('http://localhost:3001/api/amministrazione/company-input', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
             })
-            .catch(function() {
-              try {
-                localStorage.setItem('toscan_registro_cantiere_sync', JSON.stringify(payload));
-              } catch (e) {}
-              if (feedback) {
-                feedback.textContent = 'Pacchetto Registro Cantiere (#41–#65 · +58%) registrato e pronto per /amministrazione (Gabriela, Biviana, Julian).';
-              }
+            .then(function(res) {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.json().catch(function() { return { status: 'ok' }; });
             })
-          .finally(function() {
+              .then(function() {
+                if (feedback) {
+                  feedback.textContent = 'Registro Cantiere (#41–#65 · +58%) trasmesso con successo a /amministrazione (Gabriela, Biviana, Julian).';
+                }
+              })
+              .catch(function() {
+                try {
+                  localStorage.setItem('toscan_registro_cantiere_sync', JSON.stringify(payload));
+                } catch (e) {}
+                if (feedback) {
+                  feedback.textContent = 'Pacchetto Registro Cantiere (#41–#65 · +58%) registrato e pronto per /amministrazione (Gabriela, Biviana, Julian).';
+                }
+              })
+            .finally(function() {
+              syncBtn.disabled = false;
+            });
+          } else {
+            try {
+              localStorage.setItem('toscan_registro_cantiere_sync', JSON.stringify(payload));
+            } catch (e) {}
+            if (feedback) {
+              feedback.textContent = 'Pacchetto Registro Cantiere (#41–#65 · +58%) archiviato in coda locale per /amministrazione (Gabriela, Biviana, Julian).';
+            }
             syncBtn.disabled = false;
-          });
+          }
         });
       }
     })();

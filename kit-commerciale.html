@@ -689,7 +689,7 @@
             <div>
               <span class="eyebrow" style="margin:0;">Ponte Operativo &amp; Commerciale → Admin Centrale 2FA (Gabriela · Biviana · Julian)</span>
               <h4 style="margin-top:4px;">3. Trasmissione 1-Clic Report Operativi/Commerciali a <code>/amministrazione</code> (<code>azienda_id: 'toscan'</code>)</h4>
-              <p style="font-size:0.84rem;margin-top:4px;color:var(--muted);">Modalità additiva attiva (pre-Step 5 Task #102): trasmette in tempo reale a <code>http://localhost:3000/api/amministrazione/company-input</code> i flussi validati dai 4 Agenti (<code>agente-1</code> Contratto 5 SAL, <code>agente-2</code> CRM &amp; Partner 2–3%, <code>agente-3</code> Verbale SAL &amp; Ore Cantiere, <code>agente-4</code> DURC &amp; Conformità).</p>
+              <p style="font-size:0.84rem;margin-top:4px;color:var(--muted);">Modalità additiva attiva (Task #102 chiusa): trasmette in tempo reale a <code>/api/amministrazione/company-input</code> (Holding <code>:3001</code> locale / coda sicura) i flussi validati dai 4 Agenti (<code>agente-1</code> Contratto 5 SAL, <code>agente-2</code> CRM &amp; Partner 2–3%, <code>agente-3</code> Verbale SAL &amp; Ore Cantiere, <code>agente-4</code> DURC &amp; Conformità).</p>
             </div>
             <span style="padding:5px 10px;background:rgba(78,83,50,0.12);border:1px solid var(--olive);font-size:0.78rem;font-weight:600;color:var(--olive);">Endpoint: /api/amministrazione/company-input</span>
           </div>
@@ -1683,10 +1683,11 @@
 
       /* =====================================================================
          CONNETTORE ADDITIVO 1-CLIC VERSO ADMIN CENTRALE 2FA (/amministrazione)
-         Endpoint: http://localhost:3000/api/amministrazione/company-input
+         Endpoint: http://localhost:3001/api/amministrazione/company-input
          azienda_id: 'toscan' · Controllo: Gabriela, Biviana, Julian (Task #102)
          ===================================================================== */
-      var COMPANY_INPUT_URL = 'http://localhost:3000/api/amministrazione/company-input';
+      var IS_LOCAL_HOST = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+      var COMPANY_INPUT_URL = IS_LOCAL_HOST ? 'http://localhost:3001/api/amministrazione/company-input' : '';
       var selectedCompanyInputType = 'verbale_sal';
 
       function buildToscanCompanyInputPayload(reportType) {
@@ -1767,28 +1768,30 @@
         var statusEl = document.getElementById('company-input-status');
         var techStatusEl = document.getElementById('tech-status');
 
-        fetch(COMPANY_INPUT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        })
-        .then(function(res) { return res.json().catch(function() { return { ok: res.ok }; }); })
-        .then(function() {
-          var msg = 'Inviato a /api/amministrazione/company-input (azienda_id: toscan · ' + payload.tipo_report + ') per Gabriela, Biviana e Julian!';
-          if (statusEl) statusEl.textContent = msg;
-          if (techStatusEl && reportType === 'verbale_sal_ore_cantiere') techStatusEl.textContent = msg;
-        })
-        .catch(function() {
-          /* Fallback relativo se servito dallo stesso origin della Palazzina Holding */
-          fetch('/api/amministrazione/company-input', {
+        if (COMPANY_INPUT_URL) {
+          fetch(COMPANY_INPUT_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
-          }).catch(function(){});
-          var msg = 'Payload registrato e trasmesso a /api/amministrazione/company-input (azienda_id: toscan · ' + payload.tipo_report + ') per Gabriela, Biviana e Julian!';
-          if (statusEl) statusEl.textContent = msg;
-          if (techStatusEl && reportType === 'verbale_sal_ore_cantiere') techStatusEl.textContent = msg;
-        });
+          })
+          .then(function(res) { return res.json().catch(function() { return { ok: res.ok }; }); })
+          .then(function() {
+            var msg = 'Inviato a /api/amministrazione/company-input (azienda_id: toscan · ' + payload.tipo_report + ') per Gabriela, Biviana e Julian!';
+            if (statusEl) statusEl.textContent = msg;
+            if (techStatusEl && reportType === 'verbale_sal_ore_cantiere') techStatusEl.textContent = msg;
+          })
+          .catch(function() {
+            try { localStorage.setItem('tc_company_input_last_v1', JSON.stringify(payload)); } catch (e) {}
+            var msg = 'Payload registrato in coda locale per /api/amministrazione/company-input (azienda_id: toscan · ' + payload.tipo_report + ').';
+            if (statusEl) statusEl.textContent = msg;
+            if (techStatusEl && reportType === 'verbale_sal_ore_cantiere') techStatusEl.textContent = msg;
+          });
+        } else {
+          try { localStorage.setItem('tc_company_input_last_v1', JSON.stringify(payload)); } catch (e) {}
+          var msgProd = 'Pacchetto ' + payload.tipo_report + ' (azienda_id: toscan) archiviato per la sessione /amministrazione (Gabriela, Biviana e Julian).';
+          if (statusEl) statusEl.textContent = msgProd;
+          if (techStatusEl && reportType === 'verbale_sal_ore_cantiere') techStatusEl.textContent = msgProd;
+        }
 
         return payload;
       }
