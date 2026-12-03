@@ -30,6 +30,7 @@ const VIEWPORTS = [
 
 const DESKTOP_ROUTES = [
   '/index.html',
+  '/capital-raising.html',
   '/data-room.html',
   '/preventivo-tipo.html',
   '/foglio-lavori.html',
@@ -44,14 +45,15 @@ const DESKTOP_ROUTES = [
 // Tutte le pagine pubbliche e interne (IT + EN) + i 5 ruoli interni + i livelli della Cipolla
 const ROUTES_ALL = [
   { url: '/index.html', name: 'index-it', fullMatrix: true, hasMenu: true },
+  { url: '/capital-raising.html', name: 'capital-raising', fullMatrix: true, hasMenu: true },
   { url: '/tuscany-renovation-contractor.html', name: 'index-en', fullMatrix: true, hasMenu: true },
-  { url: '/tuscany-hospitality-investment-general-contractor.html', name: 'hospitality-en', fullMatrix: true },
-  { url: '/blog.html', name: 'blog-it', fullMatrix: true },
-  { url: '/preventivo-tipo.html', name: 'preventivo-tipo', fullMatrix: true },
-  { url: '/data-room.html', name: 'data-room', fullMatrix: true },
-  { url: '/foglio-lavori.html', name: 'foglio-lavori', fullMatrix: true, hasModal: true },
-  { url: '/villa-claudia.html', name: 'villa-claudia', fullMatrix: true },
-  { url: '/partner-architetti-agenzie-property-manager-toscana.html', name: 'partner-b2b', fullMatrix: true },
+  { url: '/tuscany-hospitality-investment-general-contractor.html', name: 'hospitality-en', fullMatrix: true, hasMenu: true },
+  { url: '/blog.html', name: 'blog-it', fullMatrix: true, hasMenu: true },
+  { url: '/preventivo-tipo.html', name: 'preventivo-tipo', fullMatrix: true, hasMenu: true },
+  { url: '/data-room.html', name: 'data-room', fullMatrix: true, hasMenu: true },
+  { url: '/foglio-lavori.html', name: 'foglio-lavori', fullMatrix: true, hasModal: true, hasMenu: true },
+  { url: '/villa-claudia.html', name: 'villa-claudia', fullMatrix: true, hasMenu: true },
+  { url: '/partner-architetti-agenzie-property-manager-toscana.html', name: 'partner-b2b', fullMatrix: true, hasMenu: true },
   { url: '/styleguide.html', name: 'styleguide', fullMatrix: true },
   { url: '/kit-commerciale.html?role=dir', name: 'kit-role-dir', fullMatrix: true },
   { url: '/kit-commerciale.html?role=sales', name: 'kit-role-sales', fullMatrix: true },
@@ -59,20 +61,20 @@ const ROUTES_ALL = [
   { url: '/kit-commerciale.html?role=admin', name: 'kit-role-admin', fullMatrix: true },
   { url: '/kit-commerciale.html?role=hosp', name: 'kit-role-hosp', fullMatrix: true },
   { url: '/stato-cantiere.html', name: 'cantiere-L1', fullMatrix: true, hasCipolla: true },
-  { url: '/affitti-brevi-toscana.html', name: 'seo-affitti-brevi', fullMatrix: true },
-  { url: '/agriturismo-resort-arezzo-maremma-grosseto.html', name: 'seo-arezzo-maremma', fullMatrix: true },
-  { url: '/agriturismo-wine-resort-siena-val-dorcia.html', name: 'seo-siena-valdorcia', fullMatrix: true },
-  { url: '/arredo-contract-ffe-domotica-hotel-short-term-toscana.html', name: 'seo-arredo-ffe', fullMatrix: true },
-  { url: '/bonus-ristrutturazione-2026.html', name: 'seo-bonus-2026', fullMatrix: true },
-  { url: '/cambio-destinazione-uso-hotel-short-term-toscana.html', name: 'seo-cambio-uso', fullMatrix: true },
-  { url: '/costruzione-hotel-student-housing-toscana.html', name: 'seo-costruzione-hotel', fullMatrix: true },
-  { url: '/crowdfunding-immobiliare-chiuso-unico-investitore-toscana.html', name: 'seo-operazione-privata', fullMatrix: true },
-  { url: '/general-contractor-firenze.html', name: 'seo-gc-firenze', fullMatrix: true },
-  { url: '/hotel-ville-short-term-lucca-versilia.html', name: 'seo-lucca-versilia', fullMatrix: true },
-  { url: '/ristrutturazione-casale-toscano.html', name: 'seo-casale-toscano', fullMatrix: true },
-  { url: '/ristrutturazione-toscana.html', name: 'seo-ristrutturazione-toscana', fullMatrix: true },
-  { url: '/student-housing-pbsa-firenze-pisa.html', name: 'seo-student-housing', fullMatrix: true },
-  { url: '/sviluppo-immobili-short-medium-term-firenze.html', name: 'seo-sviluppo-firenze', fullMatrix: true }
+  { url: '/affitti-brevi-toscana.html', name: 'seo-affitti-brevi', fullMatrix: true, hasMenu: true },
+  { url: '/agriturismo-resort-arezzo-maremma-grosseto.html', name: 'seo-arezzo-maremma', fullMatrix: true, hasMenu: true },
+  { url: '/agriturismo-wine-resort-siena-val-dorcia.html', name: 'seo-siena-valdorcia', fullMatrix: true, hasMenu: true },
+  { url: '/arredo-contract-ffe-domotica-hotel-short-term-toscana.html', name: 'seo-arredo-ffe', fullMatrix: true, hasMenu: true },
+  { url: '/bonus-ristrutturazione-2026.html', name: 'seo-bonus-2026', fullMatrix: true, hasMenu: true },
+  { url: '/cambio-destinazione-uso-hotel-short-term-toscana.html', name: 'seo-cambio-uso', fullMatrix: true, hasMenu: true },
+  { url: '/costruzione-hotel-student-housing-toscana.html', name: 'seo-costruzione-hotel', fullMatrix: true, hasMenu: true },
+  { url: '/crowdfunding-immobiliare-chiuso-unico-investitore-toscana.html', name: 'seo-operazione-privata', fullMatrix: true, hasMenu: true },
+  { url: '/general-contractor-firenze.html', name: 'seo-gc-firenze', fullMatrix: true, hasMenu: true },
+  { url: '/hotel-ville-short-term-lucca-versilia.html', name: 'seo-lucca-versilia', fullMatrix: true, hasMenu: true },
+  { url: '/ristrutturazione-casale-toscano.html', name: 'seo-casale-toscano', fullMatrix: true, hasMenu: true },
+  { url: '/ristrutturazione-toscana.html', name: 'seo-ristrutturazione-toscana', fullMatrix: true, hasMenu: true },
+  { url: '/student-housing-pbsa-firenze-pisa.html', name: 'seo-student-housing', fullMatrix: true, hasMenu: true },
+  { url: '/sviluppo-immobili-short-medium-term-firenze.html', name: 'seo-sviluppo-firenze', fullMatrix: true, hasMenu: true }
 ];
 
 function startStaticServer(rootDir) {
@@ -448,6 +450,29 @@ async function runDesktopAndSecurityAudit(browser, baseUrl, allErrors) {
       allErrors.push(`[RedTeam XSS] Payload XSS eseguito/iniettato come DOM su ${xssRoute}`);
     }
   }
+
+  // Verifica Capital Raising interattiva su Desktop (simulatore, EN/IT, modale GDPR, accordion)
+  await page.goto(`${baseUrl}/capital-raising`, { waitUntil: 'load' });
+  await page.waitForTimeout(80);
+  const crNavLink = await page.locator('header .nav a[href="/capital-raising"]').count();
+  if (crNavLink < 1) {
+    allErrors.push('[Desktop-CapitalRaising] Link /capital-raising mancante nel menu desktop');
+  }
+  await page.locator('#amtPresets button[data-amt="50000"]').click();
+  await page.locator('#roi button[data-v="20"]').click();
+  const simTotText = await page.locator('#tot').textContent();
+  if (!simTotText || !simTotText.includes('60.000')) {
+    allErrors.push(`[Desktop-CapitalRaising] Simulatore non aggiornato (€50k @ 20% 1 ciclo): "${simTotText}"`);
+  }
+  await page.locator('#detAccordions .acc-trigger').first().click();
+  await page.locator('#langSwitch button[data-l="en"]').click();
+  const crH1En = await page.locator('h1').textContent();
+  if (!crH1En || !crH1En.toLowerCase().includes('capital raising')) {
+    allErrors.push(`[Desktop-CapitalRaising] Switch EN non aggiornato su H1: "${crH1En}"`);
+  }
+  await page.locator('#langSwitch button[data-l="it"]').click();
+  await page.locator('#btnOpenPrivacy').click();
+  await page.locator('#btnCloseLegal').click();
 
   if (alertFired) allErrors.push('[RedTeam XSS] Dialog JS inatteso attivato');
   for (const re of runtimeErrors) allErrors.push(`[Runtime/404] ${re}`);

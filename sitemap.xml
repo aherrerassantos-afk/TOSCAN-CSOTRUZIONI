@@ -12,6 +12,14 @@
     <priority>1.0</priority>
   </url>
 
+  <!-- Capital Raising & Struttura PRI -->
+  <url>
+    <loc>https://toscancostruzioni.it/capital-raising</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+
   <!-- Foglio Lavori & Deal Flow Hospitality -->
   <url>
     <loc>https://toscancostruzioni.it/foglio-lavori.html</loc>

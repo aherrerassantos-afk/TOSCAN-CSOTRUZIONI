@@ -167,7 +167,8 @@ html.no-preload .preloader { display: none; }
 .top.scrolled .brand-t b em { color: var(--terracotta-strong); }
 .brand-t small { display: block; font: 400 .75rem/1.2 var(--sans); letter-spacing: .04em; opacity: .75; margin-top: 4px; }
 .nav { display: none; justify-content: center; gap: 2px; }
-.nav a { position: relative; min-height: 44px; display: inline-flex; align-items: center; padding: 8px 14px; font: 400 .9375rem/1 var(--sans); opacity: .86; transition: opacity 200ms ease; }
+.nav a { position: relative; min-height: 44px; display: inline-flex; align-items: center; padding: 8px 10px; font: 400 .875rem/1 var(--sans); white-space: nowrap; opacity: .86; transition: opacity 200ms ease; }
+@media (min-width: 1220px) { .nav a { padding: 8px 14px; font-size: .9375rem; } }
 .nav a::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 1px; background: var(--terracotta); transform: scaleX(0); transform-origin: right; transition: transform 320ms var(--ease-out); }
 .nav a.active { opacity: 1; }
 .nav a.active::after { transform: scaleX(1); transform-origin: left; }
@@ -197,7 +198,7 @@ html.no-preload .preloader { display: none; }
 .menu-open .mnav a.ml { opacity: 1; transform: none; }
 .menu-open .mnav a.ml:nth-child(1) { transition-delay: 170ms; } .menu-open .mnav a.ml:nth-child(2) { transition-delay: 215ms; }
 .menu-open .mnav a.ml:nth-child(3) { transition-delay: 250ms; } .menu-open .mnav a.ml:nth-child(4) { transition-delay: 278ms; }
-.menu-open .mnav a.ml:nth-child(5) { transition-delay: 300ms; } .menu-open .mnav a.ml:nth-child(6) { transition-delay: 316ms; }
+.menu-open .mnav a.ml:nth-child(5) { transition-delay: 300ms; } .menu-open .mnav a.ml:nth-child(6) { transition-delay: 316ms; } .menu-open .mnav a.ml:nth-child(7) { transition-delay: 330ms; }
 .mnav-foot { margin-top: auto; padding-top: 32px; display: grid; gap: 12px; color: var(--on-dark-muted); font-size: .9375rem; }
 .mnav-foot .btn { width: 100%; }
 
@@ -857,6 +858,7 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
       <a href="#servizi" data-i18n="nav1">Servizi</a>
       <a href="#progetti" data-i18n="nav2">Progetti</a>
       <a href="#come-lavoriamo" data-i18n="nav3">Come lavoriamo</a>
+      <a href="/capital-raising" data-i18n="nav_cr">Capital Raising</a>
       <a href="#chi-siamo" data-i18n="nav4">Chi siamo</a>
       <a href="#contatti" data-i18n="nav5">Contatti</a>
     </nav>
@@ -875,9 +877,10 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
     <a class="ml" href="#servizi"><small>01</small><span data-i18n="nav1">Servizi</span></a>
     <a class="ml" href="#progetti"><small>02</small><span data-i18n="nav2">Progetti</span></a>
     <a class="ml" href="#come-lavoriamo"><small>03</small><span data-i18n="nav3">Come lavoriamo</span></a>
-    <a class="ml" href="#stima"><small>04</small><span data-i18n="nav6">Stima rapida</span></a>
-    <a class="ml" href="#chi-siamo"><small>05</small><span data-i18n="nav4">Chi siamo</span></a>
-    <a class="ml" href="#contatti"><small>06</small><span data-i18n="nav5">Contatti</span></a>
+    <a class="ml" href="/capital-raising"><small>04</small><span data-i18n="nav_cr">Capital Raising</span></a>
+    <a class="ml" href="#stima"><small>05</small><span data-i18n="nav6">Stima rapida</span></a>
+    <a class="ml" href="#chi-siamo"><small>06</small><span data-i18n="nav4">Chi siamo</span></a>
+    <a class="ml" href="#contatti"><small>07</small><span data-i18n="nav5">Contatti</span></a>
   </div>
   <div class="mnav-foot">
     <button type="button" class="btn btn-primary" data-open="quote"><span data-i18n="hero_cta">Studio di fattibilità gratuito in 48h</span></button>
@@ -1446,6 +1449,7 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
         <li><a href="/cambio-destinazione-uso-hotel-short-term-toscana.html" data-i18n="fl4">Cambi di destinazione d'uso</a></li>
         <li><a href="/bonus-ristrutturazione-2026.html" data-i18n="fl5">Guida ai bonus edilizi 2026</a></li></ul></div>
       <div><h4 data-i18n="fh2">Risorse</h4><ul>
+        <li><a href="/capital-raising" data-i18n="nav_cr">Capital Raising</a></li>
         <li><a href="/data-room" data-i18n="fl6">Contratto tipo e polizze</a></li>
         <li><a href="/preventivo-tipo" data-i18n="fl7">Preventivo tipo</a></li>
         <li><a href="/foglio-lavori" data-i18n="fl_cases">Casi studio prima/dopo</a></li>
@@ -1620,7 +1624,7 @@ var L = function (o) { return o[lang] || o.it; };
    I18N — l'italiano è nel DOM, l'inglese qui
    ========================================================================= */
 var EN = {
-  skip: 'Skip to content', nav1: 'Services', nav2: 'Projects', nav3: 'How we work', nav4: 'About us', nav5: 'Contact', nav6: 'Quick estimate', cta_top: 'Feasibility study',
+  skip: 'Skip to content', nav1: 'Services', nav2: 'Projects', nav3: 'How we work', nav_cr: 'Capital Raising', nav4: 'About us', nav5: 'Contact', nav6: 'Quick estimate', cta_top: 'Feasibility study',
   hero_eyebrow: 'General contractor · Florence and Tuscany', hero_l1: 'We turn your property', hero_l2: 'into an asset that performs.', hero_l3: '<em>Fixed price, guaranteed timing.</em>',
   hero_lead: 'We renovate and convert hotels, agriturismi, farmhouses and short and mid-stay apartments across Tuscany, turnkey. With the <strong>Toscan Method</strong>, design, permits, works, furnishing and guest-management start-up sit in one contract, at <strong>€1,350–2,400/m²</strong> with delivery in <strong>5–12 months</strong>.',
   hero_cta: 'Free feasibility study in 48h', hero_cta2: 'See our work and the before/after', hero_quote: '“Where others choose between speed and beauty, we designed systems to achieve both.”',

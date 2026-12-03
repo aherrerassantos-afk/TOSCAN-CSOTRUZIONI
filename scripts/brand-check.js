@@ -221,7 +221,7 @@ if (/250\s*€\/giorno|60\s*°\s*C|IT06TOSCAN2005FI|Itassitance/i.test(llmsTxt))
   fail('llms.txt', 'Trovati valori obsoleti o refusi in llms.txt');
 }
 
-// 6. Red Team Static Secret Scan (su tutti i file serviti)
+// 6. Red Team Static Secret Scan (su tutti i file serviti inclusi api/*.js)
 const secretScanExts = new Set(['.html', '.js', '.json', '.css', '.txt', '.xml']);
 const secretPatterns = [
   /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,
@@ -242,6 +242,43 @@ for (const f of fs.readdirSync(ROOT)) {
     if (pat.test(txt)) {
       fail('SECRET-SCAN', `Possibile segreto/chiave sensibile rilevata in ${f} (${pat})`);
     }
+  }
+}
+
+const apiDir = path.join(ROOT, 'api');
+checksRun++;
+if (!fs.existsSync(path.join(apiDir, 'capital-raising-lead.js'))) {
+  fail('api', 'Endpoint api/capital-raising-lead.js mancante');
+} else {
+  for (const f of fs.readdirSync(apiDir).filter(x => x.endsWith('.js'))) {
+    checksRun++;
+    const txt = fs.readFileSync(path.join(apiDir, f), 'utf8');
+    for (const pat of secretPatterns) {
+      if (pat.test(txt)) {
+        fail('SECRET-SCAN', `Possibile segreto/chiave sensibile rilevata in api/${f} (${pat})`);
+      }
+    }
+  }
+}
+
+// 7. Verifica presenza /capital-raising su menu pubblici, vercel.json e sitemap.xml
+checksRun++;
+if (!fs.existsSync(path.join(ROOT, 'capital-raising.html'))) {
+  fail('capital-raising', 'File capital-raising.html mancante');
+}
+if (!rewriteSet.has('capital-raising')) {
+  fail('vercel.json', 'Manca rewrite /capital-raising -> /capital-raising.html');
+}
+if (!sitemapXml.includes('https://toscancostruzioni.it/capital-raising')) {
+  fail('sitemap.xml', 'Manca URL https://toscancostruzioni.it/capital-raising in sitemap.xml');
+}
+const internalOnlyHtml = new Set(['kit-commerciale.html', 'stato-cantiere.html', 'styleguide.html']);
+for (const file of toscanHtmlFiles) {
+  if (internalOnlyHtml.has(file)) continue;
+  checksRun++;
+  const raw = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  if (!/href=["']\/capital-raising(?:\?lang=en)?["']/i.test(raw)) {
+    fail(file, 'Manca link /capital-raising nel menu pubblico desktop/mobile');
   }
 }
 

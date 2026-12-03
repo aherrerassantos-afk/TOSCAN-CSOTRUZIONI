@@ -7,6 +7,7 @@
     { "source": "/crm.html", "destination": "https://smartsbookings.com/admin/crm", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/capital-raising", "destination": "/capital-raising.html" },
     { "source": "/villa-claudia", "destination": "/villa-claudia.html" },
     { "source": "/foglio-lavori", "destination": "/foglio-lavori.html" },
     { "source": "/data-room", "destination": "/data-room.html" },

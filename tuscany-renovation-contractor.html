@@ -335,20 +335,23 @@
       margin-top: 2px;
       letter-spacing: 0.02em;
     }
+    .site-header .container { max-width: 1320px; }
     .nav-menu {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(14px, 2vw, 28px);
+      flex-wrap: wrap;
+      gap: clamp(10px, 1.1vw, 20px);
       list-style: none;
       min-width: 0;
     }
     .nav-menu a {
       color: var(--ink);
       text-decoration: none;
-      font-size: 0.98rem;
+      font-size: 0.875rem;
       font-weight: 500;
       padding: 8px 0;
+      white-space: nowrap;
     }
     .nav-menu a:hover { color: var(--terracotta-strong); }
     .header-actions {
@@ -1384,6 +1387,7 @@
           <li><a href="#servizi">Services &amp; Costs</a></li>
           <li><a href="#progetti">Case Studies</a></li>
           <li><a href="#come-lavoriamo">How We Work</a></li>
+          <li><a href="/capital-raising?lang=en">Capital Raising</a></li>
           <li><a href="#contatti">Contact</a></li>
         </ul>
       </nav>
@@ -1401,6 +1405,7 @@
         <li><a href="#servizi">Services &amp; Costs</a></li>
         <li><a href="#progetti">Case Studies</a></li>
         <li><a href="#come-lavoriamo">How We Work</a></li>
+        <li><a href="/capital-raising?lang=en">Capital Raising</a></li>
         <li><a href="#contatti">Contact</a></li>
         <li><a href="/" lang="it">Versione Italiana (IT)</a></li>
       </ul>
@@ -2089,6 +2094,7 @@
         <div>
           <h4>Tools &amp; Documentation</h4>
           <ul>
+            <li><a href="/capital-raising?lang=en">Capital Raising &amp; PRI</a></li>
             <li><a href="/blog">Journal &amp; 1-to-1 Masterclasses (€150)</a></li>
             <li><a href="/stato-cantiere?view=dettaglio-cantiere&amp;quota=2000#dettaglio-cantiere">Approved Members Area (from €2,000)</a></li>
             <li><a href="/preventivo-tipo">Itemized PDF Quote</a></li>

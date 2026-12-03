@@ -229,6 +229,32 @@
         overflow-wrap: anywhere;
       }
     }
+  
+    /* Menu desktop & mobile hamburger Flow 2026 */
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; gap: 14px; min-height: 76px; }
+    .nav-bar .brand { min-width: 0; flex: 0 1 auto; }
+    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 0.9rem; font-weight: 500; min-width: 0; }
+    .nav-links a { white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+    .nav-actions { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+    .nav-actions .btn { white-space: nowrap; }
+    .burger { display: none; width: 48px; height: 48px; min-width: 48px; min-height: 48px; flex: 0 0 48px; place-content: center; border: 1px solid var(--border-control, #756B5E); border-radius: var(--radius, 2px); background: var(--paper, #FAF6F0); color: var(--ink, #1F1B17); cursor: pointer; }
+    .burger span { display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform 240ms ease; }
+    .burger span + span { margin-top: 6px; }
+    .burger[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
+    .burger[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+    .mobile-drawer { display: none; background: var(--paper, #FAF6F0); border-top: 1px solid var(--line, #C4BBA6); padding: 12px max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); max-height: calc(100dvh - 76px); overflow-y: auto; }
+    .mobile-drawer.is-open { display: grid; gap: 4px; }
+    .mobile-drawer a { display: flex; align-items: center; min-height: 48px; padding: 8px 0; font-size: 1rem; font-weight: 500; color: var(--ink, #1F1B17); border-bottom: 1px solid var(--line, #C4BBA6); text-decoration: none; }
+    .mobile-drawer .mobile-drawer-cta { margin-top: 10px; display: grid; gap: 8px; }
+    .mobile-drawer .mobile-drawer-cta a, .mobile-drawer .mobile-drawer-cta button { border-bottom: 0; width: 100%; min-height: 52px; justify-content: center; }
+    @media (max-width: 1080px) {
+      .nav-bar { flex-wrap: nowrap !important; }
+      .nav-bar .brand { flex: 1 1 0; }
+      .nav-links { display: none !important; }
+      .nav-actions .nav-hide-sm { display: none !important; }
+      .burger { display: grid; }
+    }
+    @media print { .burger, .mobile-drawer { display: none !important; } }
   </style>
 </head>
 <body>
@@ -242,12 +268,27 @@
       <nav class="nav-links" aria-label="Menu principale">
         <a href="/#servizi">Servizi</a>
         <a href="/foglio-lavori">Progetti</a>
-        <a href="/data-room">Contratto Tipo</a>
+        <a href="/data-room">Contratto</a>
         <a href="/preventivo-tipo">Preventivo PDF</a>
+        <a href="/capital-raising">Capital Raising</a>
         <a href="/#contatti">Contatti</a>
       </nav>
-      <a href="/#contatti" class="btn btn-primary">Studio di fattibilità gratuito</a>
+      <div class="nav-actions">
+        <a href="/#contatti" class="btn btn-primary nav-hide-sm">Studio di fattibilità gratuito</a>
+        <button type="button" class="burger" id="tcBurger" aria-label="Apri il menu" aria-expanded="false" aria-controls="tcMobileDrawer"><span></span><span></span></button>
+      </div>
     </div>
+    <nav class="mobile-drawer" id="tcMobileDrawer" aria-label="Menu mobile" aria-hidden="true">
+      <a href="/#servizi">Servizi</a>
+      <a href="/foglio-lavori">Progetti</a>
+      <a href="/data-room">Contratto</a>
+      <a href="/preventivo-tipo">Preventivo PDF</a>
+      <a href="/capital-raising">Capital Raising</a>
+      <a href="/#contatti">Contatti</a>
+      <div class="mobile-drawer-cta">
+        <a href="/#contatti" class="btn btn-primary">Studio di fattibilità gratuito</a>
+      </div>
+    </nav>
   </header>
 
   <main class="container">
@@ -434,5 +475,26 @@
     </div>
   </footer>
 
+
+  <script>
+    (function () {
+      var btn = document.getElementById('tcBurger');
+      var drawer = document.getElementById('tcMobileDrawer');
+      if (!btn || !drawer) return;
+      function toggle(force) {
+        var open = typeof force === 'boolean' ? force : !drawer.classList.contains('is-open');
+        drawer.classList.toggle('is-open', open);
+        drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      btn.addEventListener('click', function () { toggle(); });
+      drawer.querySelectorAll('a, button').forEach(function (el) {
+        el.addEventListener('click', function () { toggle(false); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && drawer.classList.contains('is-open')) toggle(false);
+      });
+    })();
+  </script>
 </body>
 </html>
