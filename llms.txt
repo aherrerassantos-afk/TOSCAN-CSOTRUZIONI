@@ -58,10 +58,8 @@ Le opportunità immobiliari della sezione **Capital Raising & Struttura PRI** (`
 - [Preventivo Standard PDF e Distinta Voci (`/preventivo-tipo`)](https://toscancostruzioni.it/preventivo-tipo)
 - [Progetti e Casi Studio Prima/Dopo (`/foglio-lavori`)](https://toscancostruzioni.it/foglio-lavori)
 - [Progetto Esecutivo Villa Claudia (`/villa-claudia`)](https://toscancostruzioni.it/villa-claudia)
-- [Portale Stato Cantiere 5 SAL (`/stato-cantiere`)](https://toscancostruzioni.it/stato-cantiere)
 - [Blog & Guida Edilizia + Percorso Step 1–5 (`/blog`)](https://toscancostruzioni.it/blog)
 - [Programma Partner Architetti, Agenzie, Property Manager (`/partner`)](https://toscancostruzioni.it/partner)
-- [Scheda Kit Commerciale (`/kit-commerciale`)](https://toscancostruzioni.it/kit-commerciale)
 - [English Version — Tuscany Renovation Contractor (`/tuscany-renovation-contractor.html`)](https://toscancostruzioni.it/tuscany-renovation-contractor.html)
 - [Tuscany Hospitality Investment General Contractor (EN)](https://toscancostruzioni.it/tuscany-hospitality-investment-general-contractor.html)
 

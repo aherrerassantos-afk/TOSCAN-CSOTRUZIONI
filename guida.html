@@ -78,7 +78,7 @@
         {
           "@type": "HowToStep",
           "position": 4,
-          "name": "Consulta Contratto Tipo 5 SAL, Stato Cantiere e Villa Claudia",
+          "name": "Consulta Contratto Tipo 5 SAL, Polizze e Villa Claudia",
           "text": "Apri Data Room (/data-room) per contratto a corpo art. 1655 c.c., polizze CAR/RC e garanzia decennale, oppure /villa-claudia e /foglio-lavori per i casi studio.",
           "url": "https://toscancostruzioni.it/data-room"
         }
@@ -116,7 +116,7 @@
           "name": "Dove consulto il Contratto Tipo, le polizze e i casi studio?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nel footer di ogni pagina clicca Contratto tipo e polizze (/data-room), Casi studio prima/dopo (/foglio-lavori), Villa Claudia (/villa-claudia) oppure Portale stato cantiere 5 SAL (/stato-cantiere)."
+            "text": "Nel footer di ogni pagina clicca Contratto tipo e polizze (/data-room), Casi studio prima/dopo (/foglio-lavori) oppure Villa Claudia (/villa-claudia)."
           }
         }
       ]
@@ -358,7 +358,7 @@ footer { background: var(--ink); color: var(--on-dark-muted); padding: 64px 0 ca
     <a class="ml" href="/#progetti"><small>03</small><span data-i18n="nav_prj">Progetti</span></a>
     <a class="ml" href="/capital-raising"><small>04</small><span data-i18n="nav_cr">Capital Raising</span></a>
     <a class="ml" href="/data-room"><small>05</small><span data-i18n="nav_dr">Data Room</span></a>
-    <a class="ml" href="/guida"><small>06</small><span data-i18n="nav_guide">Guida · Dove clicco?</span></a>
+    <a class="ml" href="/guida"><small>06</small><span data-i18n="nav_guide_m">Guida · Dove clicco?</span></a>
     <a class="ml" href="/#contatti"><small>07</small><span data-i18n="nav_cnt">Contatti</span></a>
   </div>
   <div class="mnav-foot">
@@ -433,10 +433,8 @@ footer { background: var(--ink); color: var(--on-dark-muted); padding: 64px 0 ca
             <li><a href="/preventivo-tipo"><span>Preventivo Standard PDF</span><span class="path">/preventivo-tipo</span></a></li>
             <li><a href="/foglio-lavori"><span>Progetti e Casi Studio Prima/Dopo</span><span class="path">/foglio-lavori</span></a></li>
             <li><a href="/villa-claudia"><span>Villa Claudia (Montespertoli, FI)</span><span class="path">/villa-claudia</span></a></li>
-            <li><a href="/stato-cantiere"><span>Stato Cantiere · Percorso 5 SAL</span><span class="path">/stato-cantiere</span></a></li>
             <li><a href="/blog"><span>Blog &amp; Masterclass Step 1–5</span><span class="path">/blog</span></a></li>
             <li><a href="/partner"><span>Programma Partner (B2B)</span><span class="path">/partner</span></a></li>
-            <li><a href="/kit-commerciale"><span>Kit Commerciale</span><span class="path">/kit-commerciale</span></a></li>
           </ul>
         </article>
 
@@ -516,7 +514,7 @@ footer { background: var(--ink); color: var(--on-dark-muted); padding: 64px 0 ca
     { id: 'masterclass', it: 'Masterclass 150 €', en: 'Masterclass €150' },
     { id: 'investitore', it: 'Capital Raising PRI', en: 'Capital Raising PRI' },
     { id: 'progetti', it: 'Progetti & Villa Claudia', en: 'Projects & Villa Claudia' },
-    { id: 'documenti', it: 'Contratto, Cantiere & Partner', en: 'Contract, Site & Partners' }
+    { id: 'documenti', it: 'Contratto & Partner', en: 'Contract & Partners' }
   ];
 
   var PATHS = [
@@ -649,17 +647,15 @@ footer { background: var(--ink); color: var(--on-dark-muted); padding: 64px 0 ca
       cat: 'documenti',
       badge: { it: 'Data Room · Contratto 5 SAL', en: 'Data Room · 5-Step Contract' },
       where: { it: 'Footer → Contratto tipo e polizze (/data-room)', en: 'Footer → Standard contract (/data-room)' },
-      title: { it: 'Leggere Contratto Tipo 5 SAL, Polizze e Stato Cantiere', en: 'Read Standard Contract, Insurance & Site Portal' },
+      title: { it: 'Leggere Contratto Tipo 5 SAL e Polizze', en: 'Read Standard Contract & Insurance' },
       steps: {
         it: [
           'Clicca "Leggi le clausole del contratto tipo" in Homepage oppure "Contratto tipo e polizze" (/data-room) nel footer.',
-          'Verifica Prezzo Chiuso Toscan, 5 SAL, penale 150 €/gg (max 5%), Polizza CAR/RC, DURC e Garanzia Decennale (art. 1669 c.c.).',
-          'Per il portale dedicato ai committenti clicca "Portale stato cantiere 5 SAL" (/stato-cantiere) nel footer.'
+          'Verifica Prezzo Chiuso Toscan, 5 SAL, penale 150 €/gg (max 5%), Polizza CAR/RC, DURC e Garanzia Decennale (art. 1669 c.c.).'
         ],
         en: [
           'Click "Read the key clauses of the standard contract" on Home or open /data-room from the footer.',
-          'Review fixed-price terms, 5 payments, €150/day penalty (max 5%), CAR/RC insurance and 10-year warranty.',
-          'Open /stato-cantiere from the footer for the 5-step site status portal.'
+          'Review fixed-price terms, 5 payments, €150/day penalty (max 5%), CAR/RC insurance and 10-year warranty.'
         ]
       },
       url: '/data-room',
@@ -667,17 +663,17 @@ footer { background: var(--ink); color: var(--on-dark-muted); padding: 64px 0 ca
     },
     {
       cat: 'documenti',
-      badge: { it: 'B2B · Partner & Kit', en: 'B2B · Partners & Kit' },
+      badge: { it: 'B2B · Partner & Guide', en: 'B2B · Partners & Guides' },
       where: { it: 'Footer → Programma partner (/partner)', en: 'Footer → Partner programme (/partner)' },
-      title: { it: 'Accedere a Programma Partner e Kit Commerciale', en: 'Open Partner Programme & Commercial Kit' },
+      title: { it: 'Accedere al Programma Partner e alle Guide Locali', en: 'Open Partner Programme & Regional Guides' },
       steps: {
         it: [
           'Per studi di architettura, geometri, agenzie immobiliari e property manager clicca "Programma partner" (/partner) nel footer.',
-          'Per consultare la scheda commerciale operativa apri /kit-commerciale.'
+          'Per consultare tutte le guide regionali e verticali in Toscana scorri alla sezione Tutte le rotte verificate (#mappa-pagine).'
         ],
         en: [
           'For architects, surveyors, agencies and property managers click "Partner programme" (/partner) in the footer.',
-          'To open the commercial sheet go to /kit-commerciale.'
+          'To browse all regional and vertical guides in Tuscany scroll to All verified routes (#mappa-pagine).'
         ]
       },
       url: '/partner',
@@ -703,7 +699,7 @@ footer { background: var(--ink); color: var(--on-dark-muted); padding: 64px 0 ca
   var I18N = {
     en: {
       skip: 'Skip to content', nav_svc: 'Services', nav_prj: 'Projects', nav_how: 'How we work', nav_cr: 'Capital Raising',
-      nav_guide: 'Guide', nav_dr: 'Data Room', nav_cnt: 'Contact', cta_top: 'Feasibility study',
+      nav_guide: 'Guide', nav_guide_m: 'Guide · Where do I click?', nav_dr: 'Data Room', nav_cnt: 'Contact', cta_top: 'Feasibility study',
       open_widget: 'Open "Where do I click?"',
       hero_eyebrow: 'Public Interactive Map · Static Local Guide · BLUEARROYO S.R.L.',
       hero_t1: 'Interactive Guide:', hero_t2: '"Where do I click?"',

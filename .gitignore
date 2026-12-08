@@ -1,5 +1,7 @@
 .claude/
-.agents/
+.agents/agents/
+.agents/skills/
+.agents/rules/00-coordinamento.md
 .vercel
 node_modules/
 bob/node_modules/

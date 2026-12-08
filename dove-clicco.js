@@ -154,18 +154,16 @@
       cat: 'documenti',
       url: '/data-room',
       badge: { it: 'Contratto 5 SAL · Polizze', en: '5-Step Contract · Insurance' },
-      title: { it: 'Consulta Contratto Tipo, Polizze e Stato Cantiere', en: 'Review Standard Contract, Policies & Site Portal' },
+      title: { it: 'Consulta Contratto Tipo, Polizze e Capitolato', en: 'Review Standard Contract, Policies & Specs' },
       where: { it: 'Footer → Contratto tipo e polizze (/data-room)', en: 'Footer → Standard contract and insurance (/data-room)' },
       steps: {
         it: [
           'In Home clicca "Leggi le clausole del contratto tipo" oppure nel footer clicca "Contratto tipo e polizze" (/data-room).',
-          'Trovi Prezzo Chiuso Toscan, 5 SAL, penale 150 €/gg (max 5%), DURC, CAR/RC e Garanzia Decennale art. 1669 c.c.',
-          'Per la vista avanzamento lavori per committenti apri "Portale stato cantiere 5 SAL" (/stato-cantiere).'
+          'Trovi Prezzo Chiuso Toscan, 5 SAL, penale 150 €/gg (max 5%), DURC, CAR/RC e Garanzia Decennale art. 1669 c.c.'
         ],
         en: [
           'On Home click "Read the key clauses of the standard contract" or open /data-room from the footer.',
-          'Review Toscan Fixed Price, 5 payments, €150/day penalty (max 5%), CAR/RC insurance and 10-year warranty.',
-          'For the 5-step site status portal open /stato-cantiere.'
+          'Review Toscan Fixed Price, 5 payments, €150/day penalty (max 5%), CAR/RC insurance and 10-year warranty.'
         ]
       },
       cta: { it: 'Apri Data Room', en: 'Open Data Room' }
@@ -174,18 +172,16 @@
       id: 'partner-kit',
       cat: 'documenti',
       url: '/partner',
-      badge: { it: 'B2B · Partner & Kit', en: 'B2B · Partners & Kit' },
-      title: { it: 'Programma Partner, Kit Commerciale e Guide Locali', en: 'Partner Programme, Commercial Kit & Regional Guides' },
-      where: { it: 'Footer → Programma partner (/partner) · /kit-commerciale', en: 'Footer → Partner programme (/partner) · /kit-commerciale' },
+      badge: { it: 'B2B · Partner & Guide', en: 'B2B · Partners & Guides' },
+      title: { it: 'Programma Partner B2B e Guide Locali', en: 'B2B Partner Programme & Regional Guides' },
+      where: { it: 'Footer → Programma partner (/partner)', en: 'Footer → Partner programme (/partner)' },
       steps: {
         it: [
           'Per studi di architettura, geometri, agenzie e property manager clicca "Programma partner" (/partner) nel footer.',
-          'Per la scheda commerciale operativa apri /kit-commerciale.',
           'Per tutte le guide regionali (Firenze, Chianti, Siena, Versilia, Maremma) e la mappa completa visita /guida.'
         ],
         en: [
           'For architects, surveyors, agencies and property managers open "Partner programme" (/partner) in the footer.',
-          'For the commercial role sheet open /kit-commerciale.',
           'For all regional guides and the interactive map visit /guida.'
         ]
       },
@@ -476,7 +472,7 @@
     var guideA = document.createElement('a');
     guideA.className = 'dc-guide-link';
     guideA.id = 'dcGuideLink';
-    guideA.href = '/guida';
+    guideA.href = lang === 'en' ? '/guida?lang=en' : '/guida';
     var gSpan = document.createElement('span');
     gSpan.textContent = copy.fullGuide;
     guideA.append(gSpan, svgIcon('arrow'));
@@ -520,7 +516,10 @@
       if (catObj) btn.textContent = catObj[lang];
     });
     var gl = document.getElementById('dcGuideLink');
-    if (gl && gl.firstChild) gl.firstChild.textContent = copy.fullGuide;
+    if (gl) {
+      if (gl.firstChild) gl.firstChild.textContent = copy.fullGuide;
+      gl.href = lang === 'en' ? '/guida?lang=en' : '/guida';
+    }
     renderResults(document.getElementById('dcBody'), lang);
   }
 
