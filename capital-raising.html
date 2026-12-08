@@ -371,6 +371,7 @@ dialog.modal::backdrop { background: rgba(31,27,23,.68); }
       <a href="/capital-raising" class="active" data-i18n="nav_cr">Capital Raising</a>
       <a href="/#chi-siamo" data-i18n="nav_who">Chi siamo</a>
       <a href="/#contatti" data-i18n="nav_cnt">Contatti</a>
+      <a href="/guida" data-i18n="nav_guide">Guida</a>
     </nav>
     <div class="top-r">
       <div class="lang" id="langSwitch" data-lang="it" role="group" aria-label="Lingua / Language">
@@ -390,6 +391,7 @@ dialog.modal::backdrop { background: rgba(31,27,23,.68); }
     <a class="ml" href="/capital-raising"><small>04</small><span data-i18n="nav_cr">Capital Raising</span></a>
     <a class="ml" href="/#chi-siamo"><small>05</small><span data-i18n="nav_who">Chi siamo</span></a>
     <a class="ml" href="/#contatti"><small>06</small><span data-i18n="nav_cnt">Contatti</span></a>
+    <a class="ml" href="/guida"><small>07</small><span data-i18n="nav_guide_m">Guida · Dove clicco?</span></a>
   </div>
   <div class="mnav-foot">
     <a class="btn btn-primary" href="#dossier" data-i18n="cta_dossier">Richiedi dossier</a>
@@ -821,6 +823,7 @@ dialog.modal::backdrop { background: rgba(31,27,23,.68); }
         <li><a href="/#servizi">Servizi General Contractor</a></li>
         <li><a href="/data-room">Contratto Tipo 5 SAL</a></li>
         <li><a href="/preventivo-tipo">Preventivo Standard PDF</a></li>
+        <li><a href="/guida">Guida "Dove clicco?"</a></li>
       </ul></div>
       <div><h4 data-i18n="fh2">Struttura PRI</h4><ul>
         <li><a href="#pilastri">Modello PRI</a></li>
@@ -906,7 +909,7 @@ dialog.modal::backdrop { background: rgba(31,27,23,.68); }
 
   var I18N = {
     en: {
-      skip: 'Skip to content', nav_svc: 'Services', nav_prj: 'Projects', nav_how: 'How we work', nav_cr: 'Capital Raising', nav_who: 'About us', nav_cnt: 'Contact',
+      skip: 'Skip to content', nav_svc: 'Services', nav_prj: 'Projects', nav_how: 'How we work', nav_cr: 'Capital Raising', nav_who: 'About us', nav_cnt: 'Contact', nav_guide: 'Guide', nav_guide_m: 'Guide · Where do I click?',
       cta_dossier: 'Request dossier', hero_eyebrow: 'Florence · Chianti · BLUEARROYO S.R.L.',
       hero_t1: 'Capital Raising &', hero_t2: 'PRI Structure',
       hero_lead: 'Rotating Real Estate Projects by BLUEARROYO S.R.L. with direct turnkey construction by Toscan Costruzioni: discounted acquisition, in-house renovation and notarial sale of independent units.',
@@ -1255,5 +1258,6 @@ dialog.modal::backdrop { background: rgba(31,27,23,.68); }
   applyLanguage(initialLang);
 })();
 </script>
+<script src="/dove-clicco.js" defer></script>
 </body>
 </html>

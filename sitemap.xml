@@ -20,6 +20,14 @@
     <priority>0.95</priority>
   </url>
 
+  <!-- Guida Interattiva "Dove clicco?" -->
+  <url>
+    <loc>https://toscancostruzioni.it/guida</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+
   <!-- Foglio Lavori & Deal Flow Hospitality -->
   <url>
     <loc>https://toscancostruzioni.it/foglio-lavori.html</loc>

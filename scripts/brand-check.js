@@ -216,9 +216,43 @@ for (const [, , rel] of locs) {
   }
 }
 
-const llmsTxt = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8');
-if (/250\s*€\/giorno|60\s*°\s*C|IT06TOSCAN2005FI|Itassitance/i.test(llmsTxt)) {
-  fail('llms.txt', 'Trovati valori obsoleti o refusi in llms.txt');
+for (const llmsFile of ['llms.txt', 'llms-full.txt']) {
+  const llmsPath = path.join(ROOT, llmsFile);
+  checksRun++;
+  if (!fs.existsSync(llmsPath)) {
+    fail(llmsFile, `File ${llmsFile} mancante`);
+  } else {
+    const llmsContent = fs.readFileSync(llmsPath, 'utf8');
+    if (/250\s*€\/giorno|60\s*°\s*C|IT06TOSCAN2005FI|Itassitance/i.test(llmsContent)) {
+      fail(llmsFile, `Trovati valori obsoleti o refusi in ${llmsFile}`);
+    }
+    if (/da confermare/i.test(llmsContent)) {
+      fail(llmsFile, `Trovato segnaposto "da confermare" in ${llmsFile}`);
+    }
+    if (!llmsContent.includes('/guida') || !llmsContent.includes('07480210488')) {
+      fail(llmsFile, `Mancano riferimenti verificati (/guida o P.IVA 07480210488) in ${llmsFile}`);
+    }
+  }
+}
+
+const doveCliccoPath = path.join(ROOT, 'dove-clicco.js');
+checksRun++;
+if (!fs.existsSync(doveCliccoPath)) {
+  fail('dove-clicco.js', 'File dove-clicco.js mancante');
+} else {
+  const dcRaw = fs.readFileSync(doveCliccoPath, 'utf8');
+  if (/\.innerHTML\b|\.outerHTML\b|insertAdjacentHTML|document\.write\s*\(|\beval\s*\(|new\s+Function\s*\(/.test(dcRaw)) {
+    fail('dove-clicco.js', 'Uso non sicuro di innerHTML/eval');
+  }
+  if (/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu.test(dcRaw)) {
+    fail('dove-clicco.js', 'Trovate emoji Unicode in dove-clicco.js');
+  }
+  if (/\b100vw\b/.test(dcRaw)) {
+    fail('dove-clicco.js', 'Uso vietato di 100vw in dove-clicco.js');
+  }
+  if (/da confermare/i.test(dcRaw)) {
+    fail('dove-clicco.js', 'Trovato segnaposto "da confermare" in dove-clicco.js');
+  }
 }
 
 // 6. Red Team Static Secret Scan (su tutti i file serviti inclusi api/*.js)
@@ -261,16 +295,25 @@ if (!fs.existsSync(path.join(apiDir, 'capital-raising-lead.js'))) {
   }
 }
 
-// 7. Verifica presenza /capital-raising su menu pubblici, vercel.json e sitemap.xml
+// 7. Verifica presenza /capital-raising e /guida su menu pubblici, vercel.json e sitemap.xml
 checksRun++;
 if (!fs.existsSync(path.join(ROOT, 'capital-raising.html'))) {
   fail('capital-raising', 'File capital-raising.html mancante');
 }
+if (!fs.existsSync(path.join(ROOT, 'guida.html'))) {
+  fail('guida', 'File guida.html mancante');
+}
 if (!rewriteSet.has('capital-raising')) {
   fail('vercel.json', 'Manca rewrite /capital-raising -> /capital-raising.html');
 }
+if (!rewriteSet.has('guida')) {
+  fail('vercel.json', 'Manca rewrite /guida -> /guida.html');
+}
 if (!sitemapXml.includes('https://toscancostruzioni.it/capital-raising')) {
   fail('sitemap.xml', 'Manca URL https://toscancostruzioni.it/capital-raising in sitemap.xml');
+}
+if (!sitemapXml.includes('https://toscancostruzioni.it/guida')) {
+  fail('sitemap.xml', 'Manca URL https://toscancostruzioni.it/guida in sitemap.xml');
 }
 const internalOnlyHtml = new Set(['kit-commerciale.html', 'stato-cantiere.html', 'styleguide.html']);
 for (const file of toscanHtmlFiles) {
@@ -279,6 +322,12 @@ for (const file of toscanHtmlFiles) {
   const raw = fs.readFileSync(path.join(ROOT, file), 'utf8');
   if (!/href=["']\/capital-raising(?:\?lang=en)?["']/i.test(raw)) {
     fail(file, 'Manca link /capital-raising nel menu pubblico desktop/mobile');
+  }
+  if (!/href=["']\/guida(?:\?lang=en)?["']/i.test(raw)) {
+    fail(file, 'Manca link /guida nel menu pubblico desktop/mobile');
+  }
+  if (!/src=["']\/dove-clicco\.js["']/i.test(raw)) {
+    fail(file, 'Manca script /dove-clicco.js nella pagina pubblica');
   }
 }
 

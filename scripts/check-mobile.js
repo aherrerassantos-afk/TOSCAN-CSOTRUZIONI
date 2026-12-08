@@ -31,6 +31,7 @@ const VIEWPORTS = [
 const DESKTOP_ROUTES = [
   '/index.html',
   '/capital-raising.html',
+  '/guida.html',
   '/data-room.html',
   '/preventivo-tipo.html',
   '/foglio-lavori.html',
@@ -46,6 +47,7 @@ const DESKTOP_ROUTES = [
 const ROUTES_ALL = [
   { url: '/index.html', name: 'index-it', fullMatrix: true, hasMenu: true },
   { url: '/capital-raising.html', name: 'capital-raising', fullMatrix: true, hasMenu: true },
+  { url: '/guida.html', name: 'guida', fullMatrix: true, hasMenu: true },
   { url: '/tuscany-renovation-contractor.html', name: 'index-en', fullMatrix: true, hasMenu: true },
   { url: '/tuscany-hospitality-investment-general-contractor.html', name: 'hospitality-en', fullMatrix: true, hasMenu: true },
   { url: '/blog.html', name: 'blog-it', fullMatrix: true, hasMenu: true },
@@ -361,7 +363,11 @@ async function runHomeInteractiveAudit(page, baseUrl, engineLabel, allErrors) {
     await ckBtn.click({ timeout: 2000 }).catch(() => {});
     await page.waitForTimeout(80);
   }
-  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(() => {
+    const t = document.getElementById('toaster');
+    if (t) t.replaceChildren();
+    window.scrollTo(0, 0);
+  });
 
   // Test apertura/chiusura modale preventivo su mobile/desktop
   try {
@@ -473,6 +479,26 @@ async function runDesktopAndSecurityAudit(browser, baseUrl, allErrors) {
   await page.locator('#langSwitch button[data-l="it"]').click();
   await page.locator('#btnOpenPrivacy').click();
   await page.locator('#btnCloseLegal').click();
+
+  // Verifica Guida /guida e widget interattivo Dove clicco? (#dcDialog)
+  await page.goto(`${baseUrl}/guida`, { waitUntil: 'load' });
+  await page.waitForTimeout(80);
+  await page.locator('#langSwitch button[data-l="en"]').click();
+  const guidaH1En = await page.locator('h1').textContent();
+  if (!guidaH1En || !guidaH1En.toLowerCase().includes('where do i click')) {
+    allErrors.push(`[Desktop-Guida] Switch EN non aggiornato su H1: "${guidaH1En}"`);
+  }
+  await page.locator('#langSwitch button[data-l="it"]').click();
+  await page.locator('.dc-trigger[data-dove-clicco]').first().click();
+  await page.waitForTimeout(80);
+  const dcErrs = await evaluateViewportState(page, 'dove-clicco-dialog');
+  for (const e of dcErrs) allErrors.push(`[Desktop-DoveClicco | /guida] ${e}`);
+  await page.locator('#dcChips button[data-dc-cat="investitore"]').click();
+  const dcCardCount = await page.locator('#dcBody .dc-card').count();
+  if (dcCardCount < 1) {
+    allErrors.push('[Desktop-DoveClicco] Filtro investitore non restituisce card');
+  }
+  await page.locator('#dcClose').click();
 
   if (alertFired) allErrors.push('[RedTeam XSS] Dialog JS inatteso attivato');
   for (const re of runtimeErrors) allErrors.push(`[Runtime/404] ${re}`);

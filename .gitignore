@@ -1,4 +1,5 @@
 .claude/
+.agents/
 .vercel
 node_modules/
 bob/node_modules/

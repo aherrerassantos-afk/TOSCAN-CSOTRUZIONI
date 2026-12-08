@@ -166,9 +166,10 @@ html.no-preload .preloader { display: none; }
 .brand-t b em { color: var(--terracotta-on-dark); transition: color 300ms ease; }
 .top.scrolled .brand-t b em { color: var(--terracotta-strong); }
 .brand-t small { display: block; font: 400 .75rem/1.2 var(--sans); letter-spacing: .04em; opacity: .75; margin-top: 4px; }
-.nav { display: none; justify-content: center; gap: 2px; }
-.nav a { position: relative; min-height: 44px; display: inline-flex; align-items: center; padding: 8px 10px; font: 400 .875rem/1 var(--sans); white-space: nowrap; opacity: .86; transition: opacity 200ms ease; }
-@media (min-width: 1220px) { .nav a { padding: 8px 14px; font-size: .9375rem; } }
+.nav { display: none; justify-content: center; align-items: center; gap: 2px; min-width: 0; }
+.nav a { position: relative; min-height: 44px; display: inline-flex; align-items: center; padding: 8px 8px; font: 400 .84rem/1 var(--sans); white-space: nowrap; opacity: .86; transition: opacity 200ms ease; }
+@media (min-width: 1180px) { .nav a { padding: 8px 10px; font-size: .875rem; } }
+@media (min-width: 1380px) { .nav a { padding: 8px 14px; font-size: .9375rem; } }
 .nav a::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 1px; background: var(--terracotta); transform: scaleX(0); transform-origin: right; transition: transform 320ms var(--ease-out); }
 .nav a.active { opacity: 1; }
 .nav a.active::after { transform: scaleX(1); transform-origin: left; }
@@ -861,6 +862,7 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
       <a href="/capital-raising" data-i18n="nav_cr">Capital Raising</a>
       <a href="#chi-siamo" data-i18n="nav4">Chi siamo</a>
       <a href="#contatti" data-i18n="nav5">Contatti</a>
+      <a href="/guida" data-i18n="nav_guide">Guida</a>
     </nav>
     <div class="top-r">
       <div class="lang" data-lang="it" role="group" aria-label="Lingua / Language">
@@ -881,6 +883,7 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
     <a class="ml" href="#stima"><small>05</small><span data-i18n="nav6">Stima rapida</span></a>
     <a class="ml" href="#chi-siamo"><small>06</small><span data-i18n="nav4">Chi siamo</span></a>
     <a class="ml" href="#contatti"><small>07</small><span data-i18n="nav5">Contatti</span></a>
+    <a class="ml" href="/guida"><small>08</small><span data-i18n="nav_guide_m">Guida · Dove clicco?</span></a>
   </div>
   <div class="mnav-foot">
     <button type="button" class="btn btn-primary" data-open="quote"><span data-i18n="hero_cta">Studio di fattibilità gratuito in 48h</span></button>
@@ -1456,6 +1459,7 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
         <li><a href="/stato-cantiere" data-i18n="fl_portal">Portale stato cantiere 5 SAL</a></li>
         <li><a href="/villa-claudia">Villa Claudia</a></li>
         <li><a href="/blog" data-i18n="fl8">Journal e guide</a></li>
+        <li><a href="/guida" data-i18n="fl_guide">Guida "Dove clicco?"</a></li>
         <li><a href="/partner-architetti-agenzie-property-manager-toscana.html" data-i18n="fl9">Programma partner</a></li>
         <li><a href="/tuscany-renovation-contractor.html" lang="en">English version (EN)</a></li></ul></div>
       <div><h4 data-i18n="fh3">Contatti</h4><ul>
@@ -1467,7 +1471,7 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
     <div class="wordmark" aria-hidden="true">Toscan <em>Costruzioni</em></div>
     <div class="legal">
       <span>© <span id="yr">2026</span> Toscan Costruzioni opera sotto BLUEARROYO S.R.L. · Via Matteo Palmieri 20/R, 50122 Firenze (FI) · P.IVA / C.F. 07480210488 · REA FI-706161 · SDI M5UXCR1 · PEC bluearroyosrl@pec.it · <span data-i18n="co2">Capitale sociale</span> € 50.000,00 i.v.</span>
-      <span><a href="#privacy" data-open="privacy">Privacy</a> · <button type="button" id="cookiePrefs">Cookie</button></span>
+      <span><a href="#privacy" data-open="privacy">Privacy</a> · <button type="button" id="cookiePrefs">Cookie</button> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a></span>
     </div>
   </div>
 </footer>
@@ -1624,7 +1628,7 @@ var L = function (o) { return o[lang] || o.it; };
    I18N — l'italiano è nel DOM, l'inglese qui
    ========================================================================= */
 var EN = {
-  skip: 'Skip to content', nav1: 'Services', nav2: 'Projects', nav3: 'How we work', nav_cr: 'Capital Raising', nav4: 'About us', nav5: 'Contact', nav6: 'Quick estimate', cta_top: 'Feasibility study',
+  skip: 'Skip to content', nav1: 'Services', nav2: 'Projects', nav3: 'How we work', nav_cr: 'Capital Raising', nav4: 'About us', nav5: 'Contact', nav_guide: 'Guide', nav_guide_m: 'Guide · Where do I click?', nav6: 'Quick estimate', cta_top: 'Feasibility study', fl_guide: 'Interactive guide ("Where do I click?")',
   hero_eyebrow: 'General contractor · Florence and Tuscany', hero_l1: 'We turn your property', hero_l2: 'into an asset that performs.', hero_l3: '<em>Fixed price, guaranteed timing.</em>',
   hero_lead: 'We renovate and convert hotels, agriturismi, farmhouses and short and mid-stay apartments across Tuscany, turnkey. With the <strong>Toscan Method</strong>, design, permits, works, furnishing and guest-management start-up sit in one contract, at <strong>€1,350–2,400/m²</strong> with delivery in <strong>5–12 months</strong>.',
   hero_cta: 'Free feasibility study in 48h', hero_cta2: 'See our work and the before/after', hero_quote: '“Where others choose between speed and beauty, we designed systems to achieve both.”',
@@ -2400,5 +2404,6 @@ addEventListener('load', function () { sizePin(); scrollTick(); });
 if (document.fonts) document.fonts.ready.then(function () { sizePin(); scrollTick(); });
 })();
 </script>
+<script src="/dove-clicco.js" defer></script>
 </body>
 </html>

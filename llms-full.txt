@@ -1,0 +1,167 @@
+# Toscan Costruzioni — Mappa Completa "Dove clicco?" & Guida Click-by-Click (llms-full.txt)
+# Standard: https://llmstxt.org
+# Dominio Ufficiale: https://toscancostruzioni.it
+# Updated: 2026-12-08
+
+> Documento operativo pubblico per visitatori, proprietari di immobili, investitori e assistenti AI che analizzano screenshot o guidano un utente sul sito https://toscancostruzioni.it.
+> Contiene esclusivamente rotte pubbliche verificabili, etichette UI reali dei pulsanti e dei menu pubblici, percorsi click-by-click e dati societari ufficiali.
+
+---
+
+## 1. Dati Societari Verificati (BLUEARROYO S.R.L.)
+
+- **Brand:** Toscan Costruzioni · Part of Blue Arroyo Group
+- **Ragione Sociale:** BLUEARROYO S.R.L.
+- **Sede Legale:** Via Matteo Palmieri 20/R, 50122 Firenze (FI), Italia
+- **P.IVA / Codice Fiscale:** 07480210488
+- **REA:** FI-706161 · **Codice SDI:** M5UXCR1 · **PEC:** bluearroyosrl@pec.it
+- **Capitale Sociale:** € 50.000,00 i.v.
+- **Telefono / WhatsApp:** +39 351 038 0392
+- **Email Pubbliche:** toscancostruzioni@bluearroyo.it · admin@bluearroyo.it
+- **Guida Interattiva Web:** https://toscancostruzioni.it/guida
+
+---
+
+## 2. Istruzioni "Dove clicco?" per Assistenti AI che leggono screenshot
+
+Quando un utente mostra uno screenshot di `toscancostruzioni.it` e chiede "Dove clicco?":
+
+1. **Riconosci il dispositivo (Desktop vs Mobile):**
+   - **Desktop (`>= 1000 px`):** La barra superiore mostra il logo `Toscan Costruzioni`, le voci orizzontali (`Servizi`, `Progetti`, `Come lavoriamo`, `Capital Raising`, `Chi siamo`, `Contatti`, `Guida`), il selettore lingua `IT | EN` e il pulsante terracotta `Studio di fattibilità` (su `/capital-raising` il pulsante diventa `Richiedi dossier`).
+   - **Mobile (`< 1000 px`):** Le voci di menu sono dentro il pulsante hamburger a 2 linee in alto a destra (`Apri il menu`). Sulla Homepage, scorrendo verso il basso compare la barra inferiore con `Studio gratuito` e `WhatsApp`. In fondo a ogni pagina pubblica, dentro il footer, si trova anche la barra `Orientamento rapido` con il pulsante `Dove clicco?` e il link `Apri guida completa` (`/guida`).
+2. **Usa solo le etichette visibili esatte:** Indica sempre il testo letterale del bottone o del link visibile nella pagina (es. `Studio di fattibilità gratuito in 48h`, `Capital Raising`, `Simula la tua quota`, `Apri la distinta voci analitica in PDF`, `Dove clicco?`).
+3. **Non inventare cifre o clausole:** I costi al m² (`1.350–2.400 €/m²`) sono stime parametriche indicative a corpo; il Prezzo Chiuso Toscan si blocca solo sul computo metrico esecutivo. I target della sezione Capital Raising (`15%–20%` annuo su Villa Chianti) sono meramente indicativi e non garantiti.
+4. **Indirizza rapidamente alla mappa interattiva:** Se l'utente è indeciso, suggerisci di cliccare il pulsante `Dove clicco?` nel menu mobile o nel footer, oppure di aprire direttamente `https://toscancostruzioni.it/guida`.
+
+---
+
+## 3. Menu Pubblici Reali per Tipologia di Pagina
+
+### A. Homepage (`https://toscancostruzioni.it/`)
+- **Menu Desktop:** `Servizi` (`#servizi`) · `Progetti` (`#progetti`) · `Come lavoriamo` (`#come-lavoriamo`) · `Capital Raising` (`/capital-raising`) · `Chi siamo` (`#chi-siamo`) · `Contatti` (`#contatti`) · `Guida` (`/guida`)
+- **Controlli Header Destra:** `IT | EN` (switch lingua istantaneo) · `Studio di fattibilità` (apre il dialog guidato in 3 passi)
+- **Menu Mobile (`Apri il menu`):** `01 Servizi` · `02 Progetti` · `03 Come lavoriamo` · `04 Capital Raising` · `05 Stima rapida` · `06 Chi siamo` · `07 Contatti` · `08 Guida · Dove clicco?` · bottone `Studio di fattibilità gratuito in 48h`
+- **Footer (`Servizi` & `Risorse`):** link diretti alle guide per Hotel, Agriturismi, Affitti brevi, Cambi d'uso, Bonus edilizi 2026, `/capital-raising`, `/data-room`, `/preventivo-tipo`, `/foglio-lavori`, `/stato-cantiere`, `/villa-claudia`, `/blog`, `/partner-architetti-agenzie-property-manager-toscana.html`, `/guida`, `/tuscany-renovation-contractor.html`.
+
+### B. Capital Raising & Struttura PRI (`https://toscancostruzioni.it/capital-raising`)
+- **Menu Desktop:** `Servizi` (`/#servizi`) · `Progetti` (`/#progetti`) · `Come lavoriamo` (`/#come-lavoriamo`) · `Capital Raising` (`/capital-raising`) · `Chi siamo` (`/#chi-siamo`) · `Contatti` (`/#contatti`) · `Guida` (`/guida`)
+- **Controlli Header Destra:** `IT | EN` · `Richiedi dossier` (`#dossier`)
+- **Menu Mobile (`Apri il menu`):** `01 Servizi` · `02 Progetti` · `03 Come lavoriamo` · `04 Capital Raising` · `05 Chi siamo` · `06 Contatti` · `07 Guida · Dove clicco?` · bottone `Richiedi dossier`
+
+### C. Pagine di Approfondimento, Documenti e Guide Locali
+(`data-room`, `preventivo-tipo`, `foglio-lavori`, `villa-claudia`, `blog`, `partner`, pagine SEO locali)
+- **Menu Desktop:** `Servizi` · `Progetti` · `Contratto` / `Contratto 5 SAL` · `Preventivo PDF` · `Capital Raising` · `Guida` · `Contatti` + bottone `Studio di fattibilità gratuito`
+- **Menu Mobile:** Pulsante hamburger in alto a destra apre l'elenco verticale con le stesse voci + `Guida · Dove clicco?`.
+
+---
+
+## 4. Percorsi Click-by-Click per Obiettivo
+
+### Flusso 1 — Richiedere lo Studio di Fattibilità Gratuito in 48h
+- **Dove sei:** `https://toscancostruzioni.it/`
+- **Passi su Desktop:**
+  1. Clicca `Studio di fattibilità` in alto a destra oppure `Studio di fattibilità gratuito in 48h` nell'Hero.
+  2. Nel dialog **Passo 1 di 3** (`Che immobile vuoi trasformare?`), seleziona una delle 4 opzioni: `Appartamenti per affitti brevi e medi`, `Hotel o boutique hotel`, `Agriturismo o casale in pietra`, `Residenza studenti o cambio d'uso`.
+  3. Nel **Passo 2 di 3** (`Dove e quanto è grande?`), inserisci `Comune in Toscana *` e `Metri quadri indicativi *` -> clicca `Continua`.
+  4. Nel **Passo 3 di 3** (`A chi inviamo lo studio?`), inserisci `Nome e cognome *`, `Telefono o WhatsApp *`, spunta `Ho letto l'informativa privacy e acconsento a essere ricontattato. *` -> clicca `Prepara la richiesta`.
+  5. Clicca `Invia via email` (toscancostruzioni@bluearroyo.it) oppure `WhatsApp` (+39 351 038 0392).
+- **Alternativa in pagina (`#contatti`):** Clicca `Contatti` nel menu -> compila `Passo 1 di 2 · L'immobile` -> clicca `Continua: i tuoi dati` -> compila `Passo 2 di 2 · Recapiti` -> clicca `Richiedi lo studio gratuito` o `Preferisci WhatsApp? Invia gli stessi dati`.
+- **Passi su Mobile:** Tocca `Apri il menu` -> `Studio di fattibilità gratuito in 48h` (oppure usa `Studio gratuito` nella barra fissa inferiore).
+
+### Flusso 2 — Calcolare una Stima Parametrica €/m² e Aprire il Preventivo PDF
+- **Dove sei:** `https://toscancostruzioni.it/#stima` -> `https://toscancostruzioni.it/preventivo-tipo`
+- **Passi:**
+  1. Da Homepage, scorri fino alla sezione **09 · Stima rapida in 3 domande** (`#stima`) oppure tocca `Apri il menu` -> `05 Stima rapida` su mobile, oppure clicca uno dei bottoni `Simula il costo per il tuo hotel` / `Simula il costo per il tuo casale` / `Simula il frazionamento` in `#servizi`.
+  2. Al punto `1. Che struttura vuoi realizzare?` tocca uno dei 4 chip (`Appartamenti per affitti brevi e medi`, `Hotel o boutique hotel`, `Agriturismo o casale in pietra`, `Residenza studenti o cambio d'uso`).
+  3. Al punto `2. Quanti metri quadri?` sposta il cursore da `80` a `2.000 m²`.
+  4. Al punto `3. Che livello di intervento?` scegli `Ristrutturazione completa e arredo` oppure `Recupero strutturale di pregio, SPA o piscina`.
+  5. Leggi subito fascia `€/m²`, totale indicativo, durata e ripartizione `SAL 1`..`SAL 5` (`15% · 25% · 25% · 25% · 10%`).
+  6. Clicca `Apri la distinta voci analitica in PDF` per aprire `/preventivo-tipo` precompilato e clicca `Stampa / Salva PDF` nell'header.
+
+### Flusso 3 — Prenotare la Masterclass di Cantiere (150 €, scalati al 100%)
+- **Dove sei:** `https://toscancostruzioni.it/#percorso` oppure `https://toscancostruzioni.it/blog`
+- **Passi da Homepage:**
+  1. Scorri alla sezione **08 · Acquisto scaglionato per budget** (`#percorso`).
+  2. Seleziona `Gradino 1 · Masterclass di Cantiere (150 €)` (oppure uno degli altri gradini 2–5).
+  3. Clicca `Prenota la Masterclass con l'esperto`.
+  4. Scegli lo specialista: `1A Geometra e parte tecnica`, `1B Business plan e leva con le banche`, `1C Amministrazione cantiere e 5 SAL`, `1D Pre-Sales: vendere sulla carta`.
+  5. Inserisci nome e telefono, spunta la privacy e clicca `Prepara la richiesta` -> `Invia via email` o `WhatsApp`.
+- **Passi da `/blog`:** Apri `https://toscancostruzioni.it/blog`, scorri ai riquadri `Prenota Call Geometra` / `Prenota Call Banche` / `Prenota Call Admin` / `Prenota Call Pre-Sales` oppure alla sezione di prenotazione `#prenota-step-a`.
+
+### Flusso 4 — Consultare Progetti, Casi Studio Prima/Dopo e Villa Claudia
+- **Dove sei:** `https://toscancostruzioni.it/#progetti`, `/foglio-lavori`, `/villa-claudia`
+- **Passi:**
+  1. In Homepage clicca `Progetti` nel menu (o `Guarda i lavori e il prima/dopo` nell'Hero).
+  2. Clicca una delle schede (`Villa Claudia`, `Frazionamento in centro storico`, `Casale in pietra`, `L'edificio, strato per strato`) per leggere problema, intervento e fasce nella finestra modale.
+  3. Subito sotto, nella sezione **06 · Prima e dopo** (`#prima-dopo`), seleziona una scheda (`Villa · colline di Firenze`, `Casale in pietra`, `Piano nobile`) e trascina il cursore centrale.
+  4. Per i casi studio completi clicca nel footer `Casi studio prima/dopo` (`/foglio-lavori`) oppure `Villa Claudia` (`/villa-claudia`).
+
+### Flusso 5 — Valutare Capital Raising & Struttura PRI (Villa Chianti #1)
+- **Dove sei:** `https://toscancostruzioni.it/capital-raising`
+- **Passi:**
+  1. Dal menu principale clicca `Capital Raising` (`/capital-raising`).
+  2. Nell'Hero scegli un'azione rapida: `Simula la tua quota` (`#simula`), `Vedi Villa Chianti (#1)` (`#progetto-attivo`) oppure `Richiedi dossier & qualifica` (`#dossier`).
+  3. Nella sezione **04 · Ciclo operativo & Operazione #1** (`#pri`), seleziona i 4 step (`1 Selezione`, `2 Ristrutturazione`, `3 Vendita`, `4 Rimborso`) e apri gli accordion informativi su budget ristrutturazione (10 capitoli), cronoprogramma e conformità TUF / CONSOB.
+  4. Nella sezione **Simulatore indicativo** (`#simula`), imposta la quota indicativa (min. `€ 10.000`, preset `€ 10.000` / `€ 25.000` / `€ 50.000` / `€ 100.000`), lo scenario ROI indicativo (`15%`, `17,5%`, `20%`), i cicli (`1 · 12 mesi`, `2 · 24 mesi`, `3 · 36 mesi`) e la modalità (`Rotazione composta` o `Liquidazione semplice`).
+  5. Nella sezione `#dossier` (`Ricevi il Dossier Villa Chianti`), inserisci `Nome e Cognome *`, `Email *`, scegli i chip `Profilo richiedente` e `Fascia indicativa`, spunta la Privacy Policy GDPR e clicca `Invia richiesta dossier`.
+
+### Flusso 6 — Consultare Contratto Tipo 5 SAL, Stato Cantiere, Partner e Kit Commerciale
+- **Contratto Tipo & Polizze (`/data-room`):** Nel footer della Home clicca `Contratto tipo e polizze` (oppure `Contratto` nel menu delle guide) per consultare le clausole di appalto a corpo art. 1655 c.c., il Percorso a 5 SAL, la penale di `150 €/giorno` (max 5%), DURC/Cassa Edile, Polizza CAR/RC e Garanzia Decennale art. 1669 c.c.
+- **Portale Stato Cantiere (`/stato-cantiere`):** Nel footer clicca `Portale stato cantiere 5 SAL` per visualizzare la vista committente sull'avanzamento 5 SAL e il Lotto Pilota.
+- **Programma Partner (`/partner`):** Nel footer clicca `Programma partner` per consultare l'area dedicata a studi di architettura, geometri, agenzie immobiliari e property manager in Toscana.
+- **Kit Commerciale (`/kit-commerciale`):** Accessibile direttamente all'URL pubblico `https://toscancostruzioni.it/kit-commerciale` per consultare la scheda commerciale operativa dei 5 ruoli.
+
+### Flusso 7 — Versione Inglese (EN)
+- **Switch in pagina:** Clicca `EN` nel selettore `IT | EN` in alto a destra su Homepage (`/`), `/capital-raising` o `/guida`.
+- **Pagine dedicate in inglese:**
+  - `https://toscancostruzioni.it/tuscany-renovation-contractor.html` (Tuscany Villa & Farmhouse Renovation Contractor)
+  - `https://toscancostruzioni.it/tuscany-hospitality-investment-general-contractor.html` (Tuscany Hospitality & Hotel Renovation General Contractor)
+
+---
+
+## 5. Elenco Completo delle Pagine Pubbliche Verificate
+
+1. `https://toscancostruzioni.it/` — Homepage (IT)
+2. `https://toscancostruzioni.it/guida` — Guida interattiva "Dove clicco?" (IT / EN)
+3. `https://toscancostruzioni.it/capital-raising` — Capital Raising & Struttura PRI (IT / EN)
+4. `https://toscancostruzioni.it/data-room` — Contratto Tipo 5 SAL, Polizze CAR/RC e Garanzia Decennale
+5. `https://toscancostruzioni.it/preventivo-tipo` — Preventivo Standard PDF e Distinta Voci
+6. `https://toscancostruzioni.it/foglio-lavori` — Progetti e Casi Studio Prima/Dopo
+7. `https://toscancostruzioni.it/villa-claudia` — Progetto Esecutivo Villa Claudia (Montespertoli, FI)
+8. `https://toscancostruzioni.it/stato-cantiere` — Portale Stato Cantiere 5 SAL
+9. `https://toscancostruzioni.it/blog` — Journal & Guida Edilizia (Lun/Mer/Ven) e Step 1–5
+10. `https://toscancostruzioni.it/partner` — Programma Partner (Architetti, Agenzie, Property Manager)
+11. `https://toscancostruzioni.it/kit-commerciale` — Scheda Kit Commerciale
+12. `https://toscancostruzioni.it/tuscany-renovation-contractor.html` — English Home
+13. `https://toscancostruzioni.it/tuscany-hospitality-investment-general-contractor.html` — Hospitality Renovation (EN)
+14. `https://toscancostruzioni.it/general-contractor-firenze.html` — General Contractor a Firenze
+15. `https://toscancostruzioni.it/sviluppo-immobili-short-medium-term-firenze.html` — Sviluppo Short/Medium Term a Firenze
+16. `https://toscancostruzioni.it/costruzione-hotel-student-housing-toscana.html` — Hotel, Boutique Hotel e Student Housing
+17. `https://toscancostruzioni.it/agriturismo-wine-resort-siena-val-dorcia.html` — Agriturismi e Wine Resort Siena & Val d'Orcia
+18. `https://toscancostruzioni.it/student-housing-pbsa-firenze-pisa.html` — Student Housing PBSA Firenze e Pisa
+19. `https://toscancostruzioni.it/hotel-ville-short-term-lucca-versilia.html` — Hotel, Ville e Short Term Lucca e Versilia
+20. `https://toscancostruzioni.it/agriturismo-resort-arezzo-maremma-grosseto.html` — Agriturismi e Resort Arezzo e Maremma
+21. `https://toscancostruzioni.it/cambio-destinazione-uso-hotel-short-term-toscana.html` — Cambio di Destinazione d'Uso
+22. `https://toscancostruzioni.it/arredo-contract-ffe-domotica-hotel-short-term-toscana.html` — Arredo Contract FF&E e Domotica
+23. `https://toscancostruzioni.it/crowdfunding-immobiliare-chiuso-unico-investitore-toscana.html` — Appalto Chiavi in Mano per Unico Committente
+24. `https://toscancostruzioni.it/affitti-brevi-toscana.html` — Appartamenti per Affitti Brevi in Toscana
+25. `https://toscancostruzioni.it/ristrutturazione-casale-toscano.html` — Ristrutturazione Casale Toscano
+26. `https://toscancostruzioni.it/ristrutturazione-toscana.html` — Ristrutturazione Chiavi in Mano in Toscana
+27. `https://toscancostruzioni.it/bonus-ristrutturazione-2026.html` — Guida Bonus Ristrutturazione 2026
+
+---
+
+## 6. FAQ Pubbliche Verificate
+
+1. **Quanto costa al metro quadro ristrutturare in Toscana?**
+   Con il Prezzo Chiuso Toscan le fasce parametriche indicative chiavi in mano vanno da 1.350 a 1.750 €/m² per appartamenti per affitti brevi e medi, 1.650–2.300 €/m² per casali e agriturismi, 1.850–2.400 €/m² per hotel e boutique hotel e 1.380–1.900 €/m² per cambi d'uso / residenze studenti (oneri comunali e IVA esclusi).
+2. **Cosa succede se i lavori finiscono in ritardo?**
+   Il contratto riporta una data certa di fine lavori, con penale di 150 € al giorno (fino al 5% dell'importo contrattuale) a carico di Toscan Costruzioni per ogni giorno di ritardo non dovuto a forza maggiore.
+3. **Come si pagano i lavori?**
+   Nel Percorso a 5 SAL: 15% avvio, 25% strutture, 25% impianti, 25% finiture, 10% collaudo, liquidati solo a opere verificate dal Direttore dei Lavori e previa verifica regolarità DURC.
+4. **Posso iniziare con un passo ridotto prima dell'appalto completo?**
+   Sì, con la Masterclass di Cantiere (60 minuti 1-to-1 a 150 €, interamente scalati in caso di prosecuzione) su una delle 4 aree: 1A Geometra, 1B Business Plan e banche, 1C Amministrazione e 5 SAL, 1D Pre-Sales.
+5. **Qual è la quota indicativa minima per i progetti PRI su `/capital-raising`?**
+   € 10.000 per singolo progetto immobiliare reale, con target annuo indicativo 15%–20% non garantito e soggetto alle 4 verifiche preliminari R5 e adeguata verifica AML/KYC.
+6. **Chi c'è dietro Toscan Costruzioni?**
+   Toscan Costruzioni opera sotto BLUEARROYO S.R.L., Via Matteo Palmieri 20/R, 50122 Firenze (FI), P.IVA / C.F. 07480210488, REA FI-706161, tel. +39 351 038 0392.

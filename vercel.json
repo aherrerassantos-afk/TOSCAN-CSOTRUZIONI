@@ -8,6 +8,7 @@
   ],
   "rewrites": [
     { "source": "/capital-raising", "destination": "/capital-raising.html" },
+    { "source": "/guida", "destination": "/guida.html" },
     { "source": "/villa-claudia", "destination": "/villa-claudia.html" },
     { "source": "/foglio-lavori", "destination": "/foglio-lavori.html" },
     { "source": "/data-room", "destination": "/data-room.html" },
