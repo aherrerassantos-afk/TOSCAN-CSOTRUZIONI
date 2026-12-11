@@ -859,7 +859,6 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
       <a href="#servizi" data-i18n="nav1">Servizi</a>
       <a href="#progetti" data-i18n="nav2">Progetti</a>
       <a href="#come-lavoriamo" data-i18n="nav3">Come lavoriamo</a>
-      <a href="/capital-raising" data-i18n="nav_cr">Capital Raising</a>
       <a href="#chi-siamo" data-i18n="nav4">Chi siamo</a>
       <a href="#contatti" data-i18n="nav5">Contatti</a>
       <a href="/guida" data-i18n="nav_guide">Guida</a>
@@ -879,11 +878,10 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
     <a class="ml" href="#servizi"><small>01</small><span data-i18n="nav1">Servizi</span></a>
     <a class="ml" href="#progetti"><small>02</small><span data-i18n="nav2">Progetti</span></a>
     <a class="ml" href="#come-lavoriamo"><small>03</small><span data-i18n="nav3">Come lavoriamo</span></a>
-    <a class="ml" href="/capital-raising"><small>04</small><span data-i18n="nav_cr">Capital Raising</span></a>
-    <a class="ml" href="#stima"><small>05</small><span data-i18n="nav6">Stima rapida</span></a>
-    <a class="ml" href="#chi-siamo"><small>06</small><span data-i18n="nav4">Chi siamo</span></a>
-    <a class="ml" href="#contatti"><small>07</small><span data-i18n="nav5">Contatti</span></a>
-    <a class="ml" href="/guida"><small>08</small><span data-i18n="nav_guide_m">Guida · Dove clicco?</span></a>
+    <a class="ml" href="#stima"><small>04</small><span data-i18n="nav6">Stima rapida</span></a>
+    <a class="ml" href="#chi-siamo"><small>05</small><span data-i18n="nav4">Chi siamo</span></a>
+    <a class="ml" href="#contatti"><small>06</small><span data-i18n="nav5">Contatti</span></a>
+    <a class="ml" href="/guida"><small>07</small><span data-i18n="nav_guide_m">Guida · Dove clicco?</span></a>
   </div>
   <div class="mnav-foot">
     <button type="button" class="btn btn-primary" data-open="quote"><span data-i18n="hero_cta">Studio di fattibilità gratuito in 48h</span></button>
@@ -1452,11 +1450,7 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
         <li><a href="/cambio-destinazione-uso-hotel-short-term-toscana.html" data-i18n="fl4">Cambi di destinazione d'uso</a></li>
         <li><a href="/bonus-ristrutturazione-2026.html" data-i18n="fl5">Guida ai bonus edilizi 2026</a></li></ul></div>
       <div><h4 data-i18n="fh2">Risorse</h4><ul>
-        <li><a href="/capital-raising" data-i18n="nav_cr">Capital Raising</a></li>
-        <li><a href="/data-room" data-i18n="fl6">Contratto tipo e polizze</a></li>
         <li><a href="/preventivo-tipo" data-i18n="fl7">Preventivo tipo</a></li>
-        <li><a href="/foglio-lavori" data-i18n="fl_cases">Casi studio prima/dopo</a></li>
-        <li><a href="/stato-cantiere" data-i18n="fl_portal">Portale stato cantiere 5 SAL</a></li>
         <li><a href="/villa-claudia">Villa Claudia</a></li>
         <li><a href="/blog" data-i18n="fl8">Journal e guide</a></li>
         <li><a href="/guida" data-i18n="fl_guide">Guida "Dove clicco?"</a></li>
@@ -1579,7 +1573,7 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
       <div><i>V</i><b data-i18n="cl5">Garanzia decennale</b><span data-i18n="cl5s">Garanzia postuma sulle opere strutturali ai sensi dell'art. 1669 c.c.</span></div>
       <div><i>VI</i><b data-i18n="cl6">Report del venerdì</b><span data-i18n="cl6s">Report fotografico di avanzamento ogni venerdì, consultabile dal committente.</span></div>
     </div>
-    <div class="m-actions"><a class="btn btn-dark" href="/data-room"><span data-i18n="ctr_cta">Apri il contratto tipo completo</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></a><button type="button" class="btn btn-ghost" data-close><span data-i18n="close">Chiudi</span></button></div>
+    <div class="m-actions"><a class="btn btn-dark" href="/preventivo-tipo"><span data-i18n="ctr_cta">Apri il preventivo tipo (PDF)</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></a><button type="button" class="btn btn-ghost" data-close><span data-i18n="close">Chiudi</span></button></div>
   </div></div>
 </dialog>
 
@@ -1628,7 +1622,7 @@ var L = function (o) { return o[lang] || o.it; };
    I18N — l'italiano è nel DOM, l'inglese qui
    ========================================================================= */
 var EN = {
-  skip: 'Skip to content', nav1: 'Services', nav2: 'Projects', nav3: 'How we work', nav_cr: 'Capital Raising', nav4: 'About us', nav5: 'Contact', nav_guide: 'Guide', nav_guide_m: 'Guide · Where do I click?', nav6: 'Quick estimate', cta_top: 'Feasibility study', fl_guide: 'Interactive guide ("Where do I click?")',
+  skip: 'Skip to content', nav1: 'Services', nav2: 'Projects', nav3: 'How we work', nav4: 'About us', nav5: 'Contact', nav_guide: 'Guide', nav_guide_m: 'Guide · Where do I click?', nav6: 'Quick estimate', cta_top: 'Feasibility study', fl_guide: 'Interactive guide ("Where do I click?")',
   hero_eyebrow: 'General contractor · Florence and Tuscany', hero_l1: 'We turn your property', hero_l2: 'into an asset that performs.', hero_l3: '<em>Fixed price, guaranteed timing.</em>',
   hero_lead: 'We renovate and convert hotels, agriturismi, farmhouses and short and mid-stay apartments across Tuscany, turnkey. With the <strong>Toscan Method</strong>, design, permits, works, furnishing and guest-management start-up sit in one contract, at <strong>€1,350–2,400/m²</strong> with delivery in <strong>5–12 months</strong>.',
   hero_cta: 'Free feasibility study in 48h', hero_cta2: 'See our work and the before/after', hero_quote: '“Where others choose between speed and beauty, we designed systems to achieve both.”',
@@ -1679,11 +1673,11 @@ var EN = {
   ff5: 'First and last name *', err_name: 'Enter your first and last name.', ff6: 'Phone or WhatsApp *', err_phone: 'Enter a valid number.', ff7: 'Email (optional)', err_email: 'Check the email address.', ff8: 'Notes (optional)', fpriv: 'I have read the <a href="#privacy" data-open="privacy">privacy notice</a> and agree to be contacted. *', back: 'Back', fwa: 'Prefer WhatsApp? Send the same details',
   r1: 'Reply within 24h', r2: 'Free inspection', r3: 'No commitment', form_note: 'The form prepares an email to toscancostruzioni@bluearroyo.it in your mail app: the request is sent when you press Send.',
   fin_eyebrow: 'Renaissance Efficiency', fin_h: 'Every stone tells a story.<br><em>Let\'s write the next one.</em>', fin_lead: 'Address, square metres, goal. We take care of the rest: design, permits, works, furniture and guests.',
-  foot_p: 'Construction company and general contractor for hotels, agriturismi and short and mid-stay apartments in Tuscany. Toscan Fixed Price, 5-step progress payments and the Blue Arroyo Cycle.', fh1: 'Services', fl1: 'Hotels and boutique hotels', fl2: 'Farmhouses and agriturismi', fl3: 'Short and mid stays', fl4: 'Change of use', fl5: 'Building incentives guide 2026', fh2: 'Resources', fl6: 'Standard contract and insurance', fl7: 'Sample quote', fl_cases: 'Before/after case studies', fl_portal: '5-step site status portal', fl8: 'Journal and guides', fl9: 'Partner programme', fh3: 'Contact',
+  foot_p: 'Construction company and general contractor for hotels, agriturismi and short and mid-stay apartments in Tuscany. Toscan Fixed Price, 5-step progress payments and the Blue Arroyo Cycle.', fh1: 'Services', fl1: 'Hotels and boutique hotels', fl2: 'Farmhouses and agriturismi', fl3: 'Short and mid stays', fl4: 'Change of use', fl5: 'Building incentives guide 2026', fh2: 'Resources', fl7: 'Sample quote', fl8: 'Journal and guides', fl9: 'Partner programme', fh3: 'Contact',
   pm_cta: 'Request a study for a similar property', pm_close: 'Back to projects',
   q_e1: 'Step 1 of 3', q_t1: 'What property do you want to transform?', q_e2: 'Step 2 of 3', q_t2: 'Where is it and how big?', next: 'Continue', q_e3: 'Step 3 of 3', q_t3: 'Who should we send the study to?', q_send: 'Prepare the request', q_t4: 'Your request is ready', q_p4: 'Choose how to send it: we receive it at toscancostruzioni@bluearroyo.it or on WhatsApp at +39 351 038 0392.', q_mail: 'Send by email',
   mc_e: 'Site Masterclass · 60 minutes · €150 credited', mc_t1: 'Which expert do you want to talk to?', mc1: 'Surveyor and technical checks', mc2: 'Business plan and bank leverage', mc3: 'Site administration and 5 payments', mc4: 'Pre-sales: selling off-plan', mc_e2: 'Step 2 of 2', mc_t2: 'Your details', mc_p3: 'Send it by email or WhatsApp: we will propose a date and time for the Masterclass and payment instructions.',
-  ctr_e: 'Lump-sum building contract · art. 1655 Civil Code', ctr_t: 'The clauses we sign', cl1: 'Toscan Fixed Price', cl1s: 'Amount locked when the executive bill of quantities is signed; technical surprises on site are borne by the contractor.', cl2: 'Schedule and penalties', cl2s: 'Firm completion date attached to the contract, with a €150/day penalty (up to 5% cap) for each day of delay attributable to the contractor.', cl3: '5-step progress payments', cl3s: '15% start, 25% structures, 25% systems, 25% finishes, 10% final testing, paid only for verified works and with valid DURC.', cl4: 'Insurance', cl4s: 'CAR (all site risks) and professional liability policies active for the whole duration of the works.', cl5: '10-year warranty', cl5s: 'Latent-defect warranty on structural works under art. 1669 Civil Code.', cl6: 'Friday report', cl6s: 'Photo progress report every Friday, available to the client.', ctr_cta: 'Open the full standard contract', close: 'Close',
+  ctr_e: 'Lump-sum building contract · art. 1655 Civil Code', ctr_t: 'The clauses we sign', cl1: 'Toscan Fixed Price', cl1s: 'Amount locked when the executive bill of quantities is signed; technical surprises on site are borne by the contractor.', cl2: 'Schedule and penalties', cl2s: 'Firm completion date attached to the contract, with a €150/day penalty (up to 5% cap) for each day of delay attributable to the contractor.', cl3: '5-step progress payments', cl3s: '15% start, 25% structures, 25% systems, 25% finishes, 10% final testing, paid only for verified works and with valid DURC.', cl4: 'Insurance', cl4s: 'CAR (all site risks) and professional liability policies active for the whole duration of the works.', cl5: '10-year warranty', cl5s: 'Latent-defect warranty on structural works under art. 1669 Civil Code.', cl6: 'Friday report', cl6s: 'Photo progress report every Friday, available to the client.', ctr_cta: 'Open the sample PDF quote', close: 'Close',
   pv_t: 'Privacy notice in brief', pv_p: 'The data controller is BLUEARROYO S.R.L., Via Matteo Palmieri 20/R, 50122 Florence, VAT 07480210488, PEC bluearroyosrl@pec.it. The data you send by email or WhatsApp is used only to answer your feasibility-study or Masterclass request and is not shared with third parties. You can request access, correction or deletion by writing to toscancostruzioni@bluearroyo.it. This page only stores technical preferences (language, cookie notice) in your browser.',
   ck_p: 'We only use technical storage to remember language and preferences. No profiling or advertising cookies.', ck_more: 'Privacy notice', ck_ok: 'Got it', mb1: 'Free study'
 };
@@ -2393,7 +2387,7 @@ $('#yr').textContent = new Date().getFullYear();
     if (c) { $('#fCity').value = c; $('#qCity').value = c; }
     if (m && m >= 80 && m <= 2000) { est.sqm = m; sqmIn.value = String(m); $('#fSqm').value = String(m); $('#qSqm').value = String(m); }
     else if (m && m >= 30) { $('#fSqm').value = String(m); $('#qSqm').value = String(m); }
-    if (t && EST[t]) { est.type = t; var g = $('#estType'); check(g, $('[data-v="' + t + '"]', g)); }
+    if (t && Object.prototype.hasOwnProperty.call(EST, t)) { est.type = t; var g = $('#estType'); check(g, $('[data-v="' + t + '"]', g)); }
     if (cl) { $('#fName').value = cl; $('#qName').value = cl; }
   } catch (e) {}
 })();

@@ -281,9 +281,9 @@ for (const f of fs.readdirSync(ROOT)) {
 
 const apiDir = path.join(ROOT, 'api');
 checksRun++;
-if (!fs.existsSync(path.join(apiDir, 'capital-raising-lead.js'))) {
-  fail('api', 'Endpoint api/capital-raising-lead.js mancante');
-} else {
+if (fs.existsSync(path.join(apiDir, 'capital-raising-lead.js'))) {
+  fail('Regola-0', 'Endpoint proibito api/capital-raising-lead.js ancora presente');
+} else if (fs.existsSync(apiDir)) {
   for (const f of fs.readdirSync(apiDir).filter(x => x.endsWith('.js'))) {
     checksRun++;
     const txt = fs.readFileSync(path.join(apiDir, f), 'utf8');
@@ -295,33 +295,75 @@ if (!fs.existsSync(path.join(apiDir, 'capital-raising-lead.js'))) {
   }
 }
 
-// 7. Verifica presenza /capital-raising e /guida su menu pubblici, vercel.json e sitemap.xml
-checksRun++;
-if (!fs.existsSync(path.join(ROOT, 'capital-raising.html'))) {
-  fail('capital-raising', 'File capital-raising.html mancante');
+// 7. Verifica Regola 0 CEO (assenza offerte investimento / 4 URL rimosse-deindicizzate) + presenza /guida
+const regola0ForbiddenFiles = [
+  'capital-raising.html',
+  'crowdfunding-immobiliare-chiuso-unico-investitore-toscana.html'
+];
+for (const rf of regola0ForbiddenFiles) {
+  checksRun++;
+  if (fs.existsSync(path.join(ROOT, rf))) {
+    fail('Regola-0', `Pagina proibita ancora presente su disco: ${rf}`);
+  }
 }
+for (const rwForbidden of ['capital-raising', 'crowdfunding-immobiliare-chiuso-unico-investitore-toscana']) {
+  checksRun++;
+  if (rewriteSet.has(rwForbidden)) {
+    fail('vercel.json', `Rewrite proibito Regola 0 ancora presente: /${rwForbidden}`);
+  }
+}
+const regola0UrlPattern = /\/capital-raising\b|\/data-room(?:\.html)?\b|\/foglio-lavori(?:\.html)?\b|crowdfunding-immobiliare-chiuso/i;
+const regola0TextPattern = /\bcapital raising\b|crowdfunding chiuso|approved members area/i;
+const noindexPublicLinkPattern = /(?:href=["']|['"])\/(?:stato-cantiere|kit-commerciale|styleguide)\b/i;
+checksRun++;
+if (regola0UrlPattern.test(sitemapXml)) {
+  fail('sitemap.xml', 'sitemap.xml contiene ancora una delle 4 URL Regola 0');
+}
+for (const docFile of ['llms.txt', 'llms-full.txt', 'dove-clicco.js']) {
+  checksRun++;
+  const docContent = fs.readFileSync(path.join(ROOT, docFile), 'utf8');
+  if (regola0UrlPattern.test(docContent) || regola0TextPattern.test(docContent)) {
+    fail(docFile, `${docFile} contiene ancora riferimenti Regola 0`);
+  }
+}
+for (const noindexFile of ['data-room.html', 'foglio-lavori.html']) {
+  const noindexPath = path.join(ROOT, noindexFile);
+  checksRun++;
+  if (fs.existsSync(noindexPath)) {
+    const raw = fs.readFileSync(noindexPath, 'utf8');
+    if (!/<meta\s+name=["']robots["']\s+content=["']noindex,\s*nofollow["']/i.test(raw)) {
+      fail(noindexFile, `${noindexFile} deve avere meta robots noindex, nofollow`);
+    }
+    const baseName = noindexFile.replace(/\.html$/, '');
+    if (!robotsTxt.includes(`Disallow: /${baseName}`)) {
+      fail('robots.txt', `Manca Disallow: /${baseName} in robots.txt`);
+    }
+    const vcText = fs.readFileSync(vercelPath, 'utf8');
+    if (!vcText.includes(baseName)) {
+      fail('vercel.json', `Manca regola X-Robots-Tag noindex per ${baseName}`);
+    }
+  }
+}
+checksRun++;
 if (!fs.existsSync(path.join(ROOT, 'guida.html'))) {
   fail('guida', 'File guida.html mancante');
-}
-if (!rewriteSet.has('capital-raising')) {
-  fail('vercel.json', 'Manca rewrite /capital-raising -> /capital-raising.html');
 }
 if (!rewriteSet.has('guida')) {
   fail('vercel.json', 'Manca rewrite /guida -> /guida.html');
 }
-if (!sitemapXml.includes('https://toscancostruzioni.it/capital-raising')) {
-  fail('sitemap.xml', 'Manca URL https://toscancostruzioni.it/capital-raising in sitemap.xml');
-}
 if (!sitemapXml.includes('https://toscancostruzioni.it/guida')) {
   fail('sitemap.xml', 'Manca URL https://toscancostruzioni.it/guida in sitemap.xml');
 }
-const internalOnlyHtml = new Set(['kit-commerciale.html', 'stato-cantiere.html', 'styleguide.html']);
+const internalOnlyHtml = new Set(['kit-commerciale.html', 'stato-cantiere.html', 'styleguide.html', 'data-room.html', 'foglio-lavori.html']);
 for (const file of toscanHtmlFiles) {
   if (internalOnlyHtml.has(file)) continue;
   checksRun++;
   const raw = fs.readFileSync(path.join(ROOT, file), 'utf8');
-  if (!/href=["']\/capital-raising(?:\?lang=en)?["']/i.test(raw)) {
-    fail(file, 'Manca link /capital-raising nel menu pubblico desktop/mobile');
+  if (regola0UrlPattern.test(raw) || regola0TextPattern.test(raw)) {
+    fail(file, 'Link o riferimento Regola 0 presente in pagina pubblica');
+  }
+  if (noindexPublicLinkPattern.test(raw)) {
+    fail(file, 'Link pubblico verso rotta interna noindex (/stato-cantiere, /kit-commerciale o /styleguide)');
   }
   if (!/href=["']\/guida(?:\?lang=en)?["']/i.test(raw)) {
     fail(file, 'Manca link /guida nel menu pubblico desktop/mobile');

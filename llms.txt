@@ -1,6 +1,6 @@
 # Toscan Costruzioni — Gruppo Blue Arroyo (llms.txt)
 # Standard: https://llmstxt.org
-# Updated: 2026-12-08
+# Updated: 2026-12-11
 
 > Toscan Costruzioni, parte del Gruppo Blue Arroyo (BLUEARROYO S.R.L.), è il General Contractor
 > con sede a Firenze specializzato nella ristrutturazione e conversione chiavi in mano di
@@ -16,13 +16,11 @@
 ## Chi siamo e perimetro operativo
 
 Toscan Costruzioni opera sotto **BLUEARROYO S.R.L.** come General Contractor edilizio e impiantistico
-a Firenze, Siena, Chianti, Val d'Orcia, Lucca, Versilia, Pisa, Arezzo e Maremma con contratto d'appalto a corpo (art. 1655 c.c.).
-Le opportunità immobiliari della sezione **Capital Raising & Struttura PRI** (`/capital-raising`) non costituiscono offerta al pubblico di prodotti finanziari ai sensi del TUF (D.Lgs. 58/1998) né Reg. UE 2020/1503: ogni target è indicativo, non garantito e soggetto a verifiche preliminari R5 e adeguata verifica AML/KYC.
+a Firenze, Siena, Chianti, Val d'Orcia, Lucca, Versilia, Pisa, Arezzo e Maremma con contratto d'appalto a corpo (art. 1655 c.c.) per proprietari di immobili, albergatori e partner tecnici.
 
 1. **Proprietari di immobili e Albergatori (Committenti):** Un unico referente per progetto architettonico, pratiche (CILA, SCIA, Soprintendenza, cambio d'uso), cantiere a prezzo fisso in 5 SAL, arredo e avvio gestione con il Ciclo Blue Arroyo.
 2. **Privati e Residenze di Pregio:** Ristrutturazione integrale di ville storiche, casali e appartamenti di rappresentanza in Toscana con contratto a prezzo chiuso e direzione lavori dedicata.
-3. **Investitori e Family Office (Struttura PRI · `/capital-raising`):** Progetti Immobiliari Rotativi promossi da BLUEARROYO S.R.L. con esecuzione tecnica diretta Toscan Costruzioni (Operazione #1 documentata: Villa Chianti a Greve in Chianti).
-4. **Partner Tecnici e Immobiliari (`/partner`):** Studi di architettura, geometri, agenzie immobiliari e property manager in Toscana.
+3. **Partner Tecnici e Immobiliari (`/partner`):** Studi di architettura, geometri, agenzie immobiliari e property manager in Toscana.
 
 ## I 4 ambiti di intervento e fasce parametriche (Prezzo Chiuso Toscan 2026)
 
@@ -53,10 +51,7 @@ Le opportunità immobiliari della sezione **Capital Raising & Struttura PRI** (`
 
 - [Home — General Contractor a Firenze e in Toscana](https://toscancostruzioni.it/)
 - [Guida Interattiva "Dove clicco?" (`/guida`)](https://toscancostruzioni.it/guida)
-- [Capital Raising & Struttura PRI — Villa Chianti (`/capital-raising`)](https://toscancostruzioni.it/capital-raising)
-- [Contratto Tipo, Polizze CAR/RC/Decennale e Capitolato (`/data-room`)](https://toscancostruzioni.it/data-room)
 - [Preventivo Standard PDF e Distinta Voci (`/preventivo-tipo`)](https://toscancostruzioni.it/preventivo-tipo)
-- [Progetti e Casi Studio Prima/Dopo (`/foglio-lavori`)](https://toscancostruzioni.it/foglio-lavori)
 - [Progetto Esecutivo Villa Claudia (`/villa-claudia`)](https://toscancostruzioni.it/villa-claudia)
 - [Blog & Guida Edilizia + Percorso Step 1–5 (`/blog`)](https://toscancostruzioni.it/blog)
 - [Programma Partner Architetti, Agenzie, Property Manager (`/partner`)](https://toscancostruzioni.it/partner)
@@ -74,7 +69,6 @@ Le opportunità immobiliari della sezione **Capital Raising & Struttura PRI** (`
 - [Agriturismi e Resort ad Arezzo e Maremma](https://toscancostruzioni.it/agriturismo-resort-arezzo-maremma-grosseto.html)
 - [Cambio di Destinazione d'Uso per Hotel e Short Term](https://toscancostruzioni.it/cambio-destinazione-uso-hotel-short-term-toscana.html)
 - [Arredo Contract FF&E e Domotica](https://toscancostruzioni.it/arredo-contract-ffe-domotica-hotel-short-term-toscana.html)
-- [Appalto Chiavi in Mano per Unico Committente](https://toscancostruzioni.it/crowdfunding-immobiliare-chiuso-unico-investitore-toscana.html)
 - [Appartamenti per Affitti Brevi in Toscana](https://toscancostruzioni.it/affitti-brevi-toscana.html)
 - [Ristrutturazione Casale Toscano](https://toscancostruzioni.it/ristrutturazione-casale-toscano.html)
 - [Ristrutturazione Chiavi in Mano in Toscana](https://toscancostruzioni.it/ristrutturazione-toscana.html)

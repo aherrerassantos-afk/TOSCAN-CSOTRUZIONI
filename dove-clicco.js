@@ -87,86 +87,23 @@
       cta: { it: 'Vai al percorso Step 1–5', en: 'Go to Step 1–5 path' }
     },
     {
-      id: 'capital-raising',
-      cat: 'investitore',
-      url: '/capital-raising',
-      badge: { it: 'Investitore · Struttura PRI', en: 'Investor · PRI Structure' },
-      title: { it: 'Esplora Capital Raising & Villa Chianti (#1)', en: 'Explore Capital Raising & Villa Chianti (#1)' },
-      where: { it: 'Menu → Capital Raising (/capital-raising)', en: 'Menu → Capital Raising (/capital-raising)' },
-      steps: {
-        it: [
-          'Clicca "Capital Raising" nel menu principale in alto (o nel menu mobile).',
-          'Consulta i 4 pilastri PRI, le schede di Villa Chianti (#1) e gli accordion su budget, tempi e conformità TUF.',
-          'Target 15%–20% annuo meramente indicativo e non garantito, subordinato alle verifiche R5 e KYC.'
-        ],
-        en: [
-          'Click "Capital Raising" in the main navigation bar (or mobile menu).',
-          'Review the 4 PRI pillars, Villa Chianti (#1) figures and due-diligence accordions.',
-          'Indicative 15%–20% annual target is non-guaranteed and subject to R5 and KYC checks.'
-        ]
-      },
-      cta: { it: 'Apri Capital Raising', en: 'Open Capital Raising' }
-    },
-    {
-      id: 'simulatore-pri',
-      cat: 'investitore',
-      url: '/capital-raising#simula',
-      badge: { it: 'Simulatore · Dossier', en: 'Simulator · Dossier' },
-      title: { it: 'Simula la quota PRI e richiedi il Dossier', en: 'Simulate PRI ticket & request the Dossier' },
-      where: { it: 'Capital Raising → Simula la tua quota / Richiedi dossier', en: 'Capital Raising → Simulate your ticket / Request dossier' },
-      steps: {
-        it: [
-          'Su /capital-raising clicca "Simula la tua quota" per scegliere importo (min. € 10.000), ROI scenario e cicli (1–3).',
-          'Clicca "Richiedi dossier & qualifica" per scorrere al modulo in fondo pagina.',
-          'Inserisci nome, email, profilo e fascia indicativa, accetta la Privacy GDPR e clicca "Invia richiesta dossier".'
-        ],
-        en: [
-          'On /capital-raising click "Simulate your ticket" to set ticket (min €10,000), ROI scenario and cycles (1–3).',
-          'Click "Request dossier & eligibility" to jump to the dossier form.',
-          'Fill name, email, profile and range, accept GDPR privacy and click "Submit dossier request".'
-        ]
-      },
-      cta: { it: 'Apri simulatore PRI', en: 'Open PRI simulator' }
-    },
-    {
       id: 'progetti-claudia',
       cat: 'documenti',
       url: '/villa-claudia',
-      badge: { it: 'Casi Studio · Villa Claudia', en: 'Case Studies · Villa Claudia' },
+      badge: { it: 'Progetti · Villa Claudia', en: 'Projects · Villa Claudia' },
       title: { it: 'Guarda Progetti, Prima/Dopo e Villa Claudia', en: 'View Projects, Before/After & Villa Claudia' },
-      where: { it: 'Menu → Progetti · Footer → Villa Claudia / Casi studio', en: 'Menu → Projects · Footer → Villa Claudia / Case studies' },
+      where: { it: 'Menu → Progetti · Footer → Villa Claudia', en: 'Menu → Projects · Footer → Villa Claudia' },
       steps: {
         it: [
           'In Home clicca "Progetti" e tocca una scheda per aprire i dettagli, oppure usa lo slider "Prima e dopo".',
-          'Per i casi studio completi apri "Casi studio prima/dopo" (/foglio-lavori) dal footer.',
           'Per il progetto esecutivo di Montespertoli (FI) apri "Villa Claudia" (/villa-claudia).'
         ],
         en: [
           'On Home click "Projects" and tap any card to open project specs, or drag the "Before and after" slider.',
-          'Open /foglio-lavori for full case studies.',
           'Open /villa-claudia for the Montespertoli (FI) subdivision case.'
         ]
       },
       cta: { it: 'Apri Villa Claudia', en: 'Open Villa Claudia' }
-    },
-    {
-      id: 'contratto-cantiere',
-      cat: 'documenti',
-      url: '/data-room',
-      badge: { it: 'Contratto 5 SAL · Polizze', en: '5-Step Contract · Insurance' },
-      title: { it: 'Consulta Contratto Tipo, Polizze e Capitolato', en: 'Review Standard Contract, Policies & Specs' },
-      where: { it: 'Footer → Contratto tipo e polizze (/data-room)', en: 'Footer → Standard contract and insurance (/data-room)' },
-      steps: {
-        it: [
-          'In Home clicca "Leggi le clausole del contratto tipo" oppure nel footer clicca "Contratto tipo e polizze" (/data-room).',
-          'Trovi Prezzo Chiuso Toscan, 5 SAL, penale 150 €/gg (max 5%), DURC, CAR/RC e Garanzia Decennale art. 1669 c.c.'
-        ],
-        en: [
-          'On Home click "Read the key clauses of the standard contract" or open /data-room from the footer.',
-          'Review Toscan Fixed Price, 5 payments, €150/day penalty (max 5%), CAR/RC insurance and 10-year warranty.'
-        ]
-      },
-      cta: { it: 'Apri Data Room', en: 'Open Data Room' }
     },
     {
       id: 'partner-kit',
@@ -193,8 +130,7 @@
     { id: 'tutti', it: 'Tutti i flussi', en: 'All flows' },
     { id: 'proprietario', it: 'Proprietario', en: 'Owner' },
     { id: 'stima', it: 'Stima & PDF', en: 'Estimate & PDF' },
-    { id: 'investitore', it: 'Investitore PRI', en: 'Investor PRI' },
-    { id: 'documenti', it: 'Documenti & Partner', en: 'Docs & Partners' }
+    { id: 'documenti', it: 'Progetti & Partner', en: 'Projects & Partners' }
   ];
 
   var COPY = {
@@ -206,9 +142,9 @@
       title: 'Dove clicco sul sito?',
       sub: 'Scegli cosa vuoi fare o cerca un pulsante: trovi subito dove cliccare su desktop e telefono.',
       closeLbl: 'Chiudi guida Dove clicco?',
-      searchPh: 'Cerca: preventivo, Villa Claudia, 5 SAL, Capital Raising, Masterclass...',
+      searchPh: 'Cerca: preventivo, Villa Claudia, 5 SAL, Masterclass...',
       searchLbl: 'Cerca un percorso o pulsante del sito',
-      empty: 'Nessun percorso trovato per questa ricerca. Prova con "preventivo", "Capital Raising" o "fattibilità".',
+      empty: 'Nessun percorso trovato per questa ricerca. Prova con "preventivo", "Villa Claudia" o "fattibilità".',
       fullGuide: 'Apri pagina Guida completa (/guida)',
       navHint: 'Percorso:',
       openTarget: 'Apri'
@@ -221,9 +157,9 @@
       title: 'Where do I click?',
       sub: 'Pick what you want to do or search a button to find the exact path on desktop and mobile.',
       closeLbl: 'Close Where do I click guide',
-      searchPh: 'Search: quote, Villa Claudia, Capital Raising, Masterclass...',
+      searchPh: 'Search: quote, Villa Claudia, 5 SAL, Masterclass...',
       searchLbl: 'Search a site path or button',
-      empty: 'No matching path found. Try "quote", "Capital Raising" or "feasibility".',
+      empty: 'No matching path found. Try "quote", "Villa Claudia" or "feasibility".',
       fullGuide: 'Open full Guide page (/guida)',
       navHint: 'Path:',
       openTarget: 'Open'

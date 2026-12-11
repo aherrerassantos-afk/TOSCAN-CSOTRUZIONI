@@ -360,7 +360,7 @@
             <p style="font-size:0.85rem;">Valida la commessa corrente e abilita il proprietario/albergatore al Portale Committente 5 SAL (Prezzo Chiuso 1.350–2.400 €/m², Masterclass 150 € scalata al 100%, Deep Cleaning PBA 30 €/ora tutto incluso DOC).</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
               <button type="button" class="btn btn-primary" id="btn-dir-approve-member">Abilita Committente &amp; Invia Link Portale 5 SAL (1 tap)</button>
-              <a href="/stato-cantiere?ruolo=membro&amp;view=area-apertura#area-apertura" class="btn btn-secondary" id="dir-open-member-portal">Apri Portale Committente 5 SAL</a>
+              <a href="/stato-cantiere?ruolo=membro&amp;view=area-apertura#view-area-apertura" class="btn btn-secondary" id="dir-open-member-portal">Apri Portale Committente 5 SAL</a>
             </div>
           </div>
         </div>
@@ -1006,7 +1006,7 @@
         }
         var memPortal = document.getElementById('dir-open-member-portal');
         if (memPortal) {
-          memPortal.href = '/stato-cantiere?role=membro&type=' + encodeURIComponent(state.type) + '&city=' + encodeURIComponent(state.city) + '&sqm=' + encodeURIComponent(state.sqm) + '&cliente=' + encodeURIComponent(state.client) + '#area-cantieri';
+          memPortal.href = '/stato-cantiere?ruolo=membro&view=area-apertura&type=' + encodeURIComponent(state.type) + '&city=' + encodeURIComponent(state.city) + '&sqm=' + encodeURIComponent(state.sqm) + '&cliente=' + encodeURIComponent(state.client);
         }
         document.getElementById('out-tpl-name').textContent = state.client;
         document.getElementById('out-tpl-city').textContent = state.city;
@@ -1190,9 +1190,9 @@
         btnDirMember.addEventListener('click', function() {
           state.memberApproved = true;
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-          var memberPortalUrl = 'https://toscancostruzioni.it/stato-cantiere?ruolo=membro&view=area-apertura&cliente=' + encodeURIComponent(state.client) + '&city=' + encodeURIComponent(state.city) + '&sqm=' + encodeURIComponent(state.sqm) + '#area-apertura';
+          var memberPortalUrl = 'https://toscancostruzioni.it/stato-cantiere?ruolo=membro&view=area-apertura&cliente=' + encodeURIComponent(state.client) + '&city=' + encodeURIComponent(state.city) + '&sqm=' + encodeURIComponent(state.sqm) + '#view-area-apertura';
           var mLink = document.getElementById('dir-open-member-portal');
-          if (mLink) mLink.href = '/stato-cantiere?ruolo=membro&view=area-apertura&cliente=' + encodeURIComponent(state.client) + '&city=' + encodeURIComponent(state.city) + '&sqm=' + encodeURIComponent(state.sqm) + '#area-apertura';
+          if (mLink) mLink.href = '/stato-cantiere?ruolo=membro&view=area-apertura&cliente=' + encodeURIComponent(state.client) + '&city=' + encodeURIComponent(state.city) + '&sqm=' + encodeURIComponent(state.sqm) + '#view-area-apertura';
           sendCrm('direzione_abilita_portale_committente_5sal', memberPortalUrl);
           document.getElementById('dir-status').textContent = 'Confermato: Committente abilitato al Portale 5 SAL e Lotto Pilota (Prezzo Chiuso 1.350–2.400 €/m²)!';
           openWhatsApp('Buongiorno ' + state.client + ', la Direzione Tecnica di Toscan Costruzioni (Blue Arroyo Group) ha validato la Sua commessa e abilitato il Portale Committente 5 SAL (Prezzo Chiuso a corpo, Masterclass 150 € scalata al 100%, Deep Cleaning PBA 30 €/ora DOC): ' + memberPortalUrl, true);

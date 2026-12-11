@@ -334,9 +334,7 @@
       </a>
       <nav class="nav-links no-print" aria-label="Menu principale">
         <a href="/#servizi">Servizi</a>
-        <a href="/foglio-lavori">Progetti</a>
-        <a href="/data-room" id="pt-to-contract">Contratto 5 SAL</a>
-        <a href="/capital-raising">Capital Raising</a>
+        <a href="/#progetti">Progetti</a>
         <a href="/guida">Guida</a>
         <a href="/#contatti">Contatti</a>
       </nav>
@@ -347,13 +345,11 @@
     </div>
     <nav class="mobile-drawer no-print" id="tcMobileDrawer" aria-label="Menu mobile" aria-hidden="true">
       <a href="/#servizi">Servizi</a>
-      <a href="/foglio-lavori">Progetti</a>
-      <a href="/data-room">Contratto 5 SAL</a>
-      <a href="/capital-raising">Capital Raising</a>
+      <a href="/#progetti">Progetti</a>
       <a href="/#contatti">Contatti</a>
       <a href="/guida">Guida · Dove clicco?</a>
       <div class="mobile-drawer-cta">
-        <a href="/data-room" class="btn btn-secondary">Contratto Tipo &amp; 5 SAL</a>
+        <a href="/#contatti" class="btn btn-secondary">Studio di fattibilità</a>
         <button type="button" onclick="window.print()" class="btn btn-primary">Stampa / Salva in PDF</button>
       </div>
     </nav>
@@ -590,7 +586,7 @@
             <div>
               <span class="eyebrow" style="margin:0;">Conferma digitale in 1 clic · Percorso A</span>
               <h3 style="margin-top:4px;font-size:1.35rem;">Approva questa stima preliminare e blocca il <em>sopralluogo gratuito</em></h3>
-              <p style="font-size:0.92rem;margin-top:4px;">Con 1 tap registri l'approvazione preliminare, sblocchi il Contratto Tipo con il <strong>Percorso a 5 SAL</strong> in Euro e fissi il rilievo in 48h senza impegno.</p>
+              <p style="font-size:0.92rem;margin-top:4px;">Con 1 tap registri l'approvazione preliminare per il <strong>Percorso a 5 SAL</strong> e fissi il rilievo tecnico in 48h senza impegno.</p>
             </div>
             <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
               <input type="tel" id="q-accept-phone" aria-label="Tuo Telefono o WhatsApp" placeholder="Tuo Telefono / WhatsApp (opz.)" style="min-height:48px;padding:10px 14px;border:1.5px solid var(--border-control);background:var(--paper);border-radius:var(--radius);font-family:var(--font-sans);font-size:1rem;color:var(--ink);" />
@@ -695,12 +691,6 @@
           if (client) qs += '&cliente=' + encodeURIComponent(client);
           bookLink.href = '/' + qs + '#contatti';
         }
-        var cLink = document.getElementById('pt-to-contract');
-        if (cLink) {
-          var cqs = '?type=' + encodeURIComponent(state.type) + '&city=' + encodeURIComponent(city) + '&sqm=' + encodeURIComponent(sqm);
-          if (client) cqs += '&cliente=' + encodeURIComponent(client);
-          cLink.href = '/data-room' + cqs;
-        }
         var mcLink = document.getElementById('pt-to-masterclass');
         if (mcLink) {
           var mqs = '?mc=1A&city=' + encodeURIComponent(city) + '&sqm=' + encodeURIComponent(sqm);
@@ -739,7 +729,9 @@
       if (accPhone && (params.get('phone') || params.get('tel'))) accPhone.value = params.get('phone') || params.get('tel');
       var pType = params.get('type') || params.get('tipo');
       if (pType) {
-        var targetBtn = document.querySelector('[data-q-type="' + pType + '"]');
+        var targetBtn = Array.from(document.querySelectorAll('[data-q-type]')).find(function(b) {
+          return b.getAttribute('data-q-type') === pType;
+        });
         if (targetBtn) targetBtn.click();
       }
       recalc();
@@ -777,14 +769,16 @@
             })
           }).catch(function(){});
 
-          var cUrl = document.getElementById('pt-to-contract').getAttribute('href');
+          var bookUrl = '/?citta=' + encodeURIComponent(city) + '&mq=' + encodeURIComponent(sqm) + (client ? '&cliente=' + encodeURIComponent(client) : '') + '#contatti';
           var fb = document.getElementById('accept-quote-feedback');
-          fb.style.display = 'block';
-          var link = document.createElement('a');
-          link.href = cUrl;
-          link.style.cssText = 'text-decoration:underline;margin-left:8px;color:var(--terracotta);';
-          link.textContent = 'Apri ora il tuo Contratto Tipo con i 5 SAL in Euro';
-          fb.replaceChildren(document.createTextNode('Stima approvata e registrata. '), link);
+          if (fb) {
+            fb.style.display = 'block';
+            var link = document.createElement('a');
+            link.href = bookUrl;
+            link.style.cssText = 'text-decoration:underline;margin-left:8px;color:var(--terracotta);';
+            link.textContent = 'Completa o aggiorna i tuoi recapiti per il sopralluogo 48h';
+            fb.replaceChildren(document.createTextNode('Stima approvata e registrata. '), link);
+          }
 
           var waMsg = 'Buongiorno Toscan Costruzioni, confermo l\'approvazione preliminare della stima per l\'immobile di ' + city + ' (' + sqm + ' m² — ' + fmt(total) + ' € a corpo, rif. ' + client + ') e richiedo il sopralluogo tecnico gratuito.';
           window.open('https://wa.me/393510380392?text=' + encodeURIComponent(waMsg), '_blank');

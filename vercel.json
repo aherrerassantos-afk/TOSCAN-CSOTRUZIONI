@@ -7,7 +7,6 @@
     { "source": "/crm.html", "destination": "https://smartsbookings.com/admin/crm", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/capital-raising", "destination": "/capital-raising.html" },
     { "source": "/guida", "destination": "/guida.html" },
     { "source": "/villa-claudia", "destination": "/villa-claudia.html" },
     { "source": "/foglio-lavori", "destination": "/foglio-lavori.html" },
@@ -23,7 +22,6 @@
     { "source": "/cambio-destinazione-uso-hotel-short-term-toscana", "destination": "/cambio-destinazione-uso-hotel-short-term-toscana.html" },
     { "source": "/tuscany-hospitality-investment-general-contractor", "destination": "/tuscany-hospitality-investment-general-contractor.html" },
     { "source": "/agriturismo-resort-arezzo-maremma-grosseto", "destination": "/agriturismo-resort-arezzo-maremma-grosseto.html" },
-    { "source": "/crowdfunding-immobiliare-chiuso-unico-investitore-toscana", "destination": "/crowdfunding-immobiliare-chiuso-unico-investitore-toscana.html" },
     { "source": "/hotel-ville-short-term-lucca-versilia", "destination": "/hotel-ville-short-term-lucca-versilia.html" },
     { "source": "/sviluppo-immobili-short-medium-term-firenze", "destination": "/sviluppo-immobili-short-medium-term-firenze.html" },
     { "source": "/costruzione-hotel-student-housing-toscana", "destination": "/costruzione-hotel-student-housing-toscana.html" },
@@ -61,7 +59,7 @@
       ]
     },
     {
-      "source": "/(kit-commerciale|kit-commerciale\\.html|stato-cantiere|stato-cantiere\\.html|styleguide|styleguide\\.html)",
+      "source": "/(kit-commerciale|kit-commerciale\\.html|stato-cantiere|stato-cantiere\\.html|styleguide|styleguide\\.html|data-room|data-room\\.html|foglio-lavori|foglio-lavori\\.html)",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]

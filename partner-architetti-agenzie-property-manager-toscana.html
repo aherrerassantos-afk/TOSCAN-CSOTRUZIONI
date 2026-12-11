@@ -208,9 +208,8 @@
       <a href="/" class="brand">Toscan <em>Costruzioni</em></a>
       <nav class="nav-links" aria-label="Menu principale">
         <a href="/#servizi">Servizi</a>
-        <a href="/foglio-lavori">Progetti</a>
+        <a href="/#progetti">Progetti</a>
         <a href="/preventivo-tipo">Preventivo PDF</a>
-        <a href="/capital-raising">Capital Raising</a>
         <a href="/guida">Guida</a>
         <a href="/#contatti">Contatti</a>
       </nav>
@@ -221,9 +220,8 @@
     </div>
     <nav class="mobile-drawer" id="tcMobileDrawer" aria-label="Menu mobile" aria-hidden="true">
       <a href="/#servizi">Servizi</a>
-      <a href="/foglio-lavori">Progetti</a>
+      <a href="/#progetti">Progetti</a>
       <a href="/preventivo-tipo">Preventivo PDF</a>
-      <a href="/capital-raising">Capital Raising</a>
       <a href="/#contatti">Contatti</a>
       <a href="/guida">Guida · Dove clicco?</a>
       <div class="mobile-drawer-cta">
@@ -342,7 +340,7 @@
 
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center;">
           <button type="button" class="btn btn-primary" id="btn-partner-1tap">Attiva Partnership e Apri Accordo PDF (1 tap)</button>
-          <a href="/kit-commerciale#accordo-partner" id="p-direct-pdf" class="btn btn-secondary">Vedi Bozza Accordo Standard</a>
+          <a href="/preventivo-tipo" class="btn btn-secondary">Apri Preventivo Standard (PDF)</a>
           <a href="/blog#prenota-step-a" class="btn btn-secondary">Prenota Masterclass con il tuo Cliente (150 € scalati)</a>
         </div>
         <div id="p-status" style="font-size:0.9rem;color:var(--olive);font-weight:600;display:none;margin-top:8px;"></div>
@@ -392,13 +390,13 @@
           })
         }).catch(function(){});
 
-        var docUrl = '/kit-commerciale?cliente=' + encodeURIComponent(name + ' (' + role + ')') + '&city=' + encodeURIComponent(city) + '#accordo-partner';
+        var docUrl = '/preventivo-tipo?cliente=' + encodeURIComponent(name + ' (' + role + ')') + '&city=' + encodeURIComponent(city);
         var st = document.getElementById('p-status');
         st.style.display = 'block';
         var link = document.createElement('a');
         link.href = docUrl;
         link.style.cssText = 'text-decoration:underline;color:var(--terracotta);margin-left:6px;';
-        link.textContent = 'Clicca qui per stampare il tuo Accordo Partner intestato';
+        link.textContent = 'Apri il Preventivo Standard intestato per il tuo cliente (PDF)';
         st.replaceChildren(document.createTextNode('Richiesta registrata. '), link);
 
         var waMsg = 'Buongiorno Toscan Costruzioni, sono ' + name + ' (' + role + ' — ' + city + '). Vorrei attivare l\'accordo di segnalazione partner / valutare un immobile.';
