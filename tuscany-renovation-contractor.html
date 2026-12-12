@@ -2069,12 +2069,20 @@
                 <input type="email" id="f-email" class="input-text" placeholder="name@domain.com" required />
               </div>
 
+              <div class="field-group">
+                <label style="display:flex;align-items:flex-start;gap:10px;font-size:0.92rem;color:var(--muted);cursor:pointer;">
+                  <input type="checkbox" id="f-privacy" style="width:20px;height:20px;flex-shrink:0;margin-top:2px;accent-color:var(--terracotta);" />
+                  <span>I have read the <a href="#privacy" id="en-open-privacy" style="text-decoration:underline;color:var(--ink);">privacy notice</a> and agree to be contacted regarding this inquiry. *</span>
+                </label>
+              </div>
+
               <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:var(--space-4);">
                 <button type="button" class="btn btn--secondary" id="btn-back-step-1">Back</button>
-                <button type="submit" class="btn btn--primary" style="flex:1;">Request Free Feasibility Study</button>
+                <button type="submit" class="btn btn--primary" id="btn-submit-en" style="flex:1;">Request Free Feasibility Study</button>
               </div>
             </div>
 
+            <div id="form-error" role="alert" style="display:none;margin-top:var(--space-3);padding:var(--space-3);background:var(--paper);border:1px solid var(--terracotta);border-left:4px solid var(--terracotta);color:var(--ink);font-size:0.95rem;"></div>
             <div id="form-feedback" style="display:none;margin-top:var(--space-4);padding:var(--space-4);background:var(--stone);border:1px solid var(--line);border-left:4px solid var(--olive);font-weight:500;color:var(--ink);"></div>
             <p style="font-size:0.92rem;color:var(--muted);margin-top:var(--space-3);margin-bottom:0;">
               Reply within 24h · Free initial inspection · Protected data &amp; no contractual obligation.
@@ -2127,11 +2135,20 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Toscan Costruzioni (operates under BLUEARROYO S.R.L.) – Registered Office: Via Matteo Palmieri 20/R, 50122 Florence (FI) | VAT / Tax ID: 07480210488 · REA: FI-706161 · SDI: M5UXCR1 · PEC: bluearroyosrl@pec.it · Share Capital: € 50,000.00 f.p.</span>
+        <span>© 2026 Toscan Costruzioni (operates under BLUEARROYO S.R.L.) – Registered Office: Via Matteo Palmieri 20/R, 50122 Florence (FI) | VAT / Tax ID: 07480210488 · REA: FI-706161 · SDI: M5UXCR1 · PEC: bluearroyosrl@pec.it · Share Capital: € 50,000.00 f.p. · <a href="#privacy" id="en-footer-privacy" style="text-decoration:underline;color:var(--stone);">Privacy Notice</a></span>
         <span>Renaissance Efficiency · Tradition in the soul · Efficiency in execution</span>
       </div>
     </div>
   </footer>
+
+  <dialog id="privacyModal" aria-labelledby="enPvTitle" style="max-width:min(540px,calc(100% - 24px));width:100%;margin:auto;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);color:var(--ink);">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+      <span style="font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--terracotta);font-weight:600;">GDPR · Reg. EU 2016/679</span>
+      <button type="button" id="en-close-privacy" class="btn btn--secondary" style="min-height:44px;padding:8px 14px;">Close</button>
+    </div>
+    <h3 id="enPvTitle" style="margin:0 0 10px;font-family:var(--font-serif);font-size:1.5rem;">Privacy notice in brief</h3>
+    <p style="margin:0;color:var(--muted);line-height:1.55;">The data controller is BLUEARROYO S.R.L., Via Matteo Palmieri 20/R, 50122 Florence, VAT 07480210488, PEC bluearroyosrl@pec.it. The data you submit via form, email or WhatsApp is used exclusively to respond to your feasibility-study or Masterclass inquiry and is never sold or shared with third parties. You may request access, correction or deletion at any time by writing to toscancostruzioni@bluearroyo.it.</p>
+  </dialog>
 
   <div class="mobile-sticky-bar" id="mobile-sticky-bar">
     <a href="#contatti" class="btn btn--primary" style="flex:1;">Free Feasibility Study</a>
@@ -2261,12 +2278,51 @@
       var step2 = document.getElementById('form-step-2');
       var pill1 = document.getElementById('pill-step-1');
       var pill2 = document.getElementById('pill-step-2');
+      var formError = document.getElementById('form-error');
+      var submitBtn = document.getElementById('btn-submit-en');
+      var privacyDlg = document.getElementById('privacyModal');
+
+      function showFormError(msg, focusEl) {
+        if (formError) {
+          formError.textContent = msg;
+          formError.style.display = 'block';
+        }
+        if (focusEl && typeof focusEl.focus === 'function') focusEl.focus();
+      }
+      function clearFormError() {
+        if (formError) {
+          formError.textContent = '';
+          formError.style.display = 'none';
+        }
+      }
+
+      function openEnPrivacy(e) {
+        if (e) e.preventDefault();
+        if (privacyDlg && typeof privacyDlg.showModal === 'function' && !privacyDlg.open) {
+          privacyDlg.showModal();
+        }
+      }
+      var enOpenPriv = document.getElementById('en-open-privacy');
+      var enFooterPriv = document.getElementById('en-footer-privacy');
+      var enClosePriv = document.getElementById('en-close-privacy');
+      if (enOpenPriv) enOpenPriv.addEventListener('click', openEnPrivacy);
+      if (enFooterPriv) enFooterPriv.addEventListener('click', openEnPrivacy);
+      if (enClosePriv && privacyDlg) {
+        enClosePriv.addEventListener('click', function() { privacyDlg.close(); });
+        privacyDlg.addEventListener('click', function(e) { if (e.target === privacyDlg) privacyDlg.close(); });
+      }
+      if (window.location.hash === '#privacy') openEnPrivacy();
+      window.addEventListener('hashchange', function() {
+        if (window.location.hash === '#privacy') openEnPrivacy();
+      });
 
       document.getElementById('btn-to-step-2').addEventListener('click', function() {
+        clearFormError();
         var citta = document.getElementById('f-citta');
         var mq = document.getElementById('f-mq');
-        if (!citta.value.trim()) { citta.focus(); return; }
-        if (!mq.value.trim()) { mq.focus(); return; }
+        var mqVal = parseInt(mq.value, 10);
+        if (citta.value.trim().length < 2) { showFormError('Please enter the town or area in Tuscany.', citta); return; }
+        if (!Number.isFinite(mqVal) || mqVal < 30 || mqVal > 10000) { showFormError('Please enter an approximate size between 30 and 10,000 m².', mq); return; }
         step1.style.display = 'none';
         step2.style.display = 'block';
         pill1.classList.remove('is-active');
@@ -2275,6 +2331,7 @@
       });
 
       document.getElementById('btn-back-step-1').addEventListener('click', function() {
+        clearFormError();
         step2.style.display = 'none';
         step1.style.display = 'block';
         pill2.classList.remove('is-active');
@@ -2283,11 +2340,40 @@
 
       document.getElementById('lead-form').addEventListener('submit', function(e) {
         e.preventDefault();
-        var nome = document.getElementById('f-nome').value.trim();
-        var tel = document.getElementById('f-telefono').value.trim();
-        var email = document.getElementById('f-email').value.trim();
-        if (!nome) { document.getElementById('f-nome').focus(); return; }
-        if (!tel && !email) { document.getElementById('f-telefono').focus(); return; }
+        clearFormError();
+        var nomeEl = document.getElementById('f-nome');
+        var telEl = document.getElementById('f-telefono');
+        var emailEl = document.getElementById('f-email');
+        var privEl = document.getElementById('f-privacy');
+        var nome = nomeEl.value.trim();
+        var tel = telEl.value.trim();
+        var email = emailEl.value.trim();
+        var citta = document.getElementById('f-citta').value.trim();
+        var mq = document.getElementById('f-mq').value.trim();
+        var tipo = document.getElementById('f-tipo').value;
+        var obiettivo = document.getElementById('f-obiettivo').value;
+        var emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (nome.length < 2) { showFormError('Please enter your full name.', nomeEl); return; }
+        if (tel.replace(/\D/g, '').length < 6) { showFormError('Please enter a valid WhatsApp or phone number.', telEl); return; }
+        if (!emailValid) { showFormError('Please enter a valid email address.', emailEl); return; }
+        if (!privEl || !privEl.checked) { showFormError('Please accept the privacy notice to submit your request.', privEl); return; }
+
+        var fb = document.getElementById('form-feedback');
+        fb.style.display = 'block';
+        fb.style.borderLeftColor = 'var(--olive)';
+        fb.textContent = 'Sending your request to our Florence engineering team...';
+        if (submitBtn) submitBtn.disabled = true;
+
+        var bodySummary = 'Free feasibility study request — Toscan Costruzioni\n\n' +
+          'Property type: ' + tipo + '\nTown: ' + citta + '\nSize: ' + mq + ' m²\nGoal: ' + obiettivo +
+          '\n\nName: ' + nome + '\nPhone/WhatsApp: ' + tel + '\nEmail: ' + email;
+        var mailLinkHref = 'mailto:toscancostruzioni@bluearroyo.it?subject=' +
+          encodeURIComponent('[Feasibility Study] ' + tipo + ' · ' + citta) +
+          '&body=' + encodeURIComponent(bodySummary);
+
+        var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 10000) : null;
 
         fetch('https://aherreras.app.n8n.cloud/webhook/leads/toscan-costruzioni', {
           method: 'POST',
@@ -2297,16 +2383,43 @@
             nome: nome,
             telefono: tel,
             email: email,
-            citta: document.getElementById('f-citta').value.trim(),
-            mq: document.getElementById('f-mq').value.trim(),
-            tipo: document.getElementById('f-tipo').value,
-            obiettivo: document.getElementById('f-obiettivo').value
+            citta: citta,
+            mq: mq,
+            tipo: tipo,
+            obiettivo: obiettivo
+          }),
+          signal: ctrl ? ctrl.signal : undefined
+        })
+          .then(function(res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            fb.style.borderLeftColor = 'var(--olive)';
+            fb.textContent = 'Thank you, ' + nome + '. Your request has been received by our Florence engineering team. We will reply within 24 business hours.';
           })
-        }).catch(function() {});
-
-        var fb = document.getElementById('form-feedback');
-        fb.style.display = 'block';
-        fb.textContent = 'Thank you, ' + nome + '. Your request has been received by our Florence engineering team. We will reply within 24 business hours.';
+          .catch(function(err) {
+            console.warn('[lead-form-en] Webhook submission failed:', err && err.message);
+            fb.style.borderLeftColor = 'var(--terracotta)';
+            var aMail = document.createElement('a');
+            aMail.href = mailLinkHref;
+            aMail.style.textDecoration = 'underline';
+            aMail.textContent = 'toscancostruzioni@bluearroyo.it';
+            var aWa = document.createElement('a');
+            aWa.href = 'https://wa.me/393510380392?text=' + encodeURIComponent(bodySummary);
+            aWa.target = '_blank';
+            aWa.rel = 'noopener';
+            aWa.style.textDecoration = 'underline';
+            aWa.textContent = 'WhatsApp (+39 351 038 0392)';
+            fb.replaceChildren(
+              document.createTextNode('Direct submission is temporarily unavailable. Please send your request directly via email to '),
+              aMail,
+              document.createTextNode(' or '),
+              aWa,
+              document.createTextNode('.')
+            );
+          })
+          .finally(function() {
+            if (timer) clearTimeout(timer);
+            if (submitBtn) submitBtn.disabled = false;
+          });
       });
     })();
   </script>

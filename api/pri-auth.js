@@ -132,7 +132,14 @@ async function readJsonBody(req) {
         err.statusCode = 400;
         throw err;
       }
-      const parsed = JSON.parse(req.body);
+      let parsed;
+      try {
+        parsed = JSON.parse(req.body);
+      } catch (_) {
+        const err = new Error('Corpo JSON non valido');
+        err.statusCode = 400;
+        throw err;
+      }
       if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
         const err = new Error('Corpo JSON non valido');
         err.statusCode = 400;
@@ -419,6 +426,9 @@ function createAuthHandler(deps = {}) {
         runDummyScryptCheck(password);
       }
     } else {
+      if (env.VERCEL === '1' || env.VERCEL_ENV === 'production') {
+        console.warn('[pri-auth] Store clienti Supabase non configurato in produzione: login cliente non disponibile');
+      }
       runDummyScryptCheck(password);
     }
 

@@ -588,8 +588,9 @@ html:not(.js) .faq-a { grid-template-rows: 1fr; } html:not(.js) .faq-a p { opaci
 .f input:focus, .f textarea:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(31,27,23,.14); }
 .f .hint { font-size: .8125rem; color: var(--muted); }
 .f.err input, .f.err textarea, .chk.err input { border-color: #A3341F; animation: shake 360ms var(--ease-out); }
-.f .msg { display: none; font-size: .875rem; color: #8E2A16; }
-.f.err .msg { display: block; }
+.f .msg, .chk .msg { display: none; font-size: .875rem; color: #8E2A16; }
+.f.err .msg, .chk.err .msg { display: block; }
+.chk .msg { grid-column: 1 / -1; }
 @keyframes shake { 20% { transform: translateX(-5px); } 45% { transform: translateX(4px); } 70% { transform: translateX(-2px); } }
 .chk { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; font-size: .9375rem; color: var(--muted); cursor: pointer; }
 .chk input { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; border-radius: var(--radius); border: 1.5px solid var(--border-control); background: var(--paper); display: grid; place-items: center; margin: 0; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease; }
@@ -1419,7 +1420,7 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
         <div class="f"><label for="fEmail" data-i18n="ff7">Email (facoltativa)</label><input id="fEmail" name="email" type="email" autocomplete="email"><span class="msg" data-i18n="err_email">Controlla l'indirizzo email.</span></div>
         <div class="f"><label for="fNote" data-i18n="ff8">Note (facoltative)</label><textarea id="fNote" name="note" data-i18n-ph="ff8p" placeholder="Es. immobile già di proprietà, orario preferito per la chiamata"></textarea></div>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="chk"><input type="checkbox" id="fPriv"><span data-i18n="fpriv">Ho letto l'<a href="#privacy" data-open="privacy">informativa privacy</a> e acconsento a essere ricontattato. *</span></label>
+        <label class="chk"><input type="checkbox" id="fPriv"><span data-i18n="fpriv">Ho letto l'<a href="#privacy" data-open="privacy">informativa privacy</a> e acconsento a essere ricontattato. *</span><span class="msg" data-i18n="err_priv">Accetta l'informativa privacy per continuare.</span></label>
         <div class="f-actions">
           <button type="button" class="btn btn-ghost" id="fBack"><span data-i18n="back">Indietro</span></button>
           <button type="submit" class="btn btn-primary" id="fSubmit"><span data-i18n="cta_free">Richiedi lo studio gratuito</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></button>
@@ -1527,7 +1528,7 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
       <h3 data-i18n="q_t3">A chi inviamo lo studio?</h3>
       <div class="f"><label for="qName" data-i18n="ff5">Nome e cognome *</label><input id="qName" autocomplete="name"><span class="msg" data-i18n="err_name">Inserisci nome e cognome.</span></div>
       <div class="f"><label for="qPhone" data-i18n="ff6">Telefono o WhatsApp *</label><input id="qPhone" type="tel" autocomplete="tel" placeholder="+39"><span class="msg" data-i18n="err_phone">Inserisci un numero valido.</span></div>
-      <label class="chk"><input type="checkbox" id="qPriv"><span data-i18n="fpriv">Ho letto l'<a href="#privacy" data-open="privacy">informativa privacy</a> e acconsento a essere ricontattato. *</span></label>
+      <label class="chk"><input type="checkbox" id="qPriv"><span data-i18n="fpriv">Ho letto l'<a href="#privacy" data-open="privacy">informativa privacy</a> e acconsento a essere ricontattato. *</span><span class="msg" data-i18n="err_priv">Accetta l'informativa privacy per continuare.</span></label>
       <div class="m-actions"><button type="button" class="btn btn-ghost" data-back="1"><span data-i18n="back">Indietro</span></button><button type="button" class="btn btn-primary" id="qSend"><span data-i18n="q_send">Prepara la richiesta</span></button></div>
     </div>
     <div class="d-pane" data-pane="3" style="justify-items:start">
@@ -1559,7 +1560,7 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
       <h3 data-i18n="mc_t2">I tuoi recapiti</h3>
       <div class="f"><label for="mcName" data-i18n="ff5">Nome e cognome *</label><input id="mcName" autocomplete="name"><span class="msg" data-i18n="err_name">Inserisci nome e cognome.</span></div>
       <div class="f"><label for="mcPhone" data-i18n="ff6">Telefono o WhatsApp *</label><input id="mcPhone" type="tel" autocomplete="tel" placeholder="+39"><span class="msg" data-i18n="err_phone">Inserisci un numero valido.</span></div>
-      <label class="chk"><input type="checkbox" id="mcPriv"><span data-i18n="fpriv">Ho letto l'<a href="#privacy" data-open="privacy">informativa privacy</a> e acconsento a essere ricontattato. *</span></label>
+      <label class="chk"><input type="checkbox" id="mcPriv"><span data-i18n="fpriv">Ho letto l'<a href="#privacy" data-open="privacy">informativa privacy</a> e acconsento a essere ricontattato. *</span><span class="msg" data-i18n="err_priv">Accetta l'informativa privacy per continuare.</span></label>
       <div class="m-actions"><button type="button" class="btn btn-ghost" data-back="0"><span data-i18n="back">Indietro</span></button><button type="button" class="btn btn-primary" id="mcSend"><span data-i18n="q_send">Prepara la richiesta</span></button></div>
     </div>
     <div class="d-pane" data-pane="2" style="justify-items:start">
@@ -1682,7 +1683,7 @@ var EN = {
   fq6: 'Who is behind Toscan Costruzioni?', fa6: 'Toscan Costruzioni operates under BLUEARROYO S.R.L., registered office Via Matteo Palmieri 20/R, 50122 Florence, VAT 07480210488, REA FI-706161. We work exclusively as a general contractor under a lump-sum building contract: no fundraising and no financial products.', faq_upd: 'Updated November 2026 · Toscan Costruzioni, Florence.',
   ct_eyebrow: 'Free study in 48 hours', ct_h: 'Tell us about your <em>property</em>', ct_lead: 'Two steps, one minute. Within 24 hours we call you back for the free inspection or your Masterclass.', ci1: 'Phone and WhatsApp', ci3: 'Registered office', copy: 'Copy',
   form_h: 'Free feasibility study', fs1: 'Step 1 of 2 · Property', fs2: 'Step 2 of 2 · Contact', ff1: 'What type of property?', fty1: 'Apartment', fty2: 'Farmhouse or agriturismo', fty3: 'Hotel', fty4: 'Change of use', ff2: 'Town in Tuscany *', err_city: 'Enter the town where the property is.', ff3: 'Approximate square metres *', err_sqm: 'Enter a number of at least 30 m².', ff4: 'What is your goal?', fg1: 'Turnkey renovation', fg2: 'Start with the €150 Masterclass', fg3: 'Assess a purchase', fnext: 'Continue: your details',
-  ff5: 'First and last name *', err_name: 'Enter your first and last name.', ff6: 'Phone or WhatsApp *', err_phone: 'Enter a valid number.', ff7: 'Email (optional)', err_email: 'Check the email address.', ff8: 'Notes (optional)', fpriv: 'I have read the <a href="#privacy" data-open="privacy">privacy notice</a> and agree to be contacted. *', back: 'Back', fwa: 'Prefer WhatsApp? Send the same details',
+  ff5: 'First and last name *', err_name: 'Enter your first and last name.', ff6: 'Phone or WhatsApp *', err_phone: 'Enter a valid number.', ff7: 'Email (optional)', err_email: 'Check the email address.', ff8: 'Notes (optional)', fpriv: 'I have read the <a href="#privacy" data-open="privacy">privacy notice</a> and agree to be contacted. *', err_priv: 'Accept the privacy notice to continue.', back: 'Back', fwa: 'Prefer WhatsApp? Send the same details',
   r1: 'Reply within 24h', r2: 'Free inspection', r3: 'No commitment', form_note: 'The form prepares an email to toscancostruzioni@bluearroyo.it in your mail app: the request is sent when you press Send.',
   fin_eyebrow: 'Renaissance Efficiency', fin_h: 'Every stone tells a story.<br><em>Let\'s write the next one.</em>', fin_lead: 'Address, square metres, goal. We take care of the rest: design, permits, works, furniture and guests.',
   foot_p: 'Construction company and general contractor for hotels, agriturismi and short and mid-stay apartments in Tuscany. Toscan Fixed Price, 5-step progress payments and the Blue Arroyo Cycle.', fh1: 'Services', fl1: 'Hotels and boutique hotels', fl2: 'Farmhouses and agriturismi', fl3: 'Short and mid stays', fl4: 'Change of use', fl5: 'Building incentives guide 2026', fh2: 'Resources', fl7: 'Sample quote', fl8: 'Journal and guides', fl9: 'Partner programme', fh3: 'Contact',
@@ -1981,10 +1982,49 @@ if (fine && !reduce) {
 /* =========================================================================
    MODALI (dialog nativo: focus trap, Esc, uscita più rapida dell'entrata)
    ========================================================================= */
-function openModal(d) { if (d.open) return; $$('dialog.modal[open]').forEach(function (o) { o.close(); o.classList.remove('closing'); }); d.classList.remove('closing'); d.showModal(); document.body.style.overflowY = 'hidden'; }
+var privacyReturnModal = null;
+function openModal(d) {
+  if (!d) return;
+  if (d._closeTimer) { clearTimeout(d._closeTimer); d._closeTimer = 0; }
+  if (d.id === 'privacyModal') {
+    var activeWizard = $('dialog.modal[open]:not(#privacyModal)');
+    if (activeWizard && (activeWizard.id === 'quoteModal' || activeWizard.id === 'mcModal')) {
+      privacyReturnModal = activeWizard;
+    }
+  } else {
+    privacyReturnModal = null;
+  }
+  if (d.open && !d.classList.contains('closing')) return;
+  $$('dialog.modal[open]').forEach(function (o) {
+    if (o !== d) {
+      if (o._closeTimer) { clearTimeout(o._closeTimer); o._closeTimer = 0; }
+      o.close();
+      o.classList.remove('closing');
+    }
+  });
+  d.classList.remove('closing');
+  if (!d.open) d.showModal();
+  document.body.style.overflowY = 'hidden';
+}
 function closeModal(d) {
-  if (!d.open || d.classList.contains('closing')) return; d.classList.add('closing');
-  setTimeout(function () { d.close(); d.classList.remove('closing'); if (!document.body.classList.contains('menu-open')) document.body.style.overflowY = ''; }, reduce ? 0 : 180);
+  if (!d || !d.open || d.classList.contains('closing')) return;
+  d.classList.add('closing');
+  if (header) header.classList.remove('hide');
+  d._closeTimer = setTimeout(function () {
+    d._closeTimer = 0;
+    if (d.open) d.close();
+    d.classList.remove('closing');
+    if (d.id === 'privacyModal' && location.hash === '#privacy' && history.replaceState) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    }
+    if (d.id === 'privacyModal' && privacyReturnModal) {
+      var ret = privacyReturnModal;
+      privacyReturnModal = null;
+      openModal(ret);
+      return;
+    }
+    if (!document.body.classList.contains('menu-open')) document.body.style.overflowY = '';
+  }, reduce ? 0 : 180);
 }
 $$('dialog.modal').forEach(function (d) {
   d.addEventListener('click', function (e) { if (e.target === d || e.target.closest('[data-close]')) closeModal(d); });
@@ -2288,16 +2328,29 @@ function syncLead(data) {
       type: data.type || '', city: data.city || '', sqm: data.sqm || '',
       client: data.name || '', phone: data.phone || '', updatedAt: new Date().toISOString()
     }));
-  } catch (e) {}
+  } catch (e) {
+    console.warn('[syncLead] localStorage unavailable:', e && e.message);
+  }
   try {
-    if (navigator.fetch || window.fetch) {
+    if (window.fetch) {
+      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
       fetch(N8N_LEAD_WEBHOOK, {
         method: 'POST', mode: 'cors', keepalive: true,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-      }).catch(function () {});
+        body: JSON.stringify(data),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        if (!res.ok) console.warn('[syncLead] Webhook HTTP', res.status);
+      }).catch(function (err) {
+        console.warn('[syncLead] Webhook sync warning:', err && err.message);
+      }).finally(function () {
+        if (timer) clearTimeout(timer);
+      });
     }
-  } catch (e) {}
+  } catch (e) {
+    console.warn('[syncLead] Fetch setup error:', e && e.message);
+  }
 }
 lf.addEventListener('submit', function (e) {
   e.preventDefault(); if (lf.website.value) return;
@@ -2311,6 +2364,7 @@ lf.addEventListener('submit', function (e) {
   toast(MSG[lang].mailT, MSG[lang].mailS);
 });
 $('#fWa').addEventListener('click', function () {
+  if (lf.website.value) return;
   if (step2Bad(true)) { toast(MSG[lang].err, MSG[lang].errS, true); return; }
   syncLead({
     source: 'home-wa', lang: lang, type: sel($('#fType')), city: $('#fCity').value.trim(),
@@ -2359,6 +2413,10 @@ $('#mcChoice').addEventListener('click', function (e) { var b = e.target.closest
 $('#mcSend').addEventListener('click', function () {
   var bad = [flag($('#mcName'), $('#mcName').value.trim().length < 3), flag($('#mcPhone'), !phoneOk($('#mcPhone').value)), flag($('#mcPriv'), !$('#mcPriv').checked)];
   if (bad.some(Boolean)) { toast(MSG[lang].err, MSG[lang].errS, true); return; }
+  syncLead({
+    source: 'masterclass-modal', lang: lang, type: mcTopic || 'Masterclass',
+    name: $('#mcName').value.trim(), phone: $('#mcPhone').value.trim()
+  });
   var body = 'Prenotazione Masterclass di Cantiere (60 min · 150 € scalati) — Toscan Costruzioni\n\nEsperto: ' + mcTopic + '\nNome: ' + $('#mcName').value.trim() + '\nTelefono: ' + $('#mcPhone').value.trim() + '\nLingua: ' + lang.toUpperCase();
   $('#mcSummary').textContent = body.split('\n\n').slice(1).join('\n');
   $('#mcMail').href = mailHref('[Masterclass] ' + mcTopic, body); $('#mcWa').href = waHref(body); dStep(mcm, 2);
@@ -2368,6 +2426,13 @@ $('#mcWa').addEventListener('click', function () { toast(MSG[lang].waT, MSG[lang
 
 /* ---------- aperture popup da qualsiasi bottone ---------- */
 var MODALS = { contract: '#contractModal', privacy: '#privacyModal' };
+function openPrivacyFromHash() {
+  if (location.hash === '#privacy') {
+    var pm = $('#privacyModal');
+    if (pm && !pm.open) openModal(pm);
+  }
+}
+addEventListener('hashchange', openPrivacyFromHash);
 document.addEventListener('click', function (e) {
   var o = e.target.closest('[data-open]'); if (!o) return; e.preventDefault();
   var k = o.dataset.open;
@@ -2401,11 +2466,14 @@ $('#yr').textContent = new Date().getFullYear();
     else if (m && m >= 30) { $('#fSqm').value = String(m); $('#qSqm').value = String(m); }
     if (t && Object.prototype.hasOwnProperty.call(EST, t)) { est.type = t; var g = $('#estType'); check(g, $('[data-v="' + t + '"]', g)); }
     if (cl) { $('#fName').value = cl; $('#qName').value = cl; }
-  } catch (e) {}
+  } catch (e) {
+    console.warn('[applyUrlPrefill] Invalid URL parameters:', e && e.message);
+  }
 })();
 var saved = null; try { saved = localStorage.getItem('tc-lang'); } catch (e) {}
 if (saved === 'en') setLang('en', true); else { splitManifesto(); renderBA(0, true); renderStair(0, true); renderZone(0, true); renderEst(); }
 setBA(50); sizePin(); scrollTick();
+openPrivacyFromHash();
 addEventListener('load', function () { sizePin(); scrollTick(); });
 if (document.fonts) document.fonts.ready.then(function () { sizePin(); scrollTick(); });
 })();

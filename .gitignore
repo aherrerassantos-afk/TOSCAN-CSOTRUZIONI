@@ -3,6 +3,7 @@
 .agents/skills/
 .agents/rules/00-coordinamento.md
 .vercel
+node_modules
 node_modules/
 bob/node_modules/
 app uso interno/
