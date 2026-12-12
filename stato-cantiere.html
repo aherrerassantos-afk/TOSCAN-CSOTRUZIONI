@@ -10,32 +10,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/src/brand/tokens.css" />
-  <script src="/src/brand/brand-components.js" defer></script>
+  <link rel="stylesheet" href="https://palazzina-holding-blue-arroyo.vercel.app/shared/v1/brand/tokens.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://palazzina-holding-blue-arroyo.vercel.app/shared/v1/brand/tokens.css" /></noscript>
+  <script src="https://palazzina-holding-blue-arroyo.vercel.app/shared/v1/brand/brand-components.js" defer></script>
 
   <style>
     :root {
       --navy: var(--brand-navy, #112239);
-      --navy-mid: var(--brand-navy-mid, #1A314F);
+      --navy-mid: var(--brand-navy-mid, var(--brand-navy-soft, #1A314F));
       --navy-deep: var(--brand-navy-deep, #0D1B2A);
-      --gold: var(--brand-gold, #8F6F32);
-      --gold-soft: var(--brand-gold-soft, #B8924A);
+      --gold: #765822;
+      --gold-soft: var(--brand-gold-soft, var(--brand-gold, #B8924A));
       --gold-light: var(--brand-gold-light, #E5C378);
       --gold-tint: var(--brand-gold-tint, rgba(184, 146, 74, 0.14));
       --stone: #F6F1E9;
       --paper: #FFFFFF;
-      --cream-alt: var(--brand-cream-alt, #F3EFE6);
+      --cream-alt: var(--brand-cream-alt, var(--brand-ivory-warm, #F3EFE6));
       --cream-deep: var(--brand-cream-deep, #E9E2D4);
       --ink: var(--brand-ink, #1A1817);
-      --muted: var(--brand-muted, #5A554E);
+      --muted: #5A554E;
       --terracotta: var(--brand-navy, #112239);
-      --terracotta-hover: var(--brand-navy-mid, #1A314F);
-      --olive: var(--brand-gold, #8F6F32);
+      --terracotta-hover: var(--brand-navy-mid, var(--brand-navy-soft, #1A314F));
+      --olive: #765822;
       --line: #C4BBA6;
       --border-soft: rgba(26, 24, 23, 0.10);
       --border-control: #6E6559;
       --font-serif: var(--font-display, 'Cormorant Garamond', Georgia, serif);
-      --font-sans: var(--font-body, 'Inter', 'Jost', -apple-system, BlinkMacSystemFont, sans-serif);
+      --font-sans: 'Inter', 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
       --radius: 12px;
       --radius-card: 16px;
       --radius-pill: 999px;
@@ -745,6 +746,38 @@
       border-radius: var(--radius-card);
       box-shadow: var(--shadow-card, 0 20px 50px -15px rgba(26, 24, 23, 0.08));
       min-width: 0;
+    }
+
+    brand-logo {
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .brand-fallback {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--navy);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .brand-fallback em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--gold);
+    }
+
+    .brand-fallback__m { display: none; }
+    @media (max-width: 768px) {
+      .brand-fallback__d { display: none; }
+      .brand-fallback__m { display: inline; }
     }
 
     .pri-brand-bar__meta {
@@ -1504,7 +1537,7 @@
 
       <!-- BRAND BAR CON LOGO UFFICIALE E CONTESTO PIANO 1 -->
       <div class="pri-brand-bar">
-        <brand-logo variant="light" size="sm" href="/"></brand-logo>
+        <brand-logo variant="light" size="sm" href="/"><a class="brand-fallback" href="/" aria-label="Palazzo by Blue Arroyo"><span class="brand-fallback__d">Palazzo <em>by</em> Blue Arroyo</span><span class="brand-fallback__m">Blue Arroyo</span></a></brand-logo>
         <div class="pri-brand-bar__meta">
           <span class="pri-brand-bar__pill">Piano 1 · Toscan Costruzioni</span>
           <span style="font-size:0.78rem;color:var(--muted);font-weight:500;">Area Clienti PRI</span>

@@ -1683,11 +1683,9 @@
 
       /* =====================================================================
          CONNETTORE ADDITIVO 1-CLIC VERSO ADMIN CENTRALE 2FA (/amministrazione)
-         Endpoint: http://localhost:3001/api/amministrazione/company-input
-         azienda_id: 'toscan' · Controllo: Gabriela, Biviana, Julian (Task #102)
+         Coda locale sincronizzata · azienda_id: 'toscan' · Gabriela, Biviana, Julian (Task #102)
          ===================================================================== */
-      var IS_LOCAL_HOST = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-      var COMPANY_INPUT_URL = IS_LOCAL_HOST ? 'http://localhost:3001/api/amministrazione/company-input' : '';
+      var COMPANY_INPUT_URL = '';
       var selectedCompanyInputType = 'verbale_sal';
 
       function buildToscanCompanyInputPayload(reportType) {

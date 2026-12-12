@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/src/brand/tokens.css" />
+  <link rel="stylesheet" href="https://palazzina-holding-blue-arroyo.vercel.app/shared/v1/brand/tokens.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://palazzina-holding-blue-arroyo.vercel.app/shared/v1/brand/tokens.css" /></noscript>
 
   <script type="application/ld+json">
   {
@@ -69,17 +70,17 @@
       --stone: #F6F1E9;
       --paper: #FFFFFF;
       --ink: var(--brand-ink, #1A1817);
-      --muted: var(--brand-muted, #5A554E);
+      --muted: #5A554E;
       --terracotta: var(--brand-navy, #112239);
-      --terracotta-hover: var(--brand-navy-mid, #1A314F);
-      --terracotta-dark: var(--brand-navy-mid, #1A314F);
-      --olive: var(--brand-gold, #8F6F32);
-      --gold: var(--brand-gold-soft, #B8924A);
+      --terracotta-hover: var(--brand-navy-mid, var(--brand-navy-soft, #1A314F));
+      --terracotta-dark: var(--brand-navy-mid, var(--brand-navy-soft, #1A314F));
+      --olive: #765822;
+      --gold: var(--brand-gold-soft, var(--brand-gold, #B8924A));
       --line: #C4BBA6;
       --border-control: #6E6559;
       --overlay: rgba(26, 24, 23, 0.72);
       --font-serif: var(--font-display, 'Cormorant Garamond', Georgia, serif);
-      --font-sans: var(--font-body, 'Inter', 'Jost', -apple-system, BlinkMacSystemFont, sans-serif);
+      --font-sans: 'Inter', 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
       --radius: 16px;
       --max-w: 1200px;
     }
@@ -696,7 +697,7 @@
           fb.style.display = 'block';
           fb.textContent = 'Richiesta di stesura Contratto Definitivo registrata. Apertura conferma diretta su WhatsApp...';
           var msg = 'Buongiorno Toscan Costruzioni, confermo lo schema contrattuale a 5 SAL per l\'immobile di ' + cfg.city + ' (' + cfg.sqm + ' m² — ' + fmt(total) + ' a corpo' + (cfg.client ? ', rif. ' + cfg.client : '') + ') e richiedo la stesura esecutiva.';
-          window.open('https://wa.me/393510380392?text=' + encodeURIComponent(msg), '_blank');
+          window.open('https://wa.me/393510380392?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
         });
       }
 
@@ -717,7 +718,7 @@
           fb.style.display = 'block';
           fb.textContent = 'Richiesta Verbale SAL e DURC inviata all\'Amministrazione.';
           var msg = 'Buongiorno Amministrazione Toscan Costruzioni, per il cantiere attivo di ' + cfg.city + (cfg.client ? ' (' + cfg.client + ')' : '') + ' richiedo l\'invio del verbale SAL aggiornato e del DURC in corso di validità.';
-          window.open('https://wa.me/393510380392?text=' + encodeURIComponent(msg), '_blank');
+          window.open('https://wa.me/393510380392?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
         });
       }
 
@@ -776,14 +777,6 @@
           try {
             localStorage.setItem('tc_contratto_feq_archiviato_v1', JSON.stringify(payload));
           } catch (e) {}
-
-          if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-            fetch('http://localhost:3001/api/amministrazione/company-input', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            }).catch(function(){});
-          }
 
           if (feqFeedback) {
             feqFeedback.style.display = 'block';

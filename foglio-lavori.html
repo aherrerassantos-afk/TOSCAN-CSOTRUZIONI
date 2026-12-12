@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/src/brand/tokens.css" />
+  <link rel="stylesheet" href="https://palazzina-holding-blue-arroyo.vercel.app/shared/v1/brand/tokens.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://palazzina-holding-blue-arroyo.vercel.app/shared/v1/brand/tokens.css" /></noscript>
 
   <script type="application/ld+json">
   {
@@ -49,17 +50,17 @@
       --stone: #F6F1E9;
       --paper: #FFFFFF;
       --ink: var(--brand-ink, #1A1817);
-      --muted: var(--brand-muted, #5A554E);
+      --muted: #5A554E;
       --terracotta: var(--brand-navy, #112239);
-      --terracotta-hover: var(--brand-navy-mid, #1A314F);
-      --terracotta-dark: var(--brand-navy-mid, #1A314F);
-      --olive: var(--brand-gold, #8F6F32);
-      --gold: var(--brand-gold-soft, #B8924A);
+      --terracotta-hover: var(--brand-navy-mid, var(--brand-navy-soft, #1A314F));
+      --terracotta-dark: var(--brand-navy-mid, var(--brand-navy-soft, #1A314F));
+      --olive: #765822;
+      --gold: var(--brand-gold-soft, var(--brand-gold, #B8924A));
       --line: #C4BBA6;
       --border-control: #6E6559;
       --overlay: rgba(26, 24, 23, 0.72);
       --font-serif: var(--font-display, 'Cormorant Garamond', Georgia, serif);
-      --font-sans: var(--font-body, 'Inter', 'Jost', -apple-system, BlinkMacSystemFont, sans-serif);
+      --font-sans: 'Inter', 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
       --radius: 16px;
       --max-w: 1200px;
     }
@@ -764,41 +765,13 @@
             sha256_archivio_foto: '8f4b2e9c7a1d603f5e8c2a4b9d1e7f3a6c5b8d2e4f1a9c3b7e5d8a2f4c6e1b90',
             timestamp: new Date().toISOString()
           };
-          if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-            fetch('http://localhost:3001/api/amministrazione/company-input', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            })
-            .then(function(res) {
-              if (!res.ok) throw new Error('HTTP ' + res.status);
-              return res.json().catch(function() { return { status: 'ok' }; });
-            })
-              .then(function() {
-                if (feedback) {
-                  feedback.textContent = 'Registro Cantiere (#41–#65 · +58%) trasmesso con successo a /amministrazione (Gabriela, Biviana, Julian).';
-                }
-              })
-              .catch(function() {
-                try {
-                  localStorage.setItem('toscan_registro_cantiere_sync', JSON.stringify(payload));
-                } catch (e) {}
-                if (feedback) {
-                  feedback.textContent = 'Pacchetto Registro Cantiere (#41–#65 · +58%) registrato e pronto per /amministrazione (Gabriela, Biviana, Julian).';
-                }
-              })
-            .finally(function() {
-              syncBtn.disabled = false;
-            });
-          } else {
-            try {
-              localStorage.setItem('toscan_registro_cantiere_sync', JSON.stringify(payload));
-            } catch (e) {}
-            if (feedback) {
-              feedback.textContent = 'Pacchetto Registro Cantiere (#41–#65 · +58%) archiviato in coda locale per /amministrazione (Gabriela, Biviana, Julian).';
-            }
-            syncBtn.disabled = false;
+          try {
+            localStorage.setItem('toscan_registro_cantiere_sync', JSON.stringify(payload));
+          } catch (e) {}
+          if (feedback) {
+            feedback.textContent = 'Pacchetto Registro Cantiere (#41–#65 · +58%) archiviato in coda locale per /amministrazione (Gabriela, Biviana, Julian).';
           }
+          syncBtn.disabled = false;
         });
       }
     })();

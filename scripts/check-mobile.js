@@ -18,6 +18,43 @@ const path = require('path');
 const { chromium, webkit, devices } = require('playwright');
 
 const ROOT_DIR = path.resolve(__dirname, '..');
+const HOLDING_SHARED_V1_PREFIX = 'https://palazzina-holding-blue-arroyo.vercel.app/shared/v1/';
+const HOLDING_SHARED_V1_DIR = process.env.HOLDING_SHARED_V1_DIR
+  ? path.resolve(process.env.HOLDING_SHARED_V1_DIR)
+  : path.resolve(ROOT_DIR, '..', 'HOLDING ', 'shared', 'v1');
+const SHARED_MIME_TYPES = {
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.json': 'application/json; charset=utf-8'
+};
+
+async function attachOfflineExternalRoute(context, { abortShared = false } = {}) {
+  await context.route('https://**', async route => {
+    try {
+      const url = route.request().url();
+      if (!abortShared && url.startsWith(HOLDING_SHARED_V1_PREFIX) && fs.existsSync(HOLDING_SHARED_V1_DIR)) {
+        const rel = url.slice(HOLDING_SHARED_V1_PREFIX.length).split('?')[0].replace(/^\/+/, '');
+        const baseReal = fs.realpathSync(HOLDING_SHARED_V1_DIR);
+        const abs = path.resolve(baseReal, rel);
+        if (abs.startsWith(baseReal + path.sep) && fs.existsSync(abs)) {
+          const realAbs = fs.realpathSync(abs);
+          if (realAbs.startsWith(baseReal + path.sep) && fs.statSync(realAbs).isFile()) {
+            const ext = path.extname(realAbs).toLowerCase();
+            return await route.fulfill({
+              status: 200,
+              contentType: SHARED_MIME_TYPES[ext] || 'application/octet-stream',
+              body: fs.readFileSync(realAbs)
+            });
+          }
+        }
+      }
+    } catch (err) {
+      console.warn(`[check:mobile] Errore route offline shared/v1: ${err.message}`);
+    }
+    return route.abort();
+  });
+}
 
 const VIEWPORTS = [
   { width: 320, height: 568, label: '320x568' },
@@ -99,17 +136,20 @@ function startStaticServer(rootDir) {
     for (const rw of vc.rewrites || []) {
       vercelRewrites.set(rw.source, rw.destination);
     }
-  } catch (_) {}
+  } catch (err) {
+    throw new Error(`Impossibile leggere vercel.json in startStaticServer: ${err.message}`);
+  }
 
   return new Promise((resolve, reject) => {
+    const rootResolved = path.resolve(rootDir);
     const server = http.createServer((req, res) => {
       try {
         let cleanUrl = decodeURIComponent((req.url || '/').split('?')[0]);
         if (vercelRewrites.has(cleanUrl)) cleanUrl = vercelRewrites.get(cleanUrl);
         let relPath = cleanUrl;
         if (relPath === '/' || relPath.endsWith('/')) relPath += 'index.html';
-        const fullPath = path.join(rootDir, relPath);
-        if (!fullPath.startsWith(rootDir)) {
+        const fullPath = path.resolve(rootResolved, relPath.replace(/^\/+/, ''));
+        if (!fullPath.startsWith(rootResolved + path.sep)) {
           res.writeHead(403);
           res.end('Forbidden');
           return;
@@ -254,7 +294,7 @@ async function evaluateViewportState(page, stateLabel) {
 
     // 3. Controlli principali e hamburger visibili
     const criticalElements = Array.from(document.querySelectorAll(
-      '.site-header__brand, .brand, .nav-logo, .site-header__menu-btn, #menu-toggle, .menu-toggle, #menuToggle, .nav-toggle, #burger, .burger, .btn--primary, .btn-primary, .mobile-sticky-bar .btn, .mbar .btn'
+      'brand-logo, .site-header__brand, .brand, .nav-logo, .site-header__menu-btn, #menu-toggle, .menu-toggle, #menuToggle, .nav-toggle, #burger, .burger, .btn--primary, .btn-primary, .mobile-sticky-bar .btn, .mbar .btn'
     )).filter(isVisible);
 
     for (const el of criticalElements) {
@@ -399,7 +439,7 @@ async function runHomeInteractiveAudit(page, baseUrl, engineLabel, allErrors) {
 
 async function runDesktopAndSecurityAudit(browser, baseUrl, allErrors) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
-  await ctx.route('https://**', r => r.abort());
+  await attachOfflineExternalRoute(ctx);
   const page = await ctx.newPage();
 
   const runtimeErrors = [];
@@ -524,8 +564,12 @@ async function runMobileChecks() {
       let browser;
       try {
         browser = await eng.launcher.launch(eng.launchOpts);
-      } catch (_) {
-        browser = await eng.launcher.launch({ ...eng.launchOpts, channel: 'chrome' });
+      } catch (launchErr) {
+        if (eng.name === 'Chromium-Android') {
+          browser = await eng.launcher.launch({ ...eng.launchOpts, channel: 'chrome' });
+        } else {
+          throw launchErr;
+        }
       }
 
       try {
@@ -535,7 +579,7 @@ async function runMobileChecks() {
             viewport: { width: vp.width, height: vp.height },
             isMobile: vp.width < 768
           });
-          await context.route('https://**', r => r.abort());
+          await attachOfflineExternalRoute(context);
           const page = await context.newPage();
 
           const local404s = [];
@@ -613,6 +657,31 @@ async function runMobileChecks() {
 
         if (eng.name === 'Chromium-Android') {
           totalChecks += await runDesktopAndSecurityAudit(browser, baseUrl, allErrors);
+
+          // Verifica degrado sicuro quando Holding shared/v1 e offline/bloccato (fallback light-DOM su <brand-logo>)
+          const offlineCtx = await browser.newContext({
+            ...eng.deviceBase,
+            viewport: { width: 320, height: 568 },
+            isMobile: true
+          });
+          await attachOfflineExternalRoute(offlineCtx, { abortShared: true });
+          const offlinePage = await offlineCtx.newPage();
+          const offlineJsErrors = [];
+          offlinePage.on('pageerror', err => offlineJsErrors.push(err.message));
+          for (const routePath of ['/accedi.html', '/stato-cantiere.html']) {
+            await offlinePage.goto(`${baseUrl}${routePath}`, { waitUntil: 'domcontentloaded' });
+            totalChecks++;
+            const errs = await evaluateViewportState(offlinePage, 'holding-offline-320x568');
+            for (const e of errs) allErrors.push(`[Offline-Fallback | ${routePath} | 320x568] ${e}`);
+            const fallbackVisible = await offlinePage.locator('brand-logo a').first().isVisible().catch(() => false);
+            if (!fallbackVisible) {
+              allErrors.push(`[Offline-Fallback | ${routePath}] Fallback <brand-logo> non visibile con Holding offline`);
+            }
+          }
+          for (const je of offlineJsErrors) {
+            allErrors.push(`[Offline-Fallback | JS Error] ${je}`);
+          }
+          await offlineCtx.close();
         }
       } finally {
         await browser.close();
