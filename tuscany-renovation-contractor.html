@@ -375,6 +375,22 @@
       flex-shrink: 0;
     }
     .lang-link:hover { border-color: var(--ink); background-color: var(--paper); }
+    .header-login-link {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 8px 12px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-control);
+      border-radius: var(--radius);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .header-login-link:hover { border-color: var(--ink); background-color: var(--paper); }
     .menu-toggle {
       display: none;
       background: var(--paper);
@@ -1270,7 +1286,7 @@
     /* Responsive Mobile-First (320, 360, 390, 430, 768, 844x390, 1024, 1440 px) */
     @media (max-width: 1120px) {
       .header-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
-      .nav-menu, .header-actions .btn { display: none; }
+      .nav-menu, .header-actions .btn, .header-actions .header-login-link { display: none; }
       .menu-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; }
     }
     @media (max-width: 1024px) {
@@ -1394,6 +1410,7 @@
 
       <div class="header-actions">
         <a href="/" class="lang-link" lang="it" hreflang="it">IT</a>
+        <a href="/accedi?lang=en" class="header-login-link" rel="nofollow">Client Area</a>
         <a href="#contatti" class="btn btn--primary">Free 48h Feasibility Study</a>
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
       </div>
@@ -1408,6 +1425,7 @@
         <li><a href="/guida?lang=en">Guide · Where do I click?</a></li>
         <li><a href="#contatti">Contact</a></li>
         <li><a href="/" lang="it">Versione Italiana (IT)</a></li>
+        <li><a href="/accedi?lang=en" rel="nofollow">Sign In · Client Area</a></li>
       </ul>
       <a href="#contatti" class="btn btn--primary" style="width:100%;">Free 48h Feasibility Study</a>
     </div>

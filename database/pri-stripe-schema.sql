@@ -8,11 +8,19 @@ CREATE TABLE IF NOT EXISTS public.pri_clients (
   client_code TEXT PRIMARY KEY,
   client_name TEXT NOT NULL,
   email TEXT,
+  password_hash TEXT,
   total_budget_cents BIGINT NOT NULL DEFAULT 0 CHECK (total_budget_cents >= 0),
   total_portfolio_cents BIGINT NOT NULL DEFAULT 0 CHECK (total_portfolio_cents >= 0),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE public.pri_clients
+  ADD COLUMN IF NOT EXISTS password_hash TEXT;
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_pri_clients_email
+  ON public.pri_clients (LOWER(email))
+  WHERE email IS NOT NULL;
 
 CREATE TABLE IF NOT EXISTS public.pri_projects (
   id BIGSERIAL PRIMARY KEY,

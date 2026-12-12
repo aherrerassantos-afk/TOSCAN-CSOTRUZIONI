@@ -304,6 +304,8 @@
     .nav-links a { white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
     .nav-actions { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
     .nav-actions .btn { white-space: nowrap; }
+    .nav-login-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-control, #756B5E); border-radius: var(--radius, 2px); font-size: 0.875rem; font-weight: 500; color: var(--ink, #1F1B17); text-decoration: none; white-space: nowrap; }
+    .nav-login-link:hover { border-color: var(--ink, #1F1B17); }
     .burger { display: none; width: 48px; height: 48px; min-width: 48px; min-height: 48px; flex: 0 0 48px; place-content: center; border: 1px solid var(--border-control, #756B5E); border-radius: var(--radius, 2px); background: var(--paper, #FAF6F0); color: var(--ink, #1F1B17); cursor: pointer; }
     .burger span { display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform 240ms ease; }
     .burger span + span { margin-top: 6px; }
@@ -339,6 +341,7 @@
         <a href="/#contatti">Contatti</a>
       </nav>
       <div class="nav-actions no-print">
+        <a href="/accedi" class="nav-login-link nav-hide-sm" rel="nofollow">Area Riservata</a>
         <button type="button" onclick="window.print()" class="btn btn-primary nav-hide-sm">Stampa / Salva PDF</button>
         <button type="button" class="burger no-print" id="tcBurger" aria-label="Apri il menu" aria-expanded="false" aria-controls="tcMobileDrawer"><span></span><span></span></button>
       </div>
@@ -348,6 +351,7 @@
       <a href="/#progetti">Progetti</a>
       <a href="/#contatti">Contatti</a>
       <a href="/guida">Guida · Dove clicco?</a>
+      <a href="/accedi" rel="nofollow">Accedi · Area Riservata</a>
       <div class="mobile-drawer-cta">
         <a href="/#contatti" class="btn btn-secondary">Studio di fattibilità</a>
         <button type="button" onclick="window.print()" class="btn btn-primary">Stampa / Salva in PDF</button>

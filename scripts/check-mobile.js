@@ -37,6 +37,7 @@ const DESKTOP_ROUTES = [
   '/villa-claudia.html',
   '/kit-commerciale.html',
   '/stato-cantiere.html',
+  '/accedi.html',
   '/blog.html',
   '/partner-architetti-agenzie-property-manager-toscana.html',
   '/tuscany-renovation-contractor.html'
@@ -61,6 +62,7 @@ const ROUTES_ALL = [
   { url: '/kit-commerciale.html?role=admin', name: 'kit-role-admin', fullMatrix: true },
   { url: '/kit-commerciale.html?role=hosp', name: 'kit-role-hosp', fullMatrix: true },
   { url: '/stato-cantiere.html', name: 'cantiere-L1', fullMatrix: true, hasCipolla: true },
+  { url: '/accedi.html', name: 'accedi', fullMatrix: true },
   { url: '/affitti-brevi-toscana.html', name: 'seo-affitti-brevi', fullMatrix: true, hasMenu: true },
   { url: '/agriturismo-resort-arezzo-maremma-grosseto.html', name: 'seo-arezzo-maremma', fullMatrix: true, hasMenu: true },
   { url: '/agriturismo-wine-resort-siena-val-dorcia.html', name: 'seo-siena-valdorcia', fullMatrix: true, hasMenu: true },

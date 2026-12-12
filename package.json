@@ -7,7 +7,7 @@
     "dev": "node palazzina-holding/server.js",
     "brand:check": "node scripts/brand-check.js",
     "check:mobile": "node scripts/check-mobile.js",
-    "test:pri": "node --test tests/pri-stripe-realtime.test.mjs",
+    "test:pri": "node --test tests/pri-stripe-realtime.test.mjs tests/pri-auth.test.mjs",
     "test": "npm run brand:check && npm run test:pri && npm run check:mobile"
   },
   "devDependencies": {

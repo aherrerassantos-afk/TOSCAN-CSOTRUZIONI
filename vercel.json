@@ -13,6 +13,7 @@
     { "source": "/data-room", "destination": "/data-room.html" },
     { "source": "/preventivo-tipo", "destination": "/preventivo-tipo.html" },
     { "source": "/stato-cantiere", "destination": "/stato-cantiere.html" },
+    { "source": "/accedi", "destination": "/accedi.html" },
     { "source": "/blog", "destination": "/blog.html" },
     { "source": "/partner", "destination": "/partner-architetti-agenzie-property-manager-toscana.html" },
     { "source": "/partner-architetti-agenzie-property-manager-toscana", "destination": "/partner-architetti-agenzie-property-manager-toscana.html" },
@@ -59,7 +60,7 @@
       ]
     },
     {
-      "source": "/(kit-commerciale|kit-commerciale\\.html|stato-cantiere|stato-cantiere\\.html|styleguide|styleguide\\.html|data-room|data-room\\.html|foglio-lavori|foglio-lavori\\.html)",
+      "source": "/(kit-commerciale|kit-commerciale\\.html|stato-cantiere|stato-cantiere\\.html|accedi|accedi\\.html|styleguide|styleguide\\.html|data-room|data-room\\.html|foglio-lavori|foglio-lavori\\.html)",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]

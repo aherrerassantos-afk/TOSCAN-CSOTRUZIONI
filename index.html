@@ -175,6 +175,7 @@ html.no-preload .preloader { display: none; }
 .nav a.active::after { transform: scaleX(1); transform-origin: left; }
 @media (hover: hover) and (pointer: fine) { .nav a:hover { opacity: 1; } .nav a:hover::after { transform: scaleX(1); transform-origin: left; } }
 .top-r { display: flex; align-items: center; gap: 10px; justify-self: end; }
+.top .nav-accedi { display: none; }
 .lang { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: var(--radius); border: 1px solid currentColor; border-color: rgba(127,118,106,.55); }
 .lang::before { content: ''; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); background: var(--terracotta-strong); border-radius: 1px; transition: transform 260ms var(--ease-out); }
 .lang[data-lang="en"]::before { transform: translateX(100%); }
@@ -756,8 +757,10 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
   .toaster, .to-top { bottom: 24px; }
 }
 @media (min-width: 1000px) {
-  .top-in { grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; }
+  .top-in { grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; }
   .nav, .top .cta-top { display: flex; }
+  .top .nav-accedi { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; border: 1px solid rgba(127,118,106,.55); border-radius: var(--radius); font: 500 .84rem/1 var(--sans); white-space: nowrap; opacity: .92; transition: border-color 200ms ease, background-color 200ms ease, opacity 200ms ease; }
+  .top .nav-accedi:hover { opacity: 1; border-color: currentColor; }
   .burger { display: none; }
   .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 64px; }
   .hero-pane { left: 26%; }
@@ -784,6 +787,13 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
   .prj { flex-basis: 370px; }
   .prj:nth-child(even) { margin-top: 36px; }
   .prj .ph { aspect-ratio: 4 / 3; }
+}
+@media (min-width: 1000px) and (max-width: 1240px) {
+  .top-in { gap: 10px; }
+  .brand-t small { display: none; }
+  .nav a { padding: 8px 6px; font-size: .8125rem; }
+  .top .nav-accedi { padding: 0 10px; font-size: .8125rem; }
+  .top .cta-top { padding: 0 14px; font-size: .875rem; }
 }
 @media (min-width: 1000px) and (max-height: 900px) {
   .prj .ph { aspect-ratio: 16 / 9; }
@@ -867,6 +877,7 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
       <div class="lang" data-lang="it" role="group" aria-label="Lingua / Language">
         <button type="button" data-l="it" aria-pressed="true">IT</button><button type="button" data-l="en" aria-pressed="false">EN</button>
       </div>
+      <a class="nav-accedi" href="/accedi" rel="nofollow" data-i18n="nav_login">Area Riservata</a>
       <button type="button" class="btn btn-primary cta-top magnetic" data-open="quote"><span data-i18n="cta_top">Studio di fattibilità</span></button>
       <button type="button" class="burger" aria-label="Apri il menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
     </div>
@@ -882,6 +893,7 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
     <a class="ml" href="#chi-siamo"><small>05</small><span data-i18n="nav4">Chi siamo</span></a>
     <a class="ml" href="#contatti"><small>06</small><span data-i18n="nav5">Contatti</span></a>
     <a class="ml" href="/guida"><small>07</small><span data-i18n="nav_guide_m">Guida · Dove clicco?</span></a>
+    <a class="ml" href="/accedi" rel="nofollow"><small>08</small><span data-i18n="nav_login_m">Accedi · Area Riservata</span></a>
   </div>
   <div class="mnav-foot">
     <button type="button" class="btn btn-primary" data-open="quote"><span data-i18n="hero_cta">Studio di fattibilità gratuito in 48h</span></button>
@@ -1622,7 +1634,7 @@ var L = function (o) { return o[lang] || o.it; };
    I18N — l'italiano è nel DOM, l'inglese qui
    ========================================================================= */
 var EN = {
-  skip: 'Skip to content', nav1: 'Services', nav2: 'Projects', nav3: 'How we work', nav4: 'About us', nav5: 'Contact', nav_guide: 'Guide', nav_guide_m: 'Guide · Where do I click?', nav6: 'Quick estimate', cta_top: 'Feasibility study', fl_guide: 'Interactive guide ("Where do I click?")',
+  skip: 'Skip to content', nav1: 'Services', nav2: 'Projects', nav3: 'How we work', nav4: 'About us', nav5: 'Contact', nav_guide: 'Guide', nav_guide_m: 'Guide · Where do I click?', nav_login: 'Client Area', nav_login_m: 'Sign In · Client Area', nav6: 'Quick estimate', cta_top: 'Feasibility study', fl_guide: 'Interactive guide ("Where do I click?")',
   hero_eyebrow: 'General contractor · Florence and Tuscany', hero_l1: 'We turn your property', hero_l2: 'into an asset that performs.', hero_l3: '<em>Fixed price, guaranteed timing.</em>',
   hero_lead: 'We renovate and convert hotels, agriturismi, farmhouses and short and mid-stay apartments across Tuscany, turnkey. With the <strong>Toscan Method</strong>, design, permits, works, furnishing and guest-management start-up sit in one contract, at <strong>€1,350–2,400/m²</strong> with delivery in <strong>5–12 months</strong>.',
   hero_cta: 'Free feasibility study in 48h', hero_cta2: 'See our work and the before/after', hero_quote: '“Where others choose between speed and beauty, we designed systems to achieve both.”',

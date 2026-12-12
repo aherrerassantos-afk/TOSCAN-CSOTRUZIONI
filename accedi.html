@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Area Riservata · Accedi | Toscan Costruzioni</title>
+  <meta name="description" content="Accesso riservato al Portale Committente e Stato Cantiere 5 SAL di Toscan Costruzioni (BLUEARROYO S.R.L.)." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#112239" />
+  <link rel="canonical" href="https://toscancostruzioni.it/accedi" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/brand/tokens.css" />
+  <script src="/src/brand/brand-components.js" defer></script>
+  <style>
+    :root {
+      --navy: var(--brand-navy, #112239);
+      --navy-mid: var(--brand-navy-mid, #1A314F);
+      --navy-deep: var(--brand-navy-deep, #0D1B2A);
+      --gold: var(--brand-gold, #8F6F32);
+      --gold-soft: var(--brand-gold-soft, #B8924A);
+      --gold-tint: var(--brand-gold-tint, rgba(184, 146, 74, 0.14));
+      --stone: #F6F1E9;
+      --paper: #FFFFFF;
+      --cream-alt: var(--brand-cream-alt, #F3EFE6);
+      --ink: var(--brand-ink, #1A1817);
+      --muted: var(--brand-muted, #5A554E);
+      --line: #C4BBA6;
+      --border-soft: rgba(26, 24, 23, 0.12);
+      --border-control: #6E6559;
+      --danger: var(--brand-danger, #7F231C);
+      --danger-bg: var(--brand-danger-bg, #FDF2F1);
+      --danger-border: var(--brand-danger-border, #EAC0BC);
+      --success: var(--brand-success, #1E4D3B);
+      --success-bg: var(--brand-success-bg, #EFF6F2);
+      --success-border: var(--brand-success-border, #B7D7C8);
+      --font-serif: var(--font-display, 'Cormorant Garamond', Georgia, serif);
+      --font-sans: var(--font-body, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+      --radius: 12px;
+      --radius-card: 16px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100svh;
+      background: var(--stone);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .app-header {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .app-header__inner {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      min-height: 64px;
+      padding: 10px max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-context {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .context-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-tint);
+      border: 1px solid var(--brand-border-gold, rgba(184, 146, 74, 0.28));
+      color: var(--navy);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 520px) {
+      .header-context {
+        display: none;
+      }
+      .app-header__inner {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 48px;
+      padding: 8px 14px;
+      border: 1px solid var(--border-control);
+      border-radius: var(--radius-pill);
+      background: var(--cream-alt);
+      color: var(--navy);
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .back-link:hover {
+      border-color: var(--navy);
+      background: var(--paper);
+    }
+
+    .auth-main {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 28px max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--brand-border-gold, rgba(184, 146, 74, 0.28));
+      border-top: 3px solid var(--navy);
+      border-radius: var(--radius-card);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: var(--shadow-card, 0 20px 50px -15px rgba(26, 24, 23, 0.08));
+      min-width: 0;
+    }
+
+    @media (min-width: 600px) {
+      .auth-card {
+        padding: 32px 28px;
+      }
+    }
+
+    .auth-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .auth-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .auth-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 1.5rem + 1.5vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--navy);
+    }
+
+    .auth-title em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--gold);
+    }
+
+    .auth-sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .status-banner {
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-soft);
+      font-size: 0.92rem;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .status-banner[hidden] {
+      display: none !important;
+    }
+
+    .status-banner--error {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+      border-left: 4px solid var(--danger);
+    }
+
+    .status-banner--ok {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+      border-left: 4px solid var(--success);
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .input-field {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 52px;
+      padding: 12px 14px;
+      background: var(--stone);
+      border: 1px solid var(--border-control);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(17, 34, 57, 0.14);
+    }
+
+    .toggle-pw-btn {
+      min-width: 48px;
+      min-height: 52px;
+      padding: 0 12px;
+      flex-shrink: 0;
+      border: 1px solid var(--border-control);
+      border-radius: var(--radius);
+      background: var(--cream-alt);
+      color: var(--navy);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-pw-btn:hover {
+      border-color: var(--navy);
+      background: var(--paper);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: var(--brand-cream, #FAF7F2);
+      border-color: var(--navy);
+      box-shadow: var(--shadow-btn, 0 10px 28px -6px rgba(17, 34, 57, 0.28));
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--navy-mid);
+      border-color: var(--navy-mid);
+    }
+
+    .btn-secondary {
+      background: var(--cream-alt);
+      color: var(--navy);
+      border-color: var(--border-control);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: var(--paper);
+    }
+
+    .token-details {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 14px;
+    }
+
+    .token-details summary {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .token-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .token-details[open] summary svg {
+      transform: rotate(180deg);
+    }
+
+    .token-details__body {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .auth-footer-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .auth-footer-note a {
+      color: var(--navy);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .btn:focus-visible,
+    .back-link:focus-visible,
+    .toggle-pw-btn:focus-visible,
+    .input-field:focus-visible,
+    summary:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header__inner">
+      <brand-logo variant="light" size="sm" href="/"></brand-logo>
+      <div class="header-context">
+        <span class="context-pill" id="header-badge">Toscan Costruzioni · Area Riservata</span>
+      </div>
+      <a href="/" class="back-link" id="back-home-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+        <span id="back-home-text">Torna al sito</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card" aria-labelledby="auth-heading">
+      <div class="auth-head">
+        <span class="auth-eyebrow" id="auth-eyebrow">Accesso Diretto Commessa &amp; 5 SAL</span>
+        <h1 class="auth-title" id="auth-heading">Accedi all'<em>Area Riservata</em></h1>
+        <p class="auth-sub" id="auth-subtitle">
+          Inserisci le tue credenziali per consultare lo stato avanzamento cantiere, i 5 SAL e il registro pagamenti verificato.
+        </p>
+      </div>
+
+      <div class="status-banner status-banner--error" id="auth-error-box" role="alert" aria-live="polite" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex-shrink:0;margin-top:2px;">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+        <span id="auth-error-text">Credenziali non valide.</span>
+      </div>
+
+      <div class="status-banner status-banner--ok" id="auth-ok-box" role="status" aria-live="polite" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex-shrink:0;margin-top:2px;">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="8 12 11 15 16 9" />
+        </svg>
+        <span id="auth-ok-text">Accesso verificato. Reindirizzamento al portale in corso...</span>
+      </div>
+
+      <form class="auth-form" id="pri-login-form" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="login-email" id="lbl-email">Email</label>
+          <input
+            type="email"
+            id="login-email"
+            name="email"
+            class="input-field"
+            autocomplete="email"
+            inputmode="email"
+            placeholder="nome@azienda.it"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="login-password" id="lbl-password">Password</label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              class="input-field"
+              autocomplete="current-password"
+              placeholder="Inserisci la password"
+              required
+            />
+            <button type="button" class="toggle-pw-btn" id="btn-toggle-pw" aria-pressed="false" aria-label="Mostra password">
+              Mostra
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btn-login-submit">
+          <span>Accedi al Portale Committente</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </button>
+      </form>
+
+      <details class="token-details" id="token-details">
+        <summary>
+          <span id="lbl-token-toggle">Hai ricevuto un codice / token di accesso diretto?</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </summary>
+        <form class="token-details__body" id="pri-token-form" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="login-token" id="lbl-token">Codice / Token di accesso</label>
+            <input
+              type="password"
+              id="login-token"
+              name="accessToken"
+              class="input-field"
+              autocomplete="off"
+              placeholder="Incolla il token rilasciato dalla Direzione"
+            />
+          </div>
+          <button type="submit" class="btn btn-secondary" id="btn-token-submit">
+            Accedi con codice personale
+          </button>
+        </form>
+      </details>
+    </section>
+
+    <p class="auth-footer-note" id="auth-help-note">
+      BLUEARROYO S.R.L. · Toscan Costruzioni · Assistenza accessi:
+      <a href="mailto:toscancostruzioni@bluearroyo.it">toscancostruzioni@bluearroyo.it</a>
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var params = new URLSearchParams(window.location.search);
+      var lang = params.get('lang') === 'en' ? 'en' : 'it';
+
+      if (lang === 'en') {
+        document.documentElement.lang = 'en';
+        document.title = 'Client Area · Sign In | Toscan Costruzioni';
+        var setText = function (id, txt) {
+          var el = document.getElementById(id);
+          if (el) el.textContent = txt;
+        };
+        setText('header-badge', 'Toscan Costruzioni · Client Area');
+        setText('back-home-text', 'Back to site');
+        document.getElementById('back-home-link').setAttribute('href', '/tuscany-renovation-contractor.html');
+        setText('auth-eyebrow', 'Direct Project & 5-Step Progress Access');
+        var h1 = document.getElementById('auth-heading');
+        if (h1) {
+          var em = document.createElement('em');
+          em.textContent = 'Client Area';
+          h1.replaceChildren(document.createTextNode('Sign in to the '), em);
+        }
+        setText('auth-subtitle', 'Enter your credentials to view live site progress, the 5 stage payments and verified Stripe ledger.');
+        setText('lbl-password', 'Password');
+        document.getElementById('login-password').setAttribute('placeholder', 'Enter your password');
+        document.getElementById('btn-toggle-pw').textContent = 'Show';
+        document.getElementById('btn-toggle-pw').setAttribute('aria-label', 'Show password');
+        var submitSpan = document.querySelector('#btn-login-submit span');
+        if (submitSpan) submitSpan.textContent = 'Sign In to Client Portal';
+        setText('lbl-token-toggle', 'Have an admin-issued access code / token?');
+        setText('lbl-token', 'Access Code / Token');
+        document.getElementById('login-token').setAttribute('placeholder', 'Paste the token issued by administration');
+        setText('btn-token-submit', 'Sign In with Access Code');
+      }
+
+      var errBox = document.getElementById('auth-error-box');
+      var errText = document.getElementById('auth-error-text');
+      var okBox = document.getElementById('auth-ok-box');
+      var okText = document.getElementById('auth-ok-text');
+      var pwInput = document.getElementById('login-password');
+      var toggleBtn = document.getElementById('btn-toggle-pw');
+      var loginSubmitBtn = document.getElementById('btn-login-submit');
+      var tokenSubmitBtn = document.getElementById('btn-token-submit');
+      var authRequestInFlight = false;
+      var isNavigating = false;
+
+      function showError(msg) {
+        okBox.hidden = true;
+        errText.textContent = msg;
+        errBox.hidden = false;
+      }
+
+      function showOk(msg) {
+        errBox.hidden = true;
+        okText.textContent = msg;
+        okBox.hidden = false;
+      }
+
+      function markSessionCookieFlag(active) {
+        try {
+          if (active) {
+            localStorage.setItem('tc_pri_auth_cookie', '1');
+            sessionStorage.setItem('tc_pri_auth_cookie', '1');
+            sessionStorage.removeItem('tc_pri_token');
+          } else {
+            localStorage.removeItem('tc_pri_auth_cookie');
+            sessionStorage.removeItem('tc_pri_auth_cookie');
+          }
+        } catch (e) {}
+      }
+
+      function hasSessionHint() {
+        if (window.location.protocol === 'https:') return true;
+        try {
+          return localStorage.getItem('tc_pri_auth_cookie') === '1' ||
+            sessionStorage.getItem('tc_pri_auth_cookie') === '1';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      if (params.get('logged_out') === '1') {
+        markSessionCookieFlag(false);
+        showOk(lang === 'en'
+          ? 'You have been signed out safely.'
+          : 'Disconnessione completata in sicurezza.');
+      }
+
+      if (toggleBtn && pwInput) {
+        toggleBtn.addEventListener('click', function () {
+          var showing = pwInput.type === 'text';
+          pwInput.type = showing ? 'password' : 'text';
+          toggleBtn.setAttribute('aria-pressed', String(!showing));
+          if (lang === 'en') {
+            toggleBtn.textContent = showing ? 'Show' : 'Hide';
+            toggleBtn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+          } else {
+            toggleBtn.textContent = showing ? 'Mostra' : 'Nascondi';
+            toggleBtn.setAttribute('aria-label', showing ? 'Mostra password' : 'Nascondi password');
+          }
+        });
+      }
+
+      function fetchJsonWithTimeout(url, opts, timeoutMs) {
+        var ms = timeoutMs || 10000;
+        var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, ms) : null;
+        var nextOpts = ctrl ? Object.assign({}, opts || {}, { signal: ctrl.signal }) : (opts || {});
+        return fetch(url, nextOpts)
+          .then(function (res) {
+            return res.text().then(function (raw) {
+              var body = null;
+              try { body = raw ? JSON.parse(raw) : null; } catch (_) {}
+              return { status: res.status, ok: res.ok, body: body };
+            });
+          })
+          .finally(function () {
+            if (timer) clearTimeout(timer);
+          });
+      }
+
+      // Se la sessione cookie è già attiva (e non si arriva da logout esplicito), reindirizza a /stato-cantiere
+      if (params.get('logged_out') !== '1' && hasSessionHint()) {
+        fetchJsonWithTimeout('/api/pri-auth?status=1', {
+          method: 'GET',
+          credentials: 'same-origin',
+          cache: 'no-store'
+        }, 5000)
+          .then(function (resp) {
+            if (resp.ok && resp.body && resp.body.authenticated) {
+              markSessionCookieFlag(true);
+              window.location.replace('/stato-cantiere');
+            } else if (resp.status === 401) {
+              markSessionCookieFlag(false);
+            } else if (resp.status >= 500) {
+              showError(lang === 'en'
+                ? 'Authentication service is temporarily unavailable.'
+                : 'Servizio di autenticazione non configurato o temporaneamente non disponibile.');
+            }
+          })
+          .catch(function () {});
+      }
+
+      function setFormsDisabled(disabled) {
+        if (loginSubmitBtn) loginSubmitBtn.disabled = disabled;
+        if (tokenSubmitBtn) tokenSubmitBtn.disabled = disabled;
+      }
+
+      function submitAuthPayload(payload) {
+        if (authRequestInFlight || isNavigating) return;
+        authRequestInFlight = true;
+        errBox.hidden = true;
+        setFormsDisabled(true);
+
+        fetchJsonWithTimeout('/api/pri-auth', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }, 10000)
+          .then(function (resp) {
+            if (resp.ok && resp.body && resp.body.authenticated) {
+              isNavigating = true;
+              markSessionCookieFlag(true);
+              showOk(lang === 'en'
+                ? 'Access verified. Redirecting to the portal...'
+                : 'Accesso verificato. Reindirizzamento al portale in corso...');
+              window.location.replace(resp.body.redirectTo || '/stato-cantiere');
+              return;
+            }
+            if (resp.status === 429) {
+              showError(lang === 'en'
+                ? 'Too many attempts. Please wait a few minutes before trying again.'
+                : 'Troppi tentativi di accesso. Riprova tra qualche minuto.');
+              return;
+            }
+            if (resp.status === 503 || resp.status >= 500) {
+              showError(lang === 'en'
+                ? 'Authentication service is temporarily unavailable.'
+                : 'Servizio di autenticazione non configurato o temporaneamente non disponibile.');
+              return;
+            }
+            if (resp.status === 403) {
+              showError(lang === 'en'
+                ? 'Request origin rejected. Reload the page and try again.'
+                : 'Origine richiesta non valida. Ricarica la pagina e riprova.');
+              return;
+            }
+            if (resp.status === 413 || resp.status === 400) {
+              showError(lang === 'en'
+                ? 'Invalid input format. Check the fields and try again.'
+                : 'Formato richiesta non valido. Controlla i campi inseriti.');
+              return;
+            }
+            showError(lang === 'en'
+              ? 'Invalid credentials or access code.'
+              : 'Credenziali o codice di accesso non validi.');
+          })
+          .catch(function () {
+            showError(lang === 'en'
+              ? 'Network error while verifying credentials. Please try again.'
+              : 'Errore di rete durante la verifica. Riprova tra poco.');
+          })
+          .finally(function () {
+            authRequestInFlight = false;
+            if (!isNavigating) {
+              setFormsDisabled(false);
+            }
+          });
+      }
+
+      document.getElementById('pri-login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = (document.getElementById('login-email').value || '').trim();
+        var password = document.getElementById('login-password').value || '';
+        if (!email || !password) {
+          showError(lang === 'en'
+            ? 'Enter both email and password to sign in.'
+            : 'Inserisci email e password per accedere.');
+          return;
+        }
+        submitAuthPayload({ action: 'login', email: email, password: password });
+      });
+
+      document.getElementById('pri-token-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var token = (document.getElementById('login-token').value || '').trim();
+        if (!token) {
+          showError(lang === 'en'
+            ? 'Paste a valid access code or token.'
+            : 'Inserisci un codice o token di accesso valido.');
+          return;
+        }
+        submitAuthPayload({ action: 'token_login', accessToken: token });
+      });
+    })();
+  </script>
+</body>
+</html>

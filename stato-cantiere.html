@@ -1901,14 +1901,18 @@
           </span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
         </a>
-        <a href="/" class="pri-sec-menu__item" id="btn-pri-logout">
+        <button type="button" class="pri-sec-menu__item" id="btn-pri-logout">
           <span class="pri-sec-menu__left">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>
-            <span>Esci / Torna al Sito Pubblico</span>
+            <span>Esci</span>
           </span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
-        </a>
+        </button>
       </nav>
+      <div class="state-banner state-banner--error" id="pri-logout-error" role="alert" aria-live="polite" hidden>
+        <strong style="color:var(--navy);">Disconnessione non completata</strong>
+        <span id="pri-logout-error-text" style="color:var(--ink);">Verifica la connessione e riprova a premere Esci.</span>
+      </div>
 
       <!-- STATO SPECIFICO SE IL COMMITTENTE È IN FASE DI VERIFICA PRE-CONTRATTO -->
       <div class="surface-card surface-card--highlight" id="home-hero-pending" hidden>
@@ -3135,6 +3139,33 @@
 
       document.getElementById('btn-invest-back-2').addEventListener('click', function() { setInvestStep(2); });
 
+      function fetchJsonWithTimeout(url, opts, timeoutMs) {
+        var ms = timeoutMs || 10000;
+        if (typeof AbortController === 'undefined') {
+          return fetch(url, opts).then(function(res) {
+            return res.text().then(function(raw) {
+              var body = null;
+              try { body = raw ? JSON.parse(raw) : null; } catch (_) {}
+              return { status: res.status, ok: res.ok, body: body };
+            });
+          });
+        }
+        var ctrl = new AbortController();
+        var timer = setTimeout(function() { ctrl.abort(); }, ms);
+        var nextOpts = Object.assign({}, opts || {}, { signal: ctrl.signal });
+        return fetch(url, nextOpts)
+          .then(function(res) {
+            return res.text().then(function(raw) {
+              var body = null;
+              try { body = raw ? JSON.parse(raw) : null; } catch (_) {}
+              return { status: res.status, ok: res.ok, body: body };
+            });
+          })
+          .finally(function() {
+            clearTimeout(timer);
+          });
+      }
+
       function fetchWithTimeout(url, opts, timeoutMs) {
         var ms = timeoutMs || 10000;
         if (typeof AbortController === 'undefined') {
@@ -3365,9 +3396,36 @@
       }
 
       var btnPriLogout = document.getElementById('btn-pri-logout');
+      var logoutErrBox = document.getElementById('pri-logout-error');
+      var logoutErrText = document.getElementById('pri-logout-error-text');
       if (btnPriLogout) {
-        btnPriLogout.addEventListener('click', function() {
-          try { sessionStorage.removeItem('tc_pri_token'); } catch (e) {}
+        btnPriLogout.addEventListener('click', function(e) {
+          e.preventDefault();
+          if (logoutErrBox) logoutErrBox.hidden = true;
+          btnPriLogout.disabled = true;
+          stopPriPolling();
+          fetchJsonWithTimeout('/api/pri-auth', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'logout' })
+          }, 6000)
+            .then(function(resp) {
+              if (!resp.ok) {
+                throw new Error((resp.body && resp.body.error) || ('HTTP ' + resp.status));
+              }
+              priToken = '';
+              cookieAuthenticated = false;
+              clearAuthSessionHints();
+              window.location.assign('/accedi?logged_out=1');
+            })
+            .catch(function() {
+              btnPriLogout.disabled = false;
+              if (logoutErrText) {
+                logoutErrText.textContent = 'Disconnessione non completata per errore di rete o server. Verifica la connessione e riprova.';
+              }
+              if (logoutErrBox) logoutErrBox.hidden = false;
+            });
         });
       }
 
@@ -3683,10 +3741,28 @@
 
       var priPollInFlight = false;
       var priPollTimer = null;
+      var priListenersBound = false;
+      var cookieAuthenticated = false;
       function stopPriPolling() {
         if (priPollTimer) {
           clearInterval(priPollTimer);
           priPollTimer = null;
+        }
+      }
+
+      function clearAuthSessionHints() {
+        try { sessionStorage.removeItem('tc_pri_token'); } catch (e) {}
+        try { sessionStorage.removeItem('tc_pri_auth_cookie'); } catch (e) {}
+        try { localStorage.removeItem('tc_pri_auth_cookie'); } catch (e) {}
+      }
+
+      function hasCookieSessionHint() {
+        if (window.location.protocol === 'https:') return true;
+        try {
+          return localStorage.getItem('tc_pri_auth_cookie') === '1' ||
+            sessionStorage.getItem('tc_pri_auth_cookie') === '1';
+        } catch (e) {
+          return false;
         }
       }
 
@@ -3697,30 +3773,91 @@
         if (syncText) syncText.textContent = msg;
         if (clearToken) {
           priToken = '';
-          try { sessionStorage.removeItem('tc_pri_token'); } catch (e) {}
+          cookieAuthenticated = false;
+          clearAuthSessionHints();
           stopPriPolling();
         }
       }
 
+      function startPriPolling() {
+        if (!priPollTimer) {
+          priPollTimer = setInterval(function() {
+            if (document.visibilityState === 'visible' && (priToken || cookieAuthenticated)) {
+              fetchPriLedgerRealtime(pendingSessionId);
+            }
+          }, 15000);
+        }
+        if (!priListenersBound) {
+          priListenersBound = true;
+          document.addEventListener('visibilitychange', function() {
+            if (document.visibilityState === 'visible' && (priToken || cookieAuthenticated)) {
+              fetchPriLedgerRealtime(pendingSessionId);
+            }
+          });
+          window.addEventListener('focus', function() {
+            if (priToken || cookieAuthenticated) {
+              fetchPriLedgerRealtime(pendingSessionId);
+            }
+          });
+        }
+      }
+
+      function bootstrapCookieSession(andFetchLedger) {
+        return fetchJsonWithTimeout('/api/pri-auth?status=1', {
+          method: 'GET',
+          credentials: 'same-origin',
+          cache: 'no-store'
+        }, 6000)
+          .then(function(resp) {
+            if (resp.ok && resp.body && resp.body.authenticated) {
+              cookieAuthenticated = true;
+              try { sessionStorage.removeItem('tc_pri_token'); } catch (e) {}
+              priToken = '';
+              if (andFetchLedger) {
+                fetchPriLedgerRealtime(pendingSessionId);
+                startPriPolling();
+              }
+              return true;
+            }
+            if (resp.status === 401) {
+              clearAuthSessionHints();
+              setPriSyncError('Sessione cliente scaduta o non valida', true);
+              if (window.location.protocol === 'https:') {
+                window.location.replace('/accedi');
+              }
+              return false;
+            }
+            var errMsg = (resp.body && resp.body.error)
+              ? resp.body.error
+              : ('Servizio sessione temporaneamente non disponibile (HTTP ' + resp.status + ')');
+            setPriSyncError(errMsg, false);
+            return false;
+          })
+          .catch(function() {
+            setPriSyncError('Connessione offline o timeout nella verifica sessione', false);
+            return false;
+          });
+      }
+
       function fetchPriLedgerRealtime(explicitSessionId) {
-        if (!priToken || priPollInFlight) return;
+        if ((!priToken && !cookieAuthenticated) || priPollInFlight) return;
         priPollInFlight = true;
+        var refreshBtn = document.getElementById('btn-pri-refresh');
+        if (refreshBtn) refreshBtn.disabled = true;
         var apiUrl = '/api/pri-ledger';
         if (explicitSessionId) {
           apiUrl += '?session_id=' + encodeURIComponent(explicitSessionId);
         }
-        fetchWithTimeout(apiUrl, {
+        var headers = {};
+        if (priToken) {
+          headers.Authorization = 'Bearer ' + priToken;
+        }
+        fetchJsonWithTimeout(apiUrl, {
           method: 'GET',
-          headers: { Authorization: 'Bearer ' + priToken },
+          credentials: 'same-origin',
+          headers: headers,
           cache: 'no-store'
         }, 10000)
-          .then(function(res) {
-            return res.text().then(function(raw) {
-              var body = null;
-              try { body = raw ? JSON.parse(raw) : null; } catch (_) {}
-              return { status: res.status, ok: res.ok, body: body };
-            });
-          })
           .then(function(resp) {
             if (resp.ok && resp.body) {
               if (explicitSessionId) {
@@ -3733,11 +3870,26 @@
                   }
                 } catch (e) {}
               }
-              applyPriLedgerToUI(resp.body);
+              try {
+                applyPriLedgerToUI(resp.body);
+              } catch (renderErr) {
+                setPriSyncError('Errore aggiornamento interfaccia ledger', false);
+              }
             } else if (resp.status === 401) {
+              if (priToken && !cookieAuthenticated && hasCookieSessionHint()) {
+                priToken = '';
+                try { sessionStorage.removeItem('tc_pri_token'); } catch (e) {}
+                bootstrapCookieSession(true);
+                return;
+              }
               setPriSyncError('Sessione cliente scaduta o non valida', true);
+              if (window.location.protocol === 'https:') {
+                window.location.replace('/accedi');
+              }
             } else if (resp.status === 403) {
               setPriSyncError('Accesso non autorizzato per questo cliente', false);
+            } else if (resp.status === 429) {
+              setPriSyncError('Troppe richieste ravvicinate: attendi qualche secondo', false);
             } else {
               var msg = (resp.body && resp.body.error)
                 ? resp.body.error
@@ -3750,14 +3902,17 @@
           })
           .finally(function() {
             priPollInFlight = false;
+            if (refreshBtn) refreshBtn.disabled = false;
           });
       }
 
       var btnPriRefresh = document.getElementById('btn-pri-refresh');
       if (btnPriRefresh) {
         btnPriRefresh.addEventListener('click', function() {
-          if (priToken) {
+          if (priToken || cookieAuthenticated) {
             fetchPriLedgerRealtime(pendingSessionId);
+          } else if (hasCookieSessionHint()) {
+            bootstrapCookieSession(true);
           } else {
             var lastUpd = document.getElementById('pri-last-updated');
             if (lastUpd) {
@@ -3769,17 +3924,9 @@
 
       if (priToken) {
         fetchPriLedgerRealtime(pendingSessionId);
-        priPollTimer = setInterval(function() {
-          if (document.visibilityState === 'visible' && priToken) {
-            fetchPriLedgerRealtime(pendingSessionId);
-          }
-        }, 15000);
-        document.addEventListener('visibilitychange', function() {
-          if (document.visibilityState === 'visible' && priToken) fetchPriLedgerRealtime(pendingSessionId);
-        });
-        window.addEventListener('focus', function() {
-          if (priToken) fetchPriLedgerRealtime(pendingSessionId);
-        });
+        startPriPolling();
+      } else if (hasCookieSessionHint()) {
+        bootstrapCookieSession(true);
       }
 
       /* INIZIALIZZAZIONE */

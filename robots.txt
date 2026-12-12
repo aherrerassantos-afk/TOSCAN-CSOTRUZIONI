@@ -1,6 +1,6 @@
 # Toscan Costruzioni · Part of Blue Arroyo Group — toscancostruzioni.it
-# robots.txt — SEO + GEO (AI Search & Citation Optimized)
-# Updated: 2026-12-11
+# robots.txt — SEO + GEO (AI Search & Citation Optimized + RFC 9309 Compliant)
+# Updated: 2026-12-12
 
 User-agent: *
 Allow: /
@@ -14,6 +14,7 @@ Disallow: /database/
 Disallow: /crm
 Disallow: /kit-commerciale
 Disallow: /stato-cantiere
+Disallow: /accedi
 Disallow: /styleguide
 Disallow: /data-room
 Disallow: /foglio-lavori
@@ -21,47 +22,159 @@ Disallow: /foglio-lavori
 # Classical Search Engines
 User-agent: Googlebot
 Allow: /
+Disallow: /api/
+Disallow: /crm
+Disallow: /kit-commerciale
+Disallow: /stato-cantiere
+Disallow: /accedi
+Disallow: /styleguide
+Disallow: /data-room
+Disallow: /foglio-lavori
 
 User-agent: Bingbot
 Allow: /
+Disallow: /api/
+Disallow: /crm
+Disallow: /kit-commerciale
+Disallow: /stato-cantiere
+Disallow: /accedi
+Disallow: /styleguide
+Disallow: /data-room
+Disallow: /foglio-lavori
 
 User-agent: Applebot
 Allow: /
+Disallow: /api/
+Disallow: /crm
+Disallow: /kit-commerciale
+Disallow: /stato-cantiere
+Disallow: /accedi
+Disallow: /styleguide
+Disallow: /data-room
+Disallow: /foglio-lavori
 
-# AI Search & Citation Bots (Explicitly Allowed for GEO)
+# AI Search & Citation Bots (Explicitly Allowed for GEO, Restricted from Private Routes)
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
+Disallow: /crm
+Disallow: /kit-commerciale
+Disallow: /stato-cantiere
+Disallow: /accedi
+Disallow: /styleguide
+Disallow: /data-room
+Disallow: /foglio-lavori
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/
+Disallow: /crm
+Disallow: /kit-commerciale
+Disallow: /stato-cantiere
+Disallow: /accedi
+Disallow: /styleguide
+Disallow: /data-room
+Disallow: /foglio-lavori
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
+Disallow: /crm
+Disallow: /kit-commerciale
+Disallow: /stato-cantiere
+Disallow: /accedi
+Disallow: /styleguide
+Disallow: /data-room
+Disallow: /foglio-lavori
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /api/
+Disallow: /crm
+Disallow: /kit-commerciale
+Disallow: /stato-cantiere
+Disallow: /accedi
+Disallow: /styleguide
+Disallow: /data-room
+Disallow: /foglio-lavori
 
 User-agent: Claude-User
 Allow: /
+Disallow: /api/
+Disallow: /crm
+Disallow: /kit-commerciale
+Disallow: /stato-cantiere
+Disallow: /accedi
+Disallow: /styleguide
+Disallow: /data-room
+Disallow: /foglio-lavori
 
-# AI Training & Knowledge Base Bots (Approved by Blue Arroyo Group)
+# AI Training & Knowledge Base Bots (Approved by Blue Arroyo Group, Restricted from Private Routes)
 User-agent: GPTBot
 Allow: /
+Disallow: /api/
+Disallow: /crm
+Disallow: /kit-commerciale
+Disallow: /stato-cantiere
+Disallow: /accedi
+Disallow: /styleguide
+Disallow: /data-room
+Disallow: /foglio-lavori
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/
+Disallow: /crm
+Disallow: /kit-commerciale
+Disallow: /stato-cantiere
+Disallow: /accedi
+Disallow: /styleguide
+Disallow: /data-room
+Disallow: /foglio-lavori
 
 User-agent: Anthropic-ai
 Allow: /
+Disallow: /api/
+Disallow: /crm
+Disallow: /kit-commerciale
+Disallow: /stato-cantiere
+Disallow: /accedi
+Disallow: /styleguide
+Disallow: /data-room
+Disallow: /foglio-lavori
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/
+Disallow: /crm
+Disallow: /kit-commerciale
+Disallow: /stato-cantiere
+Disallow: /accedi
+Disallow: /styleguide
+Disallow: /data-room
+Disallow: /foglio-lavori
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /api/
+Disallow: /crm
+Disallow: /kit-commerciale
+Disallow: /stato-cantiere
+Disallow: /accedi
+Disallow: /styleguide
+Disallow: /data-room
+Disallow: /foglio-lavori
 
 User-agent: CCBot
 Allow: /
+Disallow: /api/
+Disallow: /crm
+Disallow: /kit-commerciale
+Disallow: /stato-cantiere
+Disallow: /accedi
+Disallow: /styleguide
+Disallow: /data-room
+Disallow: /foglio-lavori
 
 # Canonical XML Sitemap
 Sitemap: https://toscancostruzioni.it/sitemap.xml

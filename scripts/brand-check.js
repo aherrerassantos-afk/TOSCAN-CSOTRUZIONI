@@ -283,13 +283,19 @@ const apiDir = path.join(ROOT, 'api');
 checksRun++;
 if (fs.existsSync(path.join(apiDir, 'capital-raising-lead.js'))) {
   fail('Regola-0', 'Endpoint proibito api/capital-raising-lead.js ancora presente');
-} else if (fs.existsSync(apiDir)) {
-  for (const f of fs.readdirSync(apiDir).filter(x => x.endsWith('.js'))) {
+}
+const dirSecretTargets = [
+  { label: 'api', dir: apiDir },
+  { label: 'lib', dir: path.join(ROOT, 'lib') }
+];
+for (const target of dirSecretTargets) {
+  if (!fs.existsSync(target.dir)) continue;
+  for (const f of fs.readdirSync(target.dir).filter(x => x.endsWith('.js'))) {
     checksRun++;
-    const txt = fs.readFileSync(path.join(apiDir, f), 'utf8');
+    const txt = fs.readFileSync(path.join(target.dir, f), 'utf8');
     for (const pat of secretPatterns) {
       if (pat.test(txt)) {
-        fail('SECRET-SCAN', `Possibile segreto/chiave sensibile rilevata in api/${f} (${pat})`);
+        fail('SECRET-SCAN', `Possibile segreto/chiave sensibile rilevata in ${target.label}/${f} (${pat})`);
       }
     }
   }
@@ -326,9 +332,12 @@ for (const docFile of ['llms.txt', 'llms-full.txt', 'dove-clicco.js']) {
     fail(docFile, `${docFile} contiene ancora riferimenti Regola 0`);
   }
 }
-for (const noindexFile of ['data-room.html', 'foglio-lavori.html']) {
+for (const noindexFile of ['data-room.html', 'foglio-lavori.html', 'accedi.html']) {
   const noindexPath = path.join(ROOT, noindexFile);
   checksRun++;
+  if (noindexFile === 'accedi.html' && !fs.existsSync(noindexPath)) {
+    fail(noindexFile, 'Pagina login noindex accedi.html mancante');
+  }
   if (fs.existsSync(noindexPath)) {
     const raw = fs.readFileSync(noindexPath, 'utf8');
     if (!/<meta\s+name=["']robots["']\s+content=["']noindex,\s*nofollow["']/i.test(raw)) {
@@ -342,6 +351,14 @@ for (const noindexFile of ['data-room.html', 'foglio-lavori.html']) {
     if (!vcText.includes(baseName)) {
       fail('vercel.json', `Manca regola X-Robots-Tag noindex per ${baseName}`);
     }
+    if (noindexFile === 'accedi.html') {
+      if (!rewriteSet.has('accedi')) {
+        fail('vercel.json', 'Manca rewrite /accedi -> /accedi.html');
+      }
+      if (/\/accedi\b/i.test(sitemapXml)) {
+        fail('sitemap.xml', 'sitemap.xml non deve mai contenere /accedi');
+      }
+    }
   }
 }
 checksRun++;
@@ -354,7 +371,9 @@ if (!rewriteSet.has('guida')) {
 if (!sitemapXml.includes('https://toscancostruzioni.it/guida')) {
   fail('sitemap.xml', 'Manca URL https://toscancostruzioni.it/guida in sitemap.xml');
 }
-const internalOnlyHtml = new Set(['kit-commerciale.html', 'stato-cantiere.html', 'styleguide.html', 'data-room.html', 'foglio-lavori.html']);
+const internalOnlyHtml = new Set(['kit-commerciale.html', 'stato-cantiere.html', 'styleguide.html', 'data-room.html', 'foglio-lavori.html', 'accedi.html']);
+const accediAnchorRe = /<a\b[^>]*href=["']\/accedi(?:\?[^"']*)?["'][^>]*>([\s\S]*?)<\/a>/gi;
+const accediForbiddenLabelRe = /\b(?:investitor[ie]?|capital\s+raising|crowdfunding|quot[ea]|ticket|raccolta)\b/i;
 for (const file of toscanHtmlFiles) {
   if (internalOnlyHtml.has(file)) continue;
   checksRun++;
@@ -364,6 +383,17 @@ for (const file of toscanHtmlFiles) {
   }
   if (noindexPublicLinkPattern.test(raw)) {
     fail(file, 'Link pubblico verso rotta interna noindex (/stato-cantiere, /kit-commerciale o /styleguide)');
+  }
+  const accediMatches = [...raw.matchAll(accediAnchorRe)];
+  for (const m of accediMatches) {
+    const fullTag = m[0];
+    const innerTxt = (m[1] || '').replace(/<[^>]+>/g, ' ').trim();
+    if (!/\brel=["'][^"']*\bnofollow\b[^"']*["']/i.test(fullTag)) {
+      fail(file, 'Il link a /accedi deve avere obbligatoriamente rel="nofollow"');
+    }
+    if (accediForbiddenLabelRe.test(innerTxt)) {
+      fail(file, `Etichetta /accedi non conforme alla Regola 0 CEO: "${innerTxt}"`);
+    }
   }
   if (!/href=["']\/guida(?:\?lang=en)?["']/i.test(raw)) {
     fail(file, 'Manca link /guida nel menu pubblico desktop/mobile');

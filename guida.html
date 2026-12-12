@@ -209,6 +209,7 @@ h3 { font-size: clamp(1.4rem, 1.2rem + .8vw, 1.9rem); line-height: 1.15; }
 .lang button { position: relative; min-width: 38px; min-height: 40px; font: 500 .875rem/1 var(--sans); transition: color 260ms ease; }
 .lang[data-lang="it"] [data-l="it"], .lang[data-lang="en"] [data-l="en"] { color: #FFF; }
 .top .cta-top { display: none; }
+.top .nav-accedi { display: none; }
 .burger { width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-content: center; border: 1px solid rgba(127,118,106,.55); border-radius: var(--radius); }
 .burger span { display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform 300ms var(--ease-out); }
 .burger span + span { margin-top: 6px; }
@@ -305,8 +306,16 @@ footer { background: var(--ink); color: var(--on-dark-muted); padding: 64px 0 ca
 @media (min-width: 1000px) {
   .top-in { grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; }
   .nav, .top .cta-top { display: flex; }
+  .top .nav-accedi { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; border: 1px solid rgba(127,118,106,.55); border-radius: var(--radius); font: 500 .84rem/1 var(--sans); white-space: nowrap; opacity: .92; transition: border-color 200ms ease, opacity 200ms ease; }
+  .top .nav-accedi:hover { opacity: 1; border-color: currentColor; }
   .burger { display: none; }
   .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 48px; }
+}
+@media (min-width: 1000px) and (max-width: 1200px) {
+  .brand-t small { display: none; }
+  .nav a { padding: 8px 7px; font-size: .8125rem; }
+  .top .nav-accedi { padding: 0 10px; font-size: .8125rem; }
+  .top .cta-top { padding: 10px 14px; font-size: .875rem; }
 }
 @media (max-width: 420px) {
   .brand svg { width: 22px; flex: 0 0 22px; }
@@ -344,6 +353,7 @@ footer { background: var(--ink); color: var(--on-dark-muted); padding: 64px 0 ca
       <div class="lang" id="langSwitch" data-lang="it" role="group" aria-label="Lingua / Language">
         <button type="button" data-l="it" aria-pressed="true">IT</button><button type="button" data-l="en" aria-pressed="false">EN</button>
       </div>
+      <a class="nav-accedi" href="/accedi" rel="nofollow" data-i18n="nav_login">Area Riservata</a>
       <a class="btn btn-primary cta-top" href="/#contatti" data-i18n="cta_top">Studio di fattibilità</a>
       <button type="button" class="burger" id="btnBurger" aria-label="Apri il menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
     </div>
@@ -357,6 +367,7 @@ footer { background: var(--ink); color: var(--on-dark-muted); padding: 64px 0 ca
     <a class="ml" href="/#progetti"><small>03</small><span data-i18n="nav_prj">Progetti</span></a>
     <a class="ml" href="/guida"><small>04</small><span data-i18n="nav_guide_m">Guida · Dove clicco?</span></a>
     <a class="ml" href="/#contatti"><small>05</small><span data-i18n="nav_cnt">Contatti</span></a>
+    <a class="ml" href="/accedi" rel="nofollow"><small>06</small><span data-i18n="nav_login_m">Accedi · Area Riservata</span></a>
   </div>
   <div class="mnav-foot">
     <button type="button" class="btn btn-gold" data-dove-clicco data-i18n="open_widget">Apri "Dove clicco?"</button>
@@ -652,7 +663,7 @@ footer { background: var(--ink); color: var(--on-dark-muted); padding: 64px 0 ca
   var I18N = {
     en: {
       skip: 'Skip to content', nav_svc: 'Services', nav_prj: 'Projects', nav_how: 'How we work',
-      nav_guide: 'Guide', nav_guide_m: 'Guide · Where do I click?', nav_cnt: 'Contact', cta_top: 'Feasibility study',
+      nav_guide: 'Guide', nav_guide_m: 'Guide · Where do I click?', nav_login: 'Client Area', nav_login_m: 'Sign In · Client Area', nav_cnt: 'Contact', cta_top: 'Feasibility study',
       open_widget: 'Open "Where do I click?"',
       hero_eyebrow: 'Public Interactive Map · Static Local Guide · BLUEARROYO S.R.L.',
       hero_t1: 'Interactive Guide:', hero_t2: '"Where do I click?"',
