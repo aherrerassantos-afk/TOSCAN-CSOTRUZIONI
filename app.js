@@ -318,7 +318,7 @@ function renderStats() {
   setText('statInCorso', inCorso);
   setText('statClubDeals', lottiPilota);
   setText('statSingleInv', appalti5Sal);
-  setText('statUnita', unitaTot || 105);
+  setText('statUnita', unitaTot);
   setText('statValore', '€ ' + (valoreTot / 1e6).toFixed(2) + 'M');
 
   const statiLead = ['Nuovo Lead','Sopralluogo Fissato','Preventivo Inviato','In Trattativa','Convertito','Perso'];

@@ -1,13 +1,27 @@
 'use strict';
 
+const crypto = require('crypto');
 const {
   cleanId,
+  cleanText,
   verifyClientToken,
   getDefaultLedgerStore
 } = require('../lib/pri-stripe-ledger');
+const {
+  getVerifiedProjectById,
+  validateIban,
+  maskIban
+} = require('../lib/pri-projects');
+const {
+  sendAdminCashoutEmail
+} = require('../lib/pri-box-email');
 
 const SESSION_ID_RE = /^cs_(test_|live_)?[A-Za-z0-9_]{8,120}$/;
 const STRIPE_API_TIMEOUT_MS = 8000;
+const MAX_POST_BODY_BYTES = 16384; // 16 KiB
+const CASHOUT_POPUP_MESSAGE = 'I frutti del tuo investimento sono in cammino!';
+
+const inFlightBoxActions = new Set();
 
 function sendJson(res, statusCode, body) {
   res.statusCode = statusCode;
@@ -37,6 +51,7 @@ function parseCookies(cookieHeader) {
     const idx = seg.indexOf('=');
     if (idx <= 0) continue;
     const k = seg.slice(0, idx).trim();
+    if (!k || map.has(k)) continue;
     let v = seg.slice(idx + 1).trim();
     try {
       v = decodeURIComponent(v);
@@ -61,10 +76,146 @@ function extractClientToken(req) {
   return (cookies.get('tc_pri_token') || '').trim();
 }
 
+function isLocalHostname(hostname) {
+  return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]';
+}
+
+function isSameOriginPost(req) {
+  const origin = getHeaderCaseInsensitive(req.headers, 'origin').trim();
+  if (!origin) return true;
+  let originUrl;
+  try {
+    originUrl = new URL(origin);
+  } catch (_) {
+    return false;
+  }
+  if (!isLocalHostname(originUrl.hostname) && originUrl.protocol !== 'https:') {
+    return false;
+  }
+  const host = getHeaderCaseInsensitive(req.headers, 'host').trim().toLowerCase();
+  if (host) {
+    return originUrl.host.toLowerCase() === host;
+  }
+  return originUrl.hostname === 'toscancostruzioni.it' ||
+    originUrl.hostname.endsWith('.toscancostruzioni.it') ||
+    originUrl.hostname.endsWith('.vercel.app') ||
+    isLocalHostname(originUrl.hostname);
+}
+
+async function readJsonBody(req) {
+  if (req.body !== undefined && req.body !== null) {
+    if (typeof req.body === 'string') {
+      const buf = Buffer.from(req.body, 'utf8');
+      if (buf.length > MAX_POST_BODY_BYTES) {
+        const err = new Error('Payload troppo grande');
+        err.statusCode = 413;
+        throw err;
+      }
+      if (!req.body.trim()) {
+        const err = new Error('Corpo JSON vuoto');
+        err.statusCode = 400;
+        throw err;
+      }
+      let parsed;
+      try {
+        parsed = JSON.parse(req.body);
+      } catch (_) {
+        const err = new Error('Corpo JSON non valido');
+        err.statusCode = 400;
+        throw err;
+      }
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        const err = new Error('Corpo JSON non valido');
+        err.statusCode = 400;
+        throw err;
+      }
+      return parsed;
+    }
+    if (typeof req.body === 'object' && !Buffer.isBuffer(req.body)) {
+      if (Array.isArray(req.body)) {
+        const err = new Error('Corpo JSON non valido');
+        err.statusCode = 400;
+        throw err;
+      }
+      if (Buffer.byteLength(JSON.stringify(req.body), 'utf8') > MAX_POST_BODY_BYTES) {
+        const err = new Error('Payload troppo grande');
+        err.statusCode = 413;
+        throw err;
+      }
+      return req.body;
+    }
+  }
+
+  let rawBuf;
+  if (Buffer.isBuffer(req.rawBody)) {
+    if (req.rawBody.length > MAX_POST_BODY_BYTES) {
+      const err = new Error('Payload troppo grande');
+      err.statusCode = 413;
+      throw err;
+    }
+    rawBuf = req.rawBody;
+  } else if (typeof req.rawBody === 'string') {
+    const buf = Buffer.from(req.rawBody, 'utf8');
+    if (buf.length > MAX_POST_BODY_BYTES) {
+      const err = new Error('Payload troppo grande');
+      err.statusCode = 413;
+      throw err;
+    }
+    rawBuf = buf;
+  } else {
+    const chunks = [];
+    let total = 0;
+    for await (const chunk of req) {
+      const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+      total += buf.length;
+      if (total > MAX_POST_BODY_BYTES) {
+        const err = new Error('Payload troppo grande');
+        err.statusCode = 413;
+        throw err;
+      }
+      chunks.push(buf);
+    }
+    rawBuf = Buffer.concat(chunks);
+  }
+
+  const text = rawBuf.toString('utf8').trim();
+  if (!text) {
+    const err = new Error('Corpo JSON mancante');
+    err.statusCode = 400;
+    throw err;
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch (_) {
+    const err = new Error('JSON richiesta non valido');
+    err.statusCode = 400;
+    throw err;
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    const err = new Error('Corpo JSON non valido');
+    err.statusCode = 400;
+    throw err;
+  }
+  return parsed;
+}
+
+function validateAccountHolder(rawHolder) {
+  if (typeof rawHolder !== 'string') {
+    return { ok: false, error: 'Intestatario conto obbligatorio', value: '' };
+  }
+  const cleaned = cleanText(rawHolder, 120);
+  if (cleaned.length < 2 || /[<>]/.test(cleaned)) {
+    return { ok: false, error: 'Intestatario conto non valido', value: '' };
+  }
+  return { ok: true, value: cleaned };
+}
+
 function createLedgerHandler(deps = {}) {
   return async function priLedgerHandler(req, res) {
-    if (String(req.method || '').toUpperCase() !== 'GET') {
-      res.setHeader('Allow', 'GET');
+    const method = String(req.method || '').toUpperCase();
+    if (method !== 'GET' && method !== 'POST') {
+      res.setHeader('Allow', 'GET, POST');
       return sendJson(res, 405, { error: 'Metodo non consentito' });
     }
 
@@ -85,6 +236,7 @@ function createLedgerHandler(deps = {}) {
     const tokenSecret = (env.PRI_CLIENT_TOKEN_SECRET || '').trim();
     const token = extractClientToken(req);
     const nowMs = typeof deps.nowMs === 'function' ? deps.nowMs() : Date.now();
+    const nowDate = new Date(nowMs);
     const tokenCheck = verifyClientToken(token, tokenSecret, nowMs);
 
     if (!tokenCheck.ok) {
@@ -120,6 +272,239 @@ function createLedgerHandler(deps = {}) {
         stripeConfigured,
         error: 'Archivio ledger non disponibile'
       });
+    }
+
+    if (method === 'POST') {
+      if (!isSameOriginPost(req)) {
+        return sendJson(res, 403, {
+          authenticated: true,
+          error: 'Origine richiesta non consentita',
+          code: 'FORBIDDEN_ORIGIN'
+        });
+      }
+
+      let body;
+      try {
+        body = await readJsonBody(req);
+      } catch (err) {
+        return sendJson(res, (err && err.statusCode) || 400, {
+          authenticated: true,
+          error: (err && err.message) || 'Corpo richiesta non valido'
+        });
+      }
+
+      const bodyClientRaw = body.clientCode || body.client || body.client_code || '';
+      if (typeof bodyClientRaw === 'string' && bodyClientRaw.trim()) {
+        if (cleanId(bodyClientRaw) !== tokenCheck.clientCode) {
+          return sendJson(res, 403, {
+            authenticated: true,
+            error: 'Accesso cross-cliente non consentito (IDOR bloccato)',
+            code: 'FORBIDDEN_CLIENT_SCOPE'
+          });
+        }
+      }
+
+      const action = typeof body.action === 'string' ? body.action.trim().toLowerCase() : '';
+      const boxId = cleanId(typeof body.boxId === 'string' ? body.boxId : '');
+      if (!boxId) {
+        return sendJson(res, 400, {
+          authenticated: true,
+          error: 'boxId obbligatorio',
+          code: 'MISSING_BOX_ID'
+        });
+      }
+
+      const lockKey = `${tokenCheck.clientCode}::${boxId}`;
+      if (inFlightBoxActions.has(lockKey)) {
+        return sendJson(res, 409, {
+          authenticated: true,
+          error: 'Operazione già in corso su questa Box',
+          code: 'BOX_ACTION_IN_FLIGHT'
+        });
+      }
+      inFlightBoxActions.add(lockKey);
+
+      try {
+        if (action === 'reinvest') {
+          const targetProjectId = cleanId(typeof body.targetProjectId === 'string' ? body.targetProjectId : '');
+          const proj = getVerifiedProjectById(targetProjectId);
+          if (!proj) {
+            return sendJson(res, 400, {
+              authenticated: true,
+              error: 'Seleziona uno dei 3 progetti ufficiali Toscan Costruzioni',
+              code: 'INVALID_PROJECT_ID'
+            });
+          }
+
+          const resReinvest = await store.reinvestBox({
+            clientCode: tokenCheck.clientCode,
+            boxId,
+            targetProjectId: proj.projectId,
+            nowDate
+          });
+          if (!resReinvest || !resReinvest.ok) {
+            return sendJson(res, (resReinvest && resReinvest.status) || 409, {
+              authenticated: true,
+              error: (resReinvest && resReinvest.error) || 'Reinvestimento non consentito',
+              code: (resReinvest && resReinvest.code) || 'REINVEST_REJECTED'
+            });
+          }
+
+          const summary = await store.getClientSummary(tokenCheck.clientCode, {
+            stripeConfigured,
+            nowDate
+          });
+          return sendJson(res, 200, {
+            ok: true,
+            action: 'reinvest',
+            sourceBoxId: resReinvest.sourceBoxId,
+            newBox: resReinvest.newBox,
+            summary
+          });
+        }
+
+        if (action === 'cashout') {
+          const holderCheck = validateAccountHolder(body.accountHolder);
+          if (!holderCheck.ok) {
+            return sendJson(res, 400, {
+              authenticated: true,
+              error: holderCheck.error,
+              code: 'INVALID_ACCOUNT_HOLDER'
+            });
+          }
+
+          const ibanCheck = validateIban(body.iban);
+          if (!ibanCheck.ok) {
+            return sendJson(res, 400, {
+              authenticated: true,
+              error: ibanCheck.error,
+              code: 'INVALID_IBAN'
+            });
+          }
+
+          const claimToken = crypto.randomUUID();
+          const claimRes = typeof store.claimBoxForCashout === 'function'
+            ? await store.claimBoxForCashout({
+                clientCode: tokenCheck.clientCode,
+                boxId,
+                nowDate,
+                claimToken
+              })
+            : { ok: true, claimToken, box: await store.getClientBox(tokenCheck.clientCode, boxId, nowDate) };
+
+          if (!claimRes || !claimRes.ok) {
+            const cStatus = (claimRes && claimRes.status) || 409;
+            const cCode = (claimRes && claimRes.code) || 'BOX_CONFLICT';
+            const extra = claimRes && claimRes.box && claimRes.box.reopenAt ? { reopenAt: claimRes.box.reopenAt } : {};
+            return sendJson(res, cStatus, Object.assign({
+              authenticated: true,
+              error: (claimRes && claimRes.error) || 'Box non disponibile per incasso',
+              code: cCode
+            }, extra));
+          }
+
+          const currentBox = claimRes.box;
+          const releaseClaim = async () => {
+            if (typeof store.releaseBoxCashoutClaim === 'function') {
+              await store.releaseBoxCashoutClaim({
+                clientCode: tokenCheck.clientCode,
+                boxId,
+                claimToken: claimRes.claimToken || claimToken
+              }).catch(() => {});
+            }
+          };
+
+          const currentSummary = await store.getClientSummary(tokenCheck.clientCode, {
+            stripeConfigured,
+            nowDate
+          }).catch(async (err) => {
+            await releaseClaim();
+            throw err;
+          });
+          const project = getVerifiedProjectById(currentBox.projectId);
+          const emailSender = typeof deps.sendCashoutEmail === 'function'
+            ? deps.sendCashoutEmail
+            : sendAdminCashoutEmail;
+
+          let mailResult;
+          try {
+            mailResult = await emailSender({
+              box: currentBox,
+              project,
+              clientCode: tokenCheck.clientCode,
+              clientName: currentSummary.clientName || tokenCheck.clientCode,
+              accountHolder: holderCheck.value,
+              iban: ibanCheck.iban,
+              requestedAtIso: nowDate.toISOString()
+            }, {
+              env,
+              fetchImpl: deps.fetchImpl || globalThis.fetch
+            });
+          } catch (mailErr) {
+            await releaseClaim();
+            throw mailErr;
+          }
+
+          if (!mailResult || !mailResult.ok) {
+            await releaseClaim();
+            return sendJson(res, (mailResult && mailResult.status) || 502, {
+              authenticated: true,
+              error: (mailResult && mailResult.error) || 'Invio notifica amministrativa fallito',
+              code: (mailResult && mailResult.code) || 'EMAIL_DELIVERY_FAILED'
+            });
+          }
+
+          const resCashout = await store.markBoxCashedOutRequested({
+            clientCode: tokenCheck.clientCode,
+            boxId,
+            accountHolder: holderCheck.value,
+            ibanMasked: maskIban(ibanCheck.iban),
+            cashoutEmailId: mailResult.emailId || '',
+            nowDate,
+            claimToken: claimRes.claimToken || claimToken,
+            expectedCapitalCents: currentBox.capitalCents
+          });
+
+          if (!resCashout || !resCashout.ok) {
+            return sendJson(res, (resCashout && resCashout.status) || 500, {
+              authenticated: true,
+              error: (resCashout && resCashout.error) || 'Errore aggiornamento stato Box dopo notifica',
+              code: (resCashout && resCashout.code) || 'BOX_STATE_UPDATE_FAILED'
+            });
+          }
+
+          const summary = await store.getClientSummary(tokenCheck.clientCode, {
+            stripeConfigured,
+            nowDate
+          }).catch(() => currentSummary);
+          return sendJson(res, 200, {
+            ok: true,
+            action: 'cashout',
+            message: CASHOUT_POPUP_MESSAGE,
+            emailId: mailResult.emailId || '',
+            box: resCashout.box,
+            summary
+          });
+        }
+
+        return sendJson(res, 400, {
+          authenticated: true,
+          error: 'Azione Box non supportata',
+          code: 'UNSUPPORTED_BOX_ACTION'
+        });
+      } catch (err) {
+        console.error('[pri-ledger] Errore azione Box:', {
+          clientCode: tokenCheck.clientCode,
+          boxId,
+          error: err && err.message
+        });
+        return sendJson(res, (err && err.statusCode) || 500, {
+          authenticated: true,
+          error: 'Errore interno durante l’operazione sulla Box'
+        });
+      } finally {
+        inFlightBoxActions.delete(lockKey);
+      }
     }
 
     const sessionId = (reqUrl.searchParams.get('session_id') || '').trim();
@@ -240,7 +625,7 @@ function createLedgerHandler(deps = {}) {
     try {
       const summary = await store.getClientSummary(tokenCheck.clientCode, {
         stripeConfigured,
-        nowDate: new Date(nowMs)
+        nowDate
       });
       return sendJson(res, 200, summary);
     } catch (err) {
@@ -262,3 +647,4 @@ handler.createLedgerHandler = createLedgerHandler;
 
 module.exports = handler;
 module.exports.createLedgerHandler = createLedgerHandler;
+module.exports.CASHOUT_POPUP_MESSAGE = CASHOUT_POPUP_MESSAGE;

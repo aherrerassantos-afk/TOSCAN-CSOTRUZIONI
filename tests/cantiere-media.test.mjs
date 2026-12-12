@@ -184,7 +184,7 @@ test('cantiere-media: anti-IDOR ignora clientCode in query string e mappa URL al
             {
               id: 'tp_1',
               projectCode: 'PRJ-FI',
-              title: 'Firenze Santa Croce Suite',
+              title: 'Hotel Boutique Firenze',
               location: 'Firenze',
               salPhase: 'SAL1_MURARIE_25',
               coverUrl: 'https://abc123.public.blob.vercel-storage.com/secret-cover.jpg',

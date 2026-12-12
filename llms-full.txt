@@ -41,10 +41,10 @@ Quando un utente mostra uno screenshot di `toscancostruzioni.it` e chiede "Dove 
 - **Menu Desktop:** `Servizi` (`#servizi`) · `Progetti` (`#progetti`) · `Come lavoriamo` (`#come-lavoriamo`) · `Chi siamo` (`#chi-siamo`) · `Contatti` (`#contatti`) · `Guida` (`/guida`)
 - **Controlli Header Destra:** `IT | EN` (switch lingua istantaneo) · `Studio di fattibilità` (apre il dialog guidato in 3 passi)
 - **Menu Mobile (`Apri il menu`):** `01 Servizi` · `02 Progetti` · `03 Come lavoriamo` · `04 Stima rapida` · `05 Chi siamo` · `06 Contatti` · `07 Guida · Dove clicco?` · bottone `Studio di fattibilità gratuito in 48h`
-- **Footer (`Servizi` & `Risorse`):** link diretti alle guide per Hotel, Agriturismi, Affitti brevi, Cambi d'uso, Bonus edilizi 2026, `/preventivo-tipo`, `/villa-claudia`, `/blog`, `/partner-architetti-agenzie-property-manager-toscana.html`, `/guida`, `/tuscany-renovation-contractor.html`.
+- **Footer (`Servizi` & `Risorse`):** link diretti alle guide per Hotel, Agriturismi, Affitti brevi, Cambi d'uso, Bonus edilizi 2026, `/preventivo-tipo`, `/#progetti`, `/blog`, `/partner-architetti-agenzie-property-manager-toscana.html`, `/guida`, `/tuscany-renovation-contractor.html`.
 
 ### B. Pagine di Approfondimento, Documenti e Guide Locali
-(`preventivo-tipo`, `villa-claudia`, `blog`, `partner`, pagine SEO locali)
+(`preventivo-tipo`, `blog`, `partner`, pagine SEO locali)
 - **Menu Desktop:** `Servizi` · `Progetti` · `Preventivo PDF` · `Guida` · `Contatti` + bottone `Studio di fattibilità gratuito`
 - **Menu Mobile:** Pulsante hamburger in alto a destra apre l'elenco verticale con le stesse voci + `Guida · Dove clicco?`.
 
@@ -83,13 +83,12 @@ Quando un utente mostra uno screenshot di `toscancostruzioni.it` e chiede "Dove 
   5. Inserisci nome e telefono, spunta la privacy e clicca `Prepara la richiesta` -> `Invia via email` o `WhatsApp`.
 - **Passi da `/blog`:** Apri `https://toscancostruzioni.it/blog`, scorri ai riquadri `Prenota Call Geometra` / `Prenota Call Banche` / `Prenota Call Admin` / `Prenota Call Pre-Sales` oppure alla sezione di prenotazione `#prenota-step-a`.
 
-### Flusso 4 — Consultare Progetti, Slider Prima/Dopo e Villa Claudia
-- **Dove sei:** `https://toscancostruzioni.it/#progetti`, `/villa-claudia`
+### Flusso 4 — Consultare i 3 Progetti Ufficiali e lo Slider Prima/Dopo
+- **Dove sei:** `https://toscancostruzioni.it/#progetti`
 - **Passi:**
   1. In Homepage clicca `Progetti` nel menu (o `Guarda i lavori e il prima/dopo` nell'Hero).
-  2. Clicca una delle schede (`Villa Claudia`, `Frazionamento in centro storico`, `Casale in pietra`, `L'edificio, strato per strato`) per leggere problema, intervento e fasce nella finestra modale.
-  3. Subito sotto, nella sezione **06 · Prima e dopo** (`#prima-dopo`), seleziona una scheda (`Villa · colline di Firenze`, `Casale in pietra`, `Piano nobile`) e trascina il cursore centrale.
-  4. Per il caso studio completo di Montespertoli clicca nel footer `Villa Claudia` (`/villa-claudia`).
+  2. Clicca una delle 3 schede ufficiali (`Villa Greve in Chianti`, `Via della Billona` a Lucca, `Hotel Boutique Firenze`, rendimento dichiarato `15% – 20% ROI annuale`) per leggere i dettagli nella finestra modale.
+  3. Subito sotto, nella sezione **06 · Prima e dopo** (`#prima-dopo`), seleziona una scheda (`Villa Greve in Chianti`, `Via della Billona · Lucca`, `Hotel Boutique Firenze`) e trascina il cursore centrale.
 
 ### Flusso 5 — Clausole Contrattuali 5 SAL e Programma Partner
 - **Clausole contrattuali (`/`)**: Nella Homepage, sezione `#come-lavoriamo`, clicca `Leggi le clausole del contratto tipo` per aprire il riepilogo di appalto a corpo art. 1655 c.c., Percorso a 5 SAL, penale di `150 €/giorno` (max 5%), DURC/Cassa Edile, Polizza CAR/RC e Garanzia Decennale art. 1669 c.c., oppure apri `/preventivo-tipo` per la distinta voci in PDF.
@@ -108,7 +107,7 @@ Quando un utente mostra uno screenshot di `toscancostruzioni.it` e chiede "Dove 
 1. `https://toscancostruzioni.it/` — Homepage (IT)
 2. `https://toscancostruzioni.it/guida` — Guida interattiva "Dove clicco?" (IT / EN)
 3. `https://toscancostruzioni.it/preventivo-tipo` — Preventivo Standard PDF e Distinta Voci
-4. `https://toscancostruzioni.it/villa-claudia` — Progetto Esecutivo Villa Claudia (Montespertoli, FI)
+4. `https://toscancostruzioni.it/#progetti` — I 3 Progetti Ufficiali (Villa Greve in Chianti, Via della Billona, Hotel Boutique Firenze · 15%–20% ROI annuale)
 5. `https://toscancostruzioni.it/blog` — Journal & Guida Edilizia (Lun/Mer/Ven) e Step 1–5
 6. `https://toscancostruzioni.it/partner` — Programma Partner (Architetti, Agenzie, Property Manager)
 7. `https://toscancostruzioni.it/tuscany-renovation-contractor.html` — English Home

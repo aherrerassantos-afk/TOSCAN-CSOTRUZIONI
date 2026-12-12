@@ -87,23 +87,23 @@
       cta: { it: 'Vai al percorso Step 1–5', en: 'Go to Step 1–5 path' }
     },
     {
-      id: 'progetti-claudia',
+      id: 'progetti-ufficiali',
       cat: 'documenti',
-      url: '/villa-claudia',
-      badge: { it: 'Progetti · Villa Claudia', en: 'Projects · Villa Claudia' },
-      title: { it: 'Guarda Progetti, Prima/Dopo e Villa Claudia', en: 'View Projects, Before/After & Villa Claudia' },
-      where: { it: 'Menu → Progetti · Footer → Villa Claudia', en: 'Menu → Projects · Footer → Villa Claudia' },
+      url: '/#progetti',
+      badge: { it: 'Progetti · 15%–20% ROI', en: 'Projects · 15%–20% ROI' },
+      title: { it: 'Guarda i 3 Progetti Ufficiali e Prima/Dopo', en: 'View the 3 Official Projects & Before/After' },
+      where: { it: 'Menu → Progetti (/#progetti)', en: 'Menu → Projects (/#progetti)' },
       steps: {
         it: [
-          'In Home clicca "Progetti" e tocca una scheda per aprire i dettagli, oppure usa lo slider "Prima e dopo".',
-          'Per il progetto esecutivo di Montespertoli (FI) apri "Villa Claudia" (/villa-claudia).'
+          'In Home clicca "Progetti" e tocca una delle 3 schede ufficiali ("Villa Greve in Chianti", "Via della Billona", "Hotel Boutique Firenze") per aprire i dettagli.',
+          'Subito sotto, usa lo slider "Prima e dopo" (#prima-dopo).'
         ],
         en: [
-          'On Home click "Projects" and tap any card to open project specs, or drag the "Before and after" slider.',
-          'Open /villa-claudia for the Montespertoli (FI) subdivision case.'
+          'On Home click "Projects" and tap any of the 3 official projects ("Villa Greve in Chianti", "Via della Billona", "Hotel Boutique Firenze") to open specs.',
+          'Drag the "Before and after" slider (#prima-dopo) right below.'
         ]
       },
-      cta: { it: 'Apri Villa Claudia', en: 'Open Villa Claudia' }
+      cta: { it: 'Apri i 3 Progetti', en: 'Open Official Projects' }
     },
     {
       id: 'partner-kit',
@@ -142,9 +142,9 @@
       title: 'Dove clicco sul sito?',
       sub: 'Scegli cosa vuoi fare o cerca un pulsante: trovi subito dove cliccare su desktop e telefono.',
       closeLbl: 'Chiudi guida Dove clicco?',
-      searchPh: 'Cerca: preventivo, Villa Claudia, 5 SAL, Masterclass...',
+      searchPh: 'Cerca: preventivo, Greve in Chianti, 5 SAL, Masterclass...',
       searchLbl: 'Cerca un percorso o pulsante del sito',
-      empty: 'Nessun percorso trovato per questa ricerca. Prova con "preventivo", "Villa Claudia" o "fattibilità".',
+      empty: 'Nessun percorso trovato per questa ricerca. Prova con "preventivo", "Chianti" o "fattibilità".',
       fullGuide: 'Apri pagina Guida completa (/guida)',
       navHint: 'Percorso:',
       openTarget: 'Apri'
@@ -157,9 +157,9 @@
       title: 'Where do I click?',
       sub: 'Pick what you want to do or search a button to find the exact path on desktop and mobile.',
       closeLbl: 'Close Where do I click guide',
-      searchPh: 'Search: quote, Villa Claudia, 5 SAL, Masterclass...',
+      searchPh: 'Search: quote, Greve in Chianti, 5 SAL, Masterclass...',
       searchLbl: 'Search a site path or button',
-      empty: 'No matching path found. Try "quote", "Villa Claudia" or "feasibility".',
+      empty: 'No matching path found. Try "quote", "Chianti" or "feasibility".',
       fullGuide: 'Open full Guide page (/guida)',
       navHint: 'Path:',
       openTarget: 'Open'

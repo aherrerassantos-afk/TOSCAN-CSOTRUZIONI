@@ -50,9 +50,9 @@ a Firenze, Siena, Chianti, Val d'Orcia, Lucca, Versilia, Pisa, Arezzo e Maremma 
 ## Pagine Pubbliche Principali
 
 - [Home — General Contractor a Firenze e in Toscana](https://toscancostruzioni.it/)
+- [I 3 Progetti Ufficiali (`/#progetti`) — 15% – 20% ROI annuale](https://toscancostruzioni.it/#progetti): Villa Greve in Chianti, Via della Billona (Lucca), Hotel Boutique Firenze
 - [Guida Interattiva "Dove clicco?" (`/guida`)](https://toscancostruzioni.it/guida)
 - [Preventivo Standard PDF e Distinta Voci (`/preventivo-tipo`)](https://toscancostruzioni.it/preventivo-tipo)
-- [Progetto Esecutivo Villa Claudia (`/villa-claudia`)](https://toscancostruzioni.it/villa-claudia)
 - [Blog & Guida Edilizia + Percorso Step 1–5 (`/blog`)](https://toscancostruzioni.it/blog)
 - [Programma Partner Architetti, Agenzie, Property Manager (`/partner`)](https://toscancostruzioni.it/partner)
 - [English Version — Tuscany Renovation Contractor (`/tuscany-renovation-contractor.html`)](https://toscancostruzioni.it/tuscany-renovation-contractor.html)

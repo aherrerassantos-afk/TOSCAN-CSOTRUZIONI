@@ -166,9 +166,9 @@ test('PRI Auth: login Supabase pri_clients + token_login + protezione wildcard e
 
   const sbRows = [
     {
-      client_code: 'CLI-CLAUDIA',
-      client_name: 'Villa Claudia Srl',
-      email: 'cliente@villaclaudia.it',
+      client_code: 'CLI-CHIANTI',
+      client_name: 'Villa Greve in Chianti Srl',
+      email: 'cliente@grevechianti.it',
       password_hash: clientHash
     }
   ];
@@ -203,10 +203,10 @@ test('PRI Auth: login Supabase pri_clients + token_login + protezione wildcard e
   const resClient = makeRes();
   await authHandler(makeReq({
     method: 'POST',
-    rawBody: JSON.stringify({ action: 'login', email: 'cliente@villaclaudia.it', password: clientPassword })
+    rawBody: JSON.stringify({ action: 'login', email: 'cliente@grevechianti.it', password: clientPassword })
   }), resClient);
   assert.equal(resClient.statusCode, 200);
-  assert.equal(resClient.json().clientCode, 'CLI-CLAUDIA');
+  assert.equal(resClient.json().clientCode, 'CLI-CHIANTI');
   assert.equal(resClient.json().role, 'client');
   assert.match(resClient.getHeader('set-cookie'), /tc_pri_token=.*HttpOnly; Secure; SameSite=Lax/);
 
@@ -214,20 +214,20 @@ test('PRI Auth: login Supabase pri_clients + token_login + protezione wildcard e
   const resWild = makeRes();
   await authHandler(makeReq({
     method: 'POST',
-    rawBody: JSON.stringify({ action: 'login', email: '%@villaclaudia.it', password: clientPassword })
+    rawBody: JSON.stringify({ action: 'login', email: '%@grevechianti.it', password: clientPassword })
   }), resWild);
   assert.equal(resWild.statusCode, 401);
   assert.equal(resWild.getHeader('set-cookie'), undefined);
 
   // Login con token firmato (Codice / Token di accesso)
-  const adminIssuedToken = ledgerLib.signClientToken('CLI-CLAUDIA', TOKEN_SECRET, 3600, nowMs);
+  const adminIssuedToken = ledgerLib.signClientToken('CLI-CHIANTI', TOKEN_SECRET, 3600, nowMs);
   const resTokenLogin = makeRes();
   await authHandler(makeReq({
     method: 'POST',
     rawBody: JSON.stringify({ action: 'token_login', accessToken: adminIssuedToken })
   }), resTokenLogin);
   assert.equal(resTokenLogin.statusCode, 200);
-  assert.equal(resTokenLogin.json().clientCode, 'CLI-CLAUDIA');
+  assert.equal(resTokenLogin.json().clientCode, 'CLI-CHIANTI');
   assert.match(resTokenLogin.getHeader('set-cookie'), /tc_pri_token=/);
 });
 

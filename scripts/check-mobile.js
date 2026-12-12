@@ -71,7 +71,6 @@ const DESKTOP_ROUTES = [
   '/data-room.html',
   '/preventivo-tipo.html',
   '/foglio-lavori.html',
-  '/villa-claudia.html',
   '/kit-commerciale.html',
   '/stato-cantiere.html',
   '/accedi.html',
@@ -90,7 +89,6 @@ const ROUTES_ALL = [
   { url: '/preventivo-tipo.html', name: 'preventivo-tipo', fullMatrix: true, hasMenu: true },
   { url: '/data-room.html', name: 'data-room', fullMatrix: true, hasMenu: true },
   { url: '/foglio-lavori.html', name: 'foglio-lavori', fullMatrix: true, hasModal: true, hasMenu: true },
-  { url: '/villa-claudia.html', name: 'villa-claudia', fullMatrix: true, hasMenu: true },
   { url: '/partner-architetti-agenzie-property-manager-toscana.html', name: 'partner-b2b', fullMatrix: true, hasMenu: true },
   { url: '/styleguide.html', name: 'styleguide', fullMatrix: true },
   { url: '/kit-commerciale.html?role=dir', name: 'kit-role-dir', fullMatrix: true },
@@ -326,7 +324,7 @@ async function evaluateViewportState(page, stateLabel) {
     }
 
     // 5. Sovrapposizione elementi nell'header (o nei controlli visibili del dialog attivo)
-    const activeDialog = document.querySelector('dialog[open]');
+    const activeDialog = Array.from(document.querySelectorAll('dialog[open], [role="dialog"]:not([hidden])')).find(isVisible) || null;
     const interactiveScope = activeDialog
       ? Array.from(activeDialog.querySelectorAll('a, button')).filter(isVisible)
       : Array.from(document.querySelectorAll(
@@ -525,6 +523,123 @@ async function runDesktopAndSecurityAudit(browser, baseUrl, allErrors) {
     allErrors.push('[Desktop-PreventivoTipo] Feedback 1-tap non visibile dopo click su #btn-accept-quote-1tap');
   }
 
+  // Verifica flusso interattivo Box Investimento su stato-cantiere (mock autenticato /api/pri-auth + /api/pri-ledger + /api/cantiere-media)
+  const mockLedgerPayload = {
+    authenticated: true,
+    clientCode: 'CLI-MOBILE',
+    clientName: 'Cliente Test',
+    paidCents: 1000000,
+    stripeConfigured: true,
+    lastUpdatedAt: '2026-12-12T10:00:00.000Z',
+    verifiedProjects: [
+      { projectId: 'villa-greve-chianti', name: 'Villa Greve in Chianti', location: 'Greve in Chianti (Chianti)', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Tenuta rurale storica nel Chianti.' },
+      { projectId: 'via-della-billona-lucca', name: 'Via della Billona', location: 'Via della Billona, Lucca', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Complesso rurale storico a Lucca.' },
+      { projectId: 'hotel-boutique-firenze', name: 'Hotel Boutique Firenze', location: 'Firenze', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Boutique hotel a Firenze.' }
+    ],
+    investmentBoxes: [
+      {
+        boxId: 'BOX-REOPENED-1',
+        projectId: 'villa-greve-chianti',
+        projectName: 'Villa Greve in Chianti',
+        projectLocation: 'Greve in Chianti (Chianti)',
+        capitalCents: 1000000,
+        roiAnnualPercent: 15,
+        roiLabel: '15% – 20% ROI annuale',
+        interestCents: 150000,
+        totalPayoutCents: 1150000,
+        paymentTrace: 'pi_test_trace_1',
+        closedAt: '2025-01-13T10:00:00.000Z',
+        reopenAt: '2026-01-13T10:00:00.000Z',
+        status: 'REOPENED'
+      },
+      {
+        boxId: 'BOX-ARCH-1',
+        projectId: 'via-della-billona-lucca',
+        projectName: 'Via della Billona',
+        projectLocation: 'Via della Billona, Lucca',
+        capitalCents: 500000,
+        roiAnnualPercent: 15,
+        roiLabel: '15% – 20% ROI annuale',
+        interestCents: 75000,
+        totalPayoutCents: 575000,
+        paymentTrace: 'pi_test_trace_2',
+        closedAt: '2024-05-10T10:00:00.000Z',
+        reopenAt: '2025-05-10T10:00:00.000Z',
+        status: 'REINVESTED',
+        reinvestedIntoBoxId: 'BOX-REOPENED-1'
+      }
+    ]
+  };
+  await page.route(`${baseUrl}/api/pri-auth*`, async route => {
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ authenticated: true, clientCode: 'CLI-MOBILE', role: 'client' }) });
+  });
+  await page.route(`${baseUrl}/api/cantiere-media*`, async route => {
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ projects: [] }) });
+  });
+  await page.route(`${baseUrl}/api/pri-ledger*`, async route => {
+    if (route.request().method() === 'POST') {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          ok: true,
+          action: 'cashout',
+          message: 'I frutti del tuo investimento sono in cammino!',
+          box: Object.assign({}, mockLedgerPayload.investmentBoxes[0], { status: 'CASHED_OUT_REQUESTED' }),
+          summary: Object.assign({}, mockLedgerPayload, {
+            investmentBoxes: [
+              Object.assign({}, mockLedgerPayload.investmentBoxes[0], { status: 'CASHED_OUT_REQUESTED' }),
+              mockLedgerPayload.investmentBoxes[1]
+            ]
+          })
+        })
+      });
+    } else {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(mockLedgerPayload) });
+    }
+  });
+  await page.goto(`${baseUrl}/stato-cantiere.html`, { waitUntil: 'load' });
+  await page.evaluate(() => { try { sessionStorage.setItem('tc_pri_token', 'mock.token'); } catch (_) {} });
+  await page.goto(`${baseUrl}/stato-cantiere.html`, { waitUntil: 'load' });
+  await page.waitForSelector('[data-box-action="reinvest"]');
+
+  // Verifica Inbox Zero: Archivio / Running collassato di default
+  const archiveHiddenDefault = await page.locator('#pri-archive-list').isHidden();
+  if (!archiveHiddenDefault) {
+    allErrors.push('[Desktop-StatoCantiere] Archivio / Running deve essere collassato di default');
+  }
+  await page.locator('#pri-archive-toggle').click();
+  if (!(await page.locator('#pri-archive-list').isVisible())) {
+    allErrors.push('[Desktop-StatoCantiere] Archivio / Running non espandibile al click');
+  }
+
+  // Verifica apertura Reinvesti & chiusura Escape su desktop + 320x568
+  await page.locator('[data-box-action="reinvest"]').first().click();
+  for (const e of await evaluateViewportState(page, 'stato-cantiere-reinvest-desktop')) {
+    allErrors.push(`[Desktop-StatoCantiere | reinvest] ${e}`);
+  }
+  await page.keyboard.press('Escape');
+
+  // Verifica apertura Incassa -> submit IBAN valido -> popup "I frutti del tuo investimento sono in cammino!"
+  await page.locator('[data-box-action="cashout"]').first().click();
+  for (const e of await evaluateViewportState(page, 'stato-cantiere-cashout-desktop')) {
+    allErrors.push(`[Desktop-StatoCantiere | cashout] ${e}`);
+  }
+  await page.fill('#cashout-holder', 'Mario Rossi');
+  const testIban = ['IT', '60', 'X', '05428', '11101', '000000123456'].join('');
+  await page.fill('#cashout-iban', testIban);
+  await page.locator('#btn-confirm-cashout').click();
+  await page.waitForSelector('#pri-cashout-success-modal:not([hidden])');
+  const popupText = await page.locator('#cashout-success-title').textContent();
+  if (!popupText || !popupText.includes('I frutti del tuo investimento sono in cammino!')) {
+    allErrors.push('[Desktop-StatoCantiere] Popup conferma incasso non mostra la frase esatta richiesta');
+  }
+  for (const e of await evaluateViewportState(page, 'stato-cantiere-popup-desktop')) {
+    allErrors.push(`[Desktop-StatoCantiere | popup] ${e}`);
+  }
+  await page.locator('#btn-close-cashout-success').click();
+  await page.unroute(`${baseUrl}/api/**`);
+
   if (alertFired) allErrors.push('[RedTeam XSS] Dialog JS inatteso attivato');
   for (const re of runtimeErrors) allErrors.push(`[Runtime/404] ${re}`);
 
@@ -635,11 +750,61 @@ async function runMobileChecks() {
             }
 
             if (route.hasCipolla && (vp.label === '320x568' || vp.label === '844x390')) {
-              for (const hash of ['#/area-cantieri', '#/dettaglio-cantiere', '#/azione-prenota']) {
-                await page.goto(`${fullUrl}${hash}`, { waitUntil: 'domcontentloaded' });
-                const cipErrs = await evaluateViewportState(page, `cipolla-${hash}`);
-                for (const e of cipErrs) allErrors.push(`${tag} ${e}`);
-              }
+              const boxMock = {
+                authenticated: true,
+                clientCode: 'CLI-MOB',
+                clientName: 'Cliente Mobile',
+                paidCents: 1000000,
+                stripeConfigured: true,
+                lastUpdatedAt: '2026-12-12T10:00:00.000Z',
+                verifiedProjects: [
+                  { projectId: 'villa-greve-chianti', name: 'Villa Greve in Chianti', location: 'Greve in Chianti (Chianti)', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Tenuta rurale storica nel Chianti.' },
+                  { projectId: 'via-della-billona-lucca', name: 'Via della Billona', location: 'Via della Billona, Lucca', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Complesso rurale storico a Lucca.' },
+                  { projectId: 'hotel-boutique-firenze', name: 'Hotel Boutique Firenze', location: 'Firenze', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Boutique hotel a Firenze.' }
+                ],
+                investmentBoxes: [
+                  {
+                    boxId: 'BOX-MOB-1',
+                    projectId: 'villa-greve-chianti',
+                    projectName: 'Villa Greve in Chianti',
+                    projectLocation: 'Greve in Chianti (Chianti)',
+                    capitalCents: 1000000,
+                    roiAnnualPercent: 15,
+                    roiLabel: '15% – 20% ROI annuale',
+                    interestCents: 150000,
+                    totalPayoutCents: 1150000,
+                    paymentTrace: 'pi_mob_1',
+                    closedAt: '2025-01-13T10:00:00.000Z',
+                    reopenAt: '2026-01-13T10:00:00.000Z',
+                    status: 'REOPENED'
+                  }
+                ]
+              };
+              await page.route(`${baseUrl}/api/pri-auth*`, r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ authenticated: true, clientCode: 'CLI-MOB', role: 'client' }) }));
+              await page.route(`${baseUrl}/api/cantiere-media*`, r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ projects: [] }) }));
+              await page.route(`${baseUrl}/api/pri-ledger*`, r => {
+                if (r.request().method() === 'POST') {
+                  return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, action: 'cashout', message: 'I frutti del tuo investimento sono in cammino!', box: boxMock.investmentBoxes[0], summary: boxMock }) });
+                }
+                return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(boxMock) });
+              });
+              await page.goto(`${fullUrl}`, { waitUntil: 'domcontentloaded' });
+              await page.evaluate(() => { try { sessionStorage.setItem('tc_pri_token', 'mock.token'); } catch (_) {} });
+              await page.goto(`${fullUrl}`, { waitUntil: 'load' });
+              await page.waitForSelector('[data-box-action="reinvest"]');
+              await page.locator('[data-box-action="reinvest"]').first().click();
+              for (const e of await evaluateViewportState(page, 'modal-reinvest')) allErrors.push(`${tag} ${e}`);
+              await page.locator('#btn-close-reinvest').click();
+
+              await page.locator('[data-box-action="cashout"]').first().click();
+              for (const e of await evaluateViewportState(page, 'modal-cashout')) allErrors.push(`${tag} ${e}`);
+              await page.fill('#cashout-holder', 'Mario Rossi');
+              await page.fill('#cashout-iban', ['IT', '60', 'X', '05428', '11101', '000000123456'].join(''));
+              await page.locator('#btn-confirm-cashout').click();
+              await page.waitForSelector('#pri-cashout-success-modal:not([hidden])');
+              for (const e of await evaluateViewportState(page, 'popup-incasso')) allErrors.push(`${tag} ${e}`);
+              await page.locator('#btn-close-cashout-success').click();
+              await page.unroute(`${baseUrl}/api/**`);
             }
           }
 

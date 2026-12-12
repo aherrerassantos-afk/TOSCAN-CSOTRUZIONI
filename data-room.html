@@ -599,7 +599,7 @@
           </div>
           <div style="min-width:0;max-width:100%;">
             <label for="feq-otp-code" style="display:block;font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:6px;">Codice OTP / Identificativo Marca Temporale</label>
-            <input id="feq-otp-code" type="text" value="OTP-TSCN-2026-FEQ" style="width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);color:var(--ink);font-size:0.95rem;" />
+            <input id="feq-otp-code" type="text" value="" placeholder="Codice OTP da marca temporale" style="width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);color:var(--ink);font-size:0.95rem;" />
           </div>
         </div>
 
@@ -748,7 +748,15 @@
           var modeEl = document.getElementById('feq-signature-mode');
           var mode = modeEl ? modeEl.value : 'FEQ – Firma Elettronica Qualificata OTP/SPID';
           var otpEl = document.getElementById('feq-otp-code');
-          var otp = (otpEl && otpEl.value.trim()) ? otpEl.value.trim() : 'OTP-TSCN-2026-FEQ';
+          var otp = otpEl ? otpEl.value.trim() : '';
+          if (!otp) {
+            if (feqFeedback) {
+              feqFeedback.style.display = 'block';
+              feqFeedback.textContent = 'Inserisci il codice OTP di marca temporale prima di archiviare la firma.';
+            }
+            if (otpEl) otpEl.focus();
+            return;
+          }
           var dossierId = 'DOSSIER-TSCN-' + cfg.city.toUpperCase().replace(/[^A-Z0-9]/g, '') + '-' + cfg.sqm + 'MQ';
           var timestamp = new Date().toISOString();
 

@@ -1350,10 +1350,10 @@
         btn.addEventListener('click', function() {
           document.querySelectorAll('#hosp-upgrade-chips [data-up-pkg]').forEach(function(b) { b.classList.remove('is-active'); });
           btn.classList.add('is-active');
-          upState.pkg = btn.getAttribute('data-up-pkg');
-          upState.cost = parseInt(btn.getAttribute('data-up-cost'), 10) || 18500;
-          upState.adr = parseInt(btn.getAttribute('data-up-adr'), 10) || 45;
-          upState.weeks = btn.getAttribute('data-up-weeks') || '4 settimane';
+          upState.pkg = btn.getAttribute('data-up-pkg') || '';
+          upState.cost = parseInt(btn.getAttribute('data-up-cost'), 10) || 0;
+          upState.adr = parseInt(btn.getAttribute('data-up-adr'), 10) || 0;
+          upState.weeks = btn.getAttribute('data-up-weeks') || '';
           renderHospUpgrade();
         });
       });

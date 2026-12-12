@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS public.pri_transactions (
   tx_key TEXT PRIMARY KEY,
   client_code TEXT NOT NULL REFERENCES public.pri_clients(client_code) ON DELETE CASCADE,
   project_id TEXT NOT NULL DEFAULT 'default',
-  project_name TEXT NOT NULL DEFAULT 'Commessa Toscan Costruzioni',
+  project_name TEXT NOT NULL DEFAULT 'Progetto non specificato',
   stripe_event_id TEXT,
   payment_intent_id TEXT,
   charge_id TEXT,
@@ -52,11 +52,17 @@ CREATE TABLE IF NOT EXISTS public.pri_transactions (
   refunded_cents BIGINT NOT NULL DEFAULT 0 CHECK (refunded_cents >= 0),
   net_cents BIGINT GENERATED ALWAYS AS (GREATEST(0, gross_cents - refunded_cents)) STORED,
   status TEXT NOT NULL DEFAULT 'paid',
+  roi_annual_percent NUMERIC(5,2) NOT NULL DEFAULT 15.00 CHECK (roi_annual_percent BETWEEN 15.00 AND 20.00),
+  payment_trace TEXT,
   customer_email TEXT,
   occurred_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE public.pri_transactions
+  ADD COLUMN IF NOT EXISTS roi_annual_percent NUMERIC(5,2) NOT NULL DEFAULT 15.00,
+  ADD COLUMN IF NOT EXISTS payment_trace TEXT;
 
 CREATE INDEX IF NOT EXISTS idx_pri_transactions_client_occurred
   ON public.pri_transactions (client_code, occurred_at DESC);
@@ -80,9 +86,43 @@ CREATE TABLE IF NOT EXISTS public.pri_pending_refunds (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS public.pri_investment_boxes (
+  box_id TEXT PRIMARY KEY,
+  client_code TEXT NOT NULL REFERENCES public.pri_clients(client_code) ON DELETE CASCADE,
+  project_id TEXT NOT NULL,
+  capital_cents BIGINT NOT NULL DEFAULT 0 CHECK (capital_cents >= 0),
+  roi_annual_percent NUMERIC(5,2) NOT NULL DEFAULT 15.00 CHECK (roi_annual_percent BETWEEN 15.00 AND 20.00),
+  payment_trace TEXT NOT NULL,
+  closed_movement_label TEXT,
+  source_tx_key TEXT,
+  parent_box_id TEXT,
+  status TEXT NOT NULL DEFAULT 'MATURING' CHECK (status IN ('MATURING', 'REOPENED', 'CASHED_OUT_REQUESTED', 'REINVESTED')),
+  closed_at TIMESTAMPTZ NOT NULL,
+  reopen_at TIMESTAMPTZ NOT NULL,
+  reinvested_at TIMESTAMPTZ,
+  reinvested_into_box_id TEXT,
+  reinvested_project_id TEXT,
+  cashout_requested_at TIMESTAMPTZ,
+  cashout_account_holder TEXT,
+  cashout_iban_masked TEXT,
+  cashout_email_id TEXT,
+  cashout_lock_token TEXT,
+  cashout_locked_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE public.pri_investment_boxes
+  ADD COLUMN IF NOT EXISTS cashout_lock_token TEXT,
+  ADD COLUMN IF NOT EXISTS cashout_locked_at TIMESTAMPTZ;
+
+CREATE INDEX IF NOT EXISTS idx_pri_investment_boxes_client
+  ON public.pri_investment_boxes (client_code, closed_at DESC);
+
 -- Sicurezza: RLS attiva con zero policy anonime (accesso esclusivo lato server)
 ALTER TABLE public.pri_clients ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.pri_projects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.pri_transactions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.pri_stripe_events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.pri_pending_refunds ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.pri_investment_boxes ENABLE ROW LEVEL SECURITY;

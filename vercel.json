@@ -5,12 +5,13 @@
     { "source": "/crm", "destination": "https://smartsbookings.com/admin/crm", "permanent": true },
     { "source": "/crm/", "destination": "https://smartsbookings.com/admin/crm", "permanent": true },
     { "source": "/crm.html", "destination": "https://smartsbookings.com/admin/crm", "permanent": true },
+    { "source": "/villa-claudia", "destination": "/#progetti", "permanent": true },
+    { "source": "/villa-claudia.html", "destination": "/#progetti", "permanent": true },
     { "source": "/privacy", "destination": "/#privacy", "permanent": false },
     { "source": "/privacy/", "destination": "/#privacy", "permanent": false }
   ],
   "rewrites": [
     { "source": "/guida", "destination": "/guida.html" },
-    { "source": "/villa-claudia", "destination": "/villa-claudia.html" },
     { "source": "/foglio-lavori", "destination": "/foglio-lavori.html" },
     { "source": "/data-room", "destination": "/data-room.html" },
     { "source": "/preventivo-tipo", "destination": "/preventivo-tipo.html" },

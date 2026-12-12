@@ -98,7 +98,7 @@ test('Stripe webhook: rifiuta firma falsificata e timestamp scaduto con 400', as
 test('Stripe webhook: idempotenza su doppio event.id, deduplica checkout+payment_intent e subscription checkout+invoice.paid', async () => {
   const nowSec = 1765536000;
   const store = ledgerLib.createMemoryLedgerStore();
-  await store.upsertClient('CLI-IDEM', { clientName: 'Villa Verdi Srl', totalBudgetCents: 200000 });
+  await store.upsertClient('CLI-IDEM', { clientName: 'Cliente Chianti Srl', totalBudgetCents: 200000 });
 
   const handler = createWebhookHandler({
     store,
@@ -120,7 +120,7 @@ test('Stripe webhook: idempotenza su doppio event.id, deduplica checkout+payment
         metadata: {
           client_code: 'CLI-IDEM',
           project_id: 'PRJ-FI',
-          project_name: 'Firenze Santa Croce',
+          project_name: 'Hotel Boutique Firenze',
           phase_index: '2',
           phase_label: 'Progetto & Permessi'
         }
@@ -205,7 +205,7 @@ test('Stripe webhook: idempotenza su doppio event.id, deduplica checkout+payment
 test('Stripe webhook: pagamento, invoice.paid, rimborso via charge_id e rimborso out-of-order', async () => {
   const nowSec = 1765536000;
   const store = ledgerLib.createMemoryLedgerStore();
-  await store.upsertClient('CLI-FLOW', { clientName: 'Hotel Arno', totalBudgetCents: 200000 });
+  await store.upsertClient('CLI-FLOW', { clientName: 'Cliente Lucca Srl', totalBudgetCents: 200000 });
 
   const handler = createWebhookHandler({
     store,
@@ -460,14 +460,14 @@ test('Portfolio allocations: calcolo percentuali multi-progetto, caso 0 EUR senz
     totalPortfolioCents: 1000000
   });
   await store.upsertProject('CLI-PORT', 'PRJ-FI', {
-    projectName: 'Suite Santa Croce',
+    projectName: 'Hotel Boutique Firenze',
     budgetCents: 600000,
     phaseIndex: 3,
     phaseLabel: 'Cantiere & SAL',
     phaseProgressPct: 75
   });
   await store.upsertProject('CLI-PORT', 'PRJ-SI', {
-    projectName: 'Casale Val dOrcia',
+    projectName: 'Villa Greve in Chianti',
     budgetCents: 400000,
     phaseIndex: 2,
     phaseLabel: 'Progetto & Permessi',
@@ -491,7 +491,7 @@ test('Portfolio allocations: calcolo percentuali multi-progetto, caso 0 EUR senz
         payment_intent: 'pi_port_1',
         amount_total: 440000,
         currency: 'eur',
-        metadata: { client_code: 'CLI-PORT', project_id: 'PRJ-FI', project_name: 'Suite Santa Croce', phase_index: '3' }
+        metadata: { client_code: 'CLI-PORT', project_id: 'PRJ-FI', project_name: 'Hotel Boutique Firenze', phase_index: '3' }
       }
     }
   });
@@ -510,7 +510,7 @@ test('Portfolio allocations: calcolo percentuali multi-progetto, caso 0 EUR senz
         payment_intent: 'pi_port_2',
         amount_total: 310000,
         currency: 'eur',
-        metadata: { client_code: 'CLI-PORT', project_id: 'PRJ-SI', project_name: 'Casale Val dOrcia', phase_index: '2' }
+        metadata: { client_code: 'CLI-PORT', project_id: 'PRJ-SI', project_name: 'Villa Greve in Chianti', phase_index: '2' }
       }
     }
   });
@@ -538,7 +538,7 @@ test('Portfolio allocations: calcolo percentuali multi-progetto, caso 0 EUR senz
         id: 'pi_port_3',
         amount_received: 110000,
         currency: 'eur',
-        metadata: { client_code: 'CLI-PORT', project_id: 'PRJ-SI', project_name: 'Casale Val dOrcia', phase_index: '3' }
+        metadata: { client_code: 'CLI-PORT', project_id: 'PRJ-SI', project_name: 'Villa Greve in Chianti', phase_index: '3' }
       }
     }
   });
@@ -590,7 +590,8 @@ test('FileStore e SupabaseStore: persistenza atomica, fail-closed su JSON corrot
     pri_projects: [],
     pri_transactions: [],
     pri_stripe_events: [],
-    pri_pending_refunds: []
+    pri_pending_refunds: [],
+    pri_investment_boxes: []
   };
   let seenIgnoreDuplicates = false;
   const mockFetch = async (fullUrl, opts = {}) => {
