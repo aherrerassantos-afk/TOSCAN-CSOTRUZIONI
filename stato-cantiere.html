@@ -115,6 +115,12 @@
       }
     }
 
+    @media (min-width: 1024px) {
+      .app-shell {
+        max-width: 1120px;
+      }
+    }
+
     /* HEADER FISSO 56PX CON FRECCIA INDIETRO NEI LIVELLI INTERNI */
     .app-header {
       position: fixed;
@@ -1502,6 +1508,426 @@
       gap: 10px;
       min-width: 0;
     }
+
+    /* =========================================================================
+       UX SEMPLIFICATA AREA INVESTITORI (ISPIRATA A PIECE.INVESTMENTS/IT)
+       ========================================================================= */
+    .pri-workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .pri-workspace-main {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .pri-summary-panel {
+      align-items: stretch;
+      text-align: left;
+      gap: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .pri-workspace-grid:not(.is-summary-hidden) {
+        grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+        gap: 20px;
+        align-items: start;
+      }
+      .pri-workspace-grid:not(.is-summary-hidden) .pri-workspace-summary {
+        grid-column: 2;
+        grid-row: 1;
+        position: sticky;
+        top: calc(var(--header-h) + 16px);
+      }
+      .pri-workspace-grid:not(.is-summary-hidden) .pri-workspace-main {
+        grid-column: 1;
+        grid-row: 1;
+      }
+    }
+
+    .pri-summary-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .pri-linear-calc {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      min-width: 0;
+    }
+
+    .pri-linear-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 0.88rem;
+      min-width: 0;
+    }
+
+    .pri-linear-row:last-child {
+      border-bottom: 0;
+    }
+
+    .pri-linear-row__lbl {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .pri-linear-row__val {
+      color: var(--navy);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .pri-flat-docs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .pri-flat-docs__title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .pri-flat-doc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      background: var(--cream-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      color: var(--navy);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .pri-flat-doc-row:hover {
+      border-color: var(--gold-soft);
+      background: var(--paper);
+    }
+
+    .pri-flat-doc-row__label {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .pri-flat-doc-row__meta {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* CARD PROGETTO PULITE A 4 BLOCCHI */
+    .pri-alloc-card__topband {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .pri-alloc-cover-btn {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      aspect-ratio: 16 / 10;
+      padding: 0;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--cream-alt);
+      cursor: pointer;
+    }
+
+    .pri-alloc-cover-img {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pri-alloc-card__titleblock {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .pri-alloc-card__title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--navy);
+      overflow-wrap: anywhere;
+    }
+
+    .pri-alloc-card__loc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .pri-alloc-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .pri-alloc-kpi {
+      background: var(--cream-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .pri-alloc-kpi__lbl {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .pri-alloc-kpi__val {
+      font-family: var(--font-serif);
+      font-size: clamp(1.06rem, 0.96rem + 0.5vw, 1.35rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--navy);
+      font-variant-numeric: lining-nums tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .pri-alloc-kpi__sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    /* GALLERIA FOTO REALI CANTIERE */
+    .pri-gallery-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      min-width: 0;
+    }
+
+    @media (min-width: 560px) {
+      .pri-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .pri-gallery-card {
+      background: var(--cream-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .pri-gallery-thumb-btn {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      aspect-ratio: 16 / 10;
+      padding: 0;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--paper);
+      cursor: pointer;
+    }
+
+    .pri-gallery-thumb-img {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pri-gallery-caption {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .pri-gallery-caption__title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      overflow-wrap: anywhere;
+    }
+
+    .pri-gallery-caption__date {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .pri-updates-project {
+      background: var(--cream-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-card);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .pri-updates-project__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    /* LIGHTBOX ACCESSIBILE */
+    .pri-lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      background: var(--navy-deep);
+      background: color-mix(in srgb, var(--navy-deep) 90%, transparent);
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pri-lightbox-backdrop[hidden] {
+      display: none !important;
+    }
+
+    .pri-lightbox-panel {
+      width: 100%;
+      max-width: min(920px, 100%);
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--paper);
+      border: 1px solid var(--brand-border-gold, var(--line));
+      border-radius: var(--radius-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .pri-lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .pri-lightbox-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      background: var(--cream-alt);
+      color: var(--navy);
+      border: 1px solid var(--border-control);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .pri-lightbox-close:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .pri-lightbox-media {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--cream-alt);
+      border-radius: var(--radius);
+      padding: 8px;
+      min-width: 0;
+    }
+
+    .pri-alloc-cover-btn[hidden],
+    .pri-gallery-card[hidden],
+    .pri-lightbox-img[hidden],
+    .pri-lightbox-error[hidden] {
+      display: none !important;
+    }
+
+    .pri-lightbox-error {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 16px;
+      margin: 0;
+    }
+
+    .pri-lightbox-img {
+      max-width: 100%;
+      max-height: calc(90dvh - 170px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: var(--radius);
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -1544,168 +1970,246 @@
         </div>
       </div>
 
-      <!-- 1. HERO KPI NUMERICO CENTRATO + BARRA SPLIT DOPPIA + GRIGLIA KPI 2x2 -->
-      <div class="pri-hero-card" id="home-hero-approved">
-        <div class="pri-sync-bar">
-          <span class="pri-sync-pill" id="pri-stripe-status-badge">
-            <span class="pri-sync-dot" aria-hidden="true"></span>
-            <span id="pri-stripe-status-text">In attesa configurazione chiave Stripe</span>
-          </span>
-          <button type="button" class="pri-refresh-btn" id="btn-pri-refresh" aria-label="Aggiorna stato pagamenti Stripe">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-              <polyline points="21 3 21 9 15 9" />
-            </svg>
-            <span>Aggiorna ora</span>
-          </button>
-        </div>
-
-        <span class="pri-eyebrow-upper">Portafoglio PRI · Totale Versato via Stripe</span>
-        <div class="pri-kpi-value" id="pri-total-paid">0,00 €</div>
-        <span class="status-pill" id="home-badge-role">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
-          <span>Committente Verificato · Contratto 5 SAL a Prezzo Chiuso</span>
-        </span>
-
-        <h1 id="home-greeting" style="margin-top:4px;">Bentornato, <em>Committente</em></h1>
-        <p id="home-status-line" style="color:var(--ink);margin:0 auto;">
-          La tua commessa è attiva con Prezzo Chiuso a corpo (1.350–2.400 €/m²), credito Masterclass 150 € scalato sul SAL 1, Deep Cleaning finale PBA a 30 €/ora tutto incluso DOC e tracciamento versamenti Stripe in tempo reale.
+      <!-- STATO SPECIFICO SE IL COMMITTENTE È IN FASE DI VERIFICA PRE-CONTRATTO -->
+      <div class="surface-card surface-card--highlight" id="home-hero-pending" hidden>
+        <span class="status-pill status-pill--terracotta">Commessa in Fase di Studio Fattibilità 48h</span>
+        <h2 style="font-size:clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);">Attivazione <em>Contratto a Prezzo Chiuso</em></h2>
+        <p style="color:var(--ink);">
+          Regola di garanzia Toscan Costruzioni: prima dell'apertura cantiere (o dello Step 4 Lotto Pilota), la Direzione Tecnica verifica visura, computo metrico bloccato (1.350–2.400 €/m²), DURC e Polizza CAR/RC.
         </p>
-
-        <!-- Barra split doppia: Versato via Stripe vs Residuo / Da erogare -->
-        <div class="pri-split-wrap" aria-label="Ripartizione versato e residuo">
-          <div class="pri-split-track" role="img" aria-label="Barra di avanzamento versamenti Stripe">
-            <div class="pri-split-paid" id="pri-split-paid" style="width: 0%;"></div>
-            <div class="pri-split-remaining" id="pri-split-remaining" style="width: 0%;"></div>
-          </div>
-          <div class="pri-split-legend">
-            <span class="pri-legend-item">
-              <span class="pri-legend-swatch" style="background:var(--navy);"></span>
-              <span>Versato via Stripe: <strong id="pri-legend-paid">0,00 €</strong></span>
-            </span>
-            <span class="pri-legend-item">
-              <span class="pri-legend-swatch" style="background:var(--gold-soft);"></span>
-              <span>Residuo / Da erogare: <strong id="pri-legend-remaining">0,00 €</strong></span>
-            </span>
-          </div>
-          <div style="font-size:0.76rem;color:var(--muted);" id="pri-last-updated">
-            Ultimo controllo: nessun flusso Stripe ricevuto (0,00 € reali)
-          </div>
-        </div>
-
-        <!-- Griglia KPI 2x2 -->
-        <div class="pri-kpi-grid" id="pri-kpi-grid">
-          <div class="pri-kpi-tile">
-            <span class="pri-kpi-tile__label">Avanzamento SAL</span>
-            <span class="pri-kpi-tile__val" id="kpi-sal-pct">Fase 1 · 25%</span>
-            <span class="pri-kpi-tile__sub" id="kpi-sal-sub">Percorso 5 SAL verificati</span>
-          </div>
-          <div class="pri-kpi-tile">
-            <span class="pri-kpi-tile__label">Versato Stripe</span>
-            <span class="pri-kpi-tile__val" id="kpi-paid-eur">0,00 €</span>
-            <span class="pri-kpi-tile__sub" id="kpi-paid-sub">Transazioni verificate</span>
-          </div>
-          <div class="pri-kpi-tile">
-            <span class="pri-kpi-tile__label">Residuo Contrattuale</span>
-            <span class="pri-kpi-tile__val" id="kpi-remaining-eur">0,00 €</span>
-            <span class="pri-kpi-tile__sub" id="kpi-remaining-sub">Da computo / budget</span>
-          </div>
-          <div class="pri-kpi-tile">
-            <span class="pri-kpi-tile__label">Stato Verifica</span>
-            <span class="pri-kpi-tile__val" id="kpi-verify-state">In attesa</span>
-            <span class="pri-kpi-tile__sub" id="kpi-verify-sub">Webhook Stripe fail-closed</span>
-          </div>
-        </div>
-
-        <div class="actions-stack" style="width:100%;display:flex;flex-direction:column;gap:10px;">
-          <button type="button" class="btn btn-primary btn--full" data-nav-to="area-apertura">
-            Esplora Lotti Pilota &amp; Modelli Chiavi in Mano
+        <div class="actions-stack">
+          <button type="button" class="btn btn-primary" data-nav-to="azione-qualifica">
+            Richiedi l'attivazione della tua commessa
           </button>
-          <a href="/blog?mc=1B#prenota-step-a" class="btn btn-secondary btn--full">
-            Prenota Masterclass di Cantiere (150 € scalati)
-          </a>
         </div>
       </div>
 
-      <!-- 2. RIPARTIZIONE PERCENTUALE LIQUIDITA PORTAFOGLIO (TACCHE VERTICALI + FASE PROGETTI) -->
-      <div class="surface-card" id="pri-allocations-section">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;">
-          <div>
-            <span class="pri-eyebrow-upper">Liquidità Portafoglio per Progetto</span>
-            <h2 style="margin-top:4px;">Distribuzione <em>Capitale</em> &amp; Avanzamento</h2>
-          </div>
-          <span class="status-pill status-pill--neutral" id="pri-portfolio-total-pill">Totale portafoglio: 0,00 €</span>
-        </div>
-        <p style="font-size:0.9rem;margin:0;">
-          Quota percentuale della tua liquidità investita nei singoli cantieri sulla base esclusiva dei pagamenti Stripe verificati e stato di fase corrente.
+      <!-- STATO SPECIFICO SE IL RUOLO È DIREZIONE / DL -->
+      <div class="surface-card surface-card--olive" id="home-hero-governance" hidden>
+        <span class="status-pill">Direzione Tecnica &amp; DL · Controllo Commesse</span>
+        <h2 style="font-size:clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);">Controllo <em>Verbali SAL</em> e Commesse</h2>
+        <p style="color:var(--ink);">
+          Hai 2 nuove richieste di avvio commessa / Lotto Pilota (Step 4) da validare prima dello sblocco contrattuale a 5 SAL.
         </p>
-        <div class="pri-alloc-grid" id="pri-allocations-list">
-          <article class="pri-alloc-card">
-            <div class="pri-alloc-card__head">
+        <div class="actions-stack">
+          <button type="button" class="btn btn-primary" data-nav-to="area-profilo">
+            Verifica le commesse in attesa di avvio
+          </button>
+        </div>
+      </div>
+
+      <!-- WORKSPACE MOBILE-FIRST: RIEPILOGO IN CIMA SU TELEFONO, COLONNA STICKY SU DESKTOP -->
+      <div class="pri-workspace-grid" id="pri-workspace-grid">
+
+        <!-- RIEPILOGO SINTETICO CANTIERE & DOCUMENTI/RICEVUTE (IN CIMA MOBILE / STICKY DESKTOP) -->
+        <aside class="pri-hero-card pri-summary-panel pri-workspace-summary" id="home-hero-approved" aria-label="Riepilogo sintetico cantiere">
+          <div class="pri-sync-bar">
+            <span class="pri-sync-pill" id="pri-stripe-status-badge">
+              <span class="pri-sync-dot" aria-hidden="true"></span>
+              <span id="pri-stripe-status-text">In attesa configurazione chiave Stripe</span>
+            </span>
+            <button type="button" class="pri-refresh-btn" id="btn-pri-refresh" aria-label="Aggiorna stato pagamenti Stripe">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                <polyline points="21 3 21 9 15 9" />
+              </svg>
+              <span>Aggiorna ora</span>
+            </button>
+          </div>
+
+          <div class="pri-summary-head">
+            <span class="pri-eyebrow-upper">Riepilogo Cantiere · Totale Versato via Stripe</span>
+            <div class="pri-kpi-value" id="pri-total-paid">0,00 €</div>
+            <span class="status-pill" id="home-badge-role">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Committente Verificato · Contratto 5 SAL</span>
+            </span>
+            <h1 id="home-greeting" style="margin-top:4px;">Bentornato, <em>Committente</em></h1>
+            <p id="home-status-line" style="color:var(--ink);font-size:0.9rem;margin:0;">
+              Contratto a Prezzo Chiuso (1.350–2.400 €/m²), credito Masterclass 150 € scalato sul SAL 1, Deep Cleaning PBA 30 €/ora DOC e tracciamento versamenti Stripe in tempo reale.
+            </p>
+          </div>
+
+          <!-- Calcolo lineare leggibile -->
+          <div class="pri-linear-calc" id="pri-kpi-grid" aria-label="Calcolo lineare stato commessa">
+            <div class="pri-linear-row">
+              <span class="pri-linear-row__lbl">Budget contrattuale</span>
+              <span class="pri-linear-row__val" id="summary-budget-eur">Da computo esecutivo</span>
+            </div>
+            <div class="pri-linear-row">
+              <span class="pri-linear-row__lbl">Versato verificato Stripe</span>
+              <span class="pri-linear-row__val" id="kpi-paid-eur">0,00 €</span>
+            </div>
+            <div class="pri-linear-row">
+              <span class="pri-linear-row__lbl">Residuo da erogare</span>
+              <span class="pri-linear-row__val" id="kpi-remaining-eur">0,00 €</span>
+            </div>
+            <div class="pri-linear-row">
+              <span class="pri-linear-row__lbl">Avanzamento SAL</span>
+              <span class="pri-linear-row__val" id="kpi-sal-pct">Fase 1 · 25%</span>
+            </div>
+            <div class="pri-linear-row">
+              <span class="pri-linear-row__lbl">Stato verifica</span>
+              <span class="pri-linear-row__val" id="kpi-verify-state">In attesa</span>
+            </div>
+          </div>
+
+          <!-- Barra split doppia: Versato via Stripe vs Residuo / Da erogare -->
+          <div class="pri-split-wrap" aria-label="Ripartizione versato e residuo">
+            <div class="pri-split-track" role="img" aria-label="Barra di avanzamento versamenti Stripe">
+              <div class="pri-split-paid" id="pri-split-paid" style="width: 0%;"></div>
+              <div class="pri-split-remaining" id="pri-split-remaining" style="width: 0%;"></div>
+            </div>
+            <div class="pri-split-legend">
+              <span class="pri-legend-item">
+                <span class="pri-legend-swatch" style="background:var(--navy);"></span>
+                <span>Versato: <strong id="pri-legend-paid">0,00 €</strong></span>
+              </span>
+              <span class="pri-legend-item">
+                <span class="pri-legend-swatch" style="background:var(--gold-soft);"></span>
+                <span>Residuo: <strong id="pri-legend-remaining">0,00 €</strong></span>
+              </span>
+            </div>
+            <div style="font-size:0.76rem;color:var(--muted);" id="pri-last-updated">
+              Ultimo controllo: nessun flusso Stripe ricevuto (0,00 € reali)
+            </div>
+          </div>
+
+          <!-- Lista verticale piatta documenti e ricevute senza tabelle pesanti -->
+          <div class="pri-flat-docs" aria-label="Documenti contrattuali e ricevute">
+            <span class="pri-flat-docs__title">Documenti e Ricevute</span>
+            <a href="/data-room" class="pri-flat-doc-row">
+              <span class="pri-flat-doc-row__label">Contratto d'Appalto 5 SAL</span>
+              <span class="pri-flat-doc-row__meta">PDF</span>
+            </a>
+            <a href="/preventivo-tipo" class="pri-flat-doc-row">
+              <span class="pri-flat-doc-row__label">Computo Metrico 7 Categorie</span>
+              <span class="pri-flat-doc-row__meta">PDF</span>
+            </a>
+            <div id="pri-summary-receipts" style="display:flex;flex-direction:column;gap:8px;min-width:0;">
+              <div class="pri-flat-doc-row" style="cursor:default;">
+                <span class="pri-flat-doc-row__label" style="color:var(--muted);font-weight:500;">Ricevute Stripe</span>
+                <span class="pri-flat-doc-row__meta">0 ricevute</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions-stack" style="width:100%;display:flex;flex-direction:column;gap:10px;margin-top:0;">
+            <button type="button" class="btn btn-primary btn--full" data-nav-to="area-apertura">
+              Esplora Lotti Pilota &amp; Modelli
+            </button>
+            <a href="/blog?mc=1B#prenota-step-a" class="btn btn-secondary btn--full">
+              Prenota Masterclass (150 € scalati)
+            </a>
+          </div>
+        </aside>
+
+        <!-- COLONNA PRINCIPALE: PROGETTI A 4 BLOCCHI + AGGIORNAMENTI FOTOGRAFICI + STEPPER -->
+        <div class="pri-workspace-main">
+
+          <!-- 2. CARD PROGETTO PULITE A 4 BLOCCHI -->
+          <div class="surface-card" id="pri-allocations-section">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;">
               <div>
-                <strong style="font-size:1rem;color:var(--navy);">Commessa Principale Toscan</strong>
-                <span style="display:block;font-size:0.78rem;color:var(--muted);">Stripe Ledger · Dati reali</span>
+                <span class="pri-eyebrow-upper">Cantieri Associati · Portafoglio PRI</span>
+                <h2 style="margin-top:4px;">Progetti &amp; <em>Avanzamento SAL</em></h2>
               </div>
-              <span class="pri-alloc-card__pct">0%</span>
+              <span class="status-pill status-pill--neutral" id="pri-portfolio-total-pill">Totale portafoglio: 0,00 €</span>
             </div>
-            <div class="pri-ticks" aria-hidden="true">
-              <span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span>
-              <span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span>
-              <span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span>
-              <span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span>
+            <div class="pri-alloc-grid" id="pri-allocations-list">
+              <article class="pri-alloc-card">
+                <div class="pri-alloc-card__topband">
+                  <span class="pri-phase-badge">Fase 1/4 · Studio &amp; Due Diligence</span>
+                  <span class="status-pill status-pill--neutral">0% portafoglio</span>
+                </div>
+                <div class="pri-alloc-card__titleblock">
+                  <strong class="pri-alloc-card__title">Commessa Principale Toscan</strong>
+                  <span class="pri-alloc-card__loc">Stripe Ledger · Dati reali</span>
+                </div>
+                <div class="pri-alloc-kpis">
+                  <div class="pri-alloc-kpi">
+                    <span class="pri-alloc-kpi__lbl">Allocato / Budget</span>
+                    <span class="pri-alloc-kpi__val">0,00 €</span>
+                    <span class="pri-alloc-kpi__sub">Budget: da computo</span>
+                  </div>
+                  <div class="pri-alloc-kpi">
+                    <span class="pri-alloc-kpi__lbl">Avanzamento / SAL</span>
+                    <span class="pri-alloc-kpi__val">25%</span>
+                    <span class="pri-alloc-kpi__sub">Fase 1/4</span>
+                  </div>
+                </div>
+                <details class="pri-details">
+                  <summary>
+                    <span>Dettagli secondari</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </summary>
+                  <div class="pri-details__body">
+                    <div class="pri-ticks" aria-hidden="true">
+                      <span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span>
+                      <span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span>
+                      <span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span>
+                      <span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span><span class="pri-tick"></span>
+                    </div>
+                    <span>Quota portafoglio: 0% · Nessun versamento Stripe ancora registrato su questa commessa.</span>
+                  </div>
+                </details>
+              </article>
             </div>
-            <div class="pri-alloc-card__foot">
-              <span>Versato: <strong>0,00 €</strong></span>
-              <span class="pri-phase-badge">Fase 1/4 · Studio &amp; Due Diligence · 25%</span>
-            </div>
-            <details class="pri-details">
-              <summary>
-                <span>Dettagli</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
-              </summary>
-              <div class="pri-details__body">
-                <span>Quota portafoglio: 0% · Budget progetto: da computo esecutivo.</span>
-                <span>Nessun versamento Stripe ancora registrato su questa commessa.</span>
-              </div>
-            </details>
-          </article>
-        </div>
-      </div>
+          </div>
 
-      <!-- 3. STEPPER DI AVANZAMENTO ORIZZONTALE A 4 NODI CIRCOLARI -->
-      <div class="pri-stepper-card" id="pri-phase-stepper">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-          <span class="status-pill">Percorso Contrattuale · 4 Fasi Operative</span>
-          <span style="font-size:0.8rem;color:var(--muted);font-variant-numeric:tabular-nums;" id="pri-stepper-pct-label">Avanzamento: 25%</span>
-        </div>
-        <div class="pri-stepper-nodes" id="pri-stepper-nodes">
-          <div class="pri-stepper-track" aria-hidden="true">
-            <div class="pri-stepper-track__fill" id="pri-stepper-fill" style="width: 25%;"></div>
+          <!-- AGGIORNAMENTI FOTOGRAFICI CANTIERE (TUTTI I TOSCANPROJECT ASSOCIATI AL CLIENTCODE) -->
+          <section class="surface-card" id="pri-cantiere-updates-section" aria-label="Aggiornamenti Fotografici Cantiere">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;">
+              <div>
+                <span class="pri-eyebrow-upper">Direzione Design &amp; Cantiere</span>
+                <h2 style="margin-top:4px;">Aggiornamenti <em>Fotografici Cantiere</em></h2>
+              </div>
+              <span class="status-pill status-pill--neutral" id="pri-cantiere-updates-badge">0 foto reali</span>
+            </div>
+            <div id="pri-cantiere-updates-list" style="display:flex;flex-direction:column;gap:12px;min-width:0;">
+              <p style="font-size:0.9rem;margin:0;">
+                Nessun aggiornamento fotografico ancora pubblicato dalla Direzione Tecnica per questa commessa.
+              </p>
+            </div>
+          </section>
+
+          <!-- 3. STEPPER DI AVANZAMENTO ORIZZONTALE A 4 NODI CIRCOLARI -->
+          <div class="pri-stepper-card" id="pri-phase-stepper">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="status-pill">Percorso Contrattuale · 4 Fasi Operative</span>
+              <span style="font-size:0.8rem;color:var(--muted);font-variant-numeric:tabular-nums;" id="pri-stepper-pct-label">Avanzamento: 25%</span>
+            </div>
+            <div class="pri-stepper-nodes" id="pri-stepper-nodes">
+              <div class="pri-stepper-track" aria-hidden="true">
+                <div class="pri-stepper-track__fill" id="pri-stepper-fill" style="width: 25%;"></div>
+              </div>
+              <div class="pri-step-node is-active" data-step-node="1">
+                <span class="pri-step-dot">1</span>
+                <span class="pri-step-label">Studio 48h</span>
+              </div>
+              <div class="pri-step-node" data-step-node="2">
+                <span class="pri-step-dot">2</span>
+                <span class="pri-step-label">Progetto</span>
+              </div>
+              <div class="pri-step-node" data-step-node="3">
+                <span class="pri-step-dot">3</span>
+                <span class="pri-step-label">Cantiere SAL</span>
+              </div>
+              <div class="pri-step-node" data-step-node="4">
+                <span class="pri-step-dot">4</span>
+                <span class="pri-step-label">Collaudo</span>
+              </div>
+            </div>
+            <div class="pri-stepper-foot">
+              <span style="font-size:0.88rem;color:var(--ink);" id="pri-stepper-current-text">Fase attuale: <strong>1 · Studio &amp; Due Diligence</strong></span>
+              <button type="button" class="pri-refresh-btn" data-nav-to="area-mio-cantiere">Vedi dettaglio 5 SAL</button>
+            </div>
           </div>
-          <div class="pri-step-node is-active" data-step-node="1">
-            <span class="pri-step-dot">1</span>
-            <span class="pri-step-label">Studio 48h</span>
-          </div>
-          <div class="pri-step-node" data-step-node="2">
-            <span class="pri-step-dot">2</span>
-            <span class="pri-step-label">Progetto</span>
-          </div>
-          <div class="pri-step-node" data-step-node="3">
-            <span class="pri-step-dot">3</span>
-            <span class="pri-step-label">Cantiere SAL</span>
-          </div>
-          <div class="pri-step-node" data-step-node="4">
-            <span class="pri-step-dot">4</span>
-            <span class="pri-step-label">Collaudo</span>
-          </div>
-        </div>
-        <div class="pri-stepper-foot">
-          <span style="font-size:0.88rem;color:var(--ink);" id="pri-stepper-current-text">Fase attuale: <strong>1 · Studio &amp; Due Diligence</strong></span>
-          <button type="button" class="pri-refresh-btn" data-nav-to="area-mio-cantiere">Vedi dettaglio 5 SAL</button>
+
         </div>
       </div>
 
@@ -1945,34 +2449,6 @@
       <div class="state-banner state-banner--error" id="pri-logout-error" role="alert" aria-live="polite" hidden>
         <strong style="color:var(--navy);">Disconnessione non completata</strong>
         <span id="pri-logout-error-text" style="color:var(--ink);">Verifica la connessione e riprova a premere Esci.</span>
-      </div>
-
-      <!-- STATO SPECIFICO SE IL COMMITTENTE È IN FASE DI VERIFICA PRE-CONTRATTO -->
-      <div class="surface-card surface-card--highlight" id="home-hero-pending" hidden>
-        <span class="status-pill status-pill--terracotta">Commessa in Fase di Studio Fattibilità 48h</span>
-        <h2 style="font-size:clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);">Attivazione <em>Contratto a Prezzo Chiuso</em></h2>
-        <p style="color:var(--ink);">
-          Regola di garanzia Toscan Costruzioni: prima dell'apertura cantiere (o dello Step 4 Lotto Pilota), la Direzione Tecnica verifica visura, computo metrico bloccato (1.350–2.400 €/m²), DURC e Polizza CAR/RC.
-        </p>
-        <div class="actions-stack">
-          <button type="button" class="btn btn-primary" data-nav-to="azione-qualifica">
-            Richiedi l'attivazione della tua commessa
-          </button>
-        </div>
-      </div>
-
-      <!-- STATO SPECIFICO SE IL RUOLO È DIREZIONE / DL -->
-      <div class="surface-card surface-card--olive" id="home-hero-governance" hidden>
-        <span class="status-pill">Direzione Tecnica &amp; DL · Controllo Commesse</span>
-        <h2 style="font-size:clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);">Controllo <em>Verbali SAL</em> e Commesse</h2>
-        <p style="color:var(--ink);">
-          Hai 2 nuove richieste di avvio commessa / Lotto Pilota (Step 4) da validare prima dello sblocco contrattuale a 5 SAL.
-        </p>
-        <div class="actions-stack">
-          <button type="button" class="btn btn-primary" data-nav-to="area-profilo">
-            Verifica le commesse in attesa di avvio
-          </button>
-        </div>
       </div>
 
       <!-- I 4 GRANDI BLOCCHI D'AREA DEL LIVELLO 1 -->
@@ -2447,6 +2923,19 @@
           </p>
         </div>
 
+        <div class="surface-card" id="det-sal-gallery-section" style="background:var(--stone);">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;">
+            <div>
+              <span class="pri-eyebrow-upper">Documentazione Reale Cantiere</span>
+              <h3 style="margin-top:2px;">Galleria Fotografica <em>Fase SAL</em></h3>
+            </div>
+            <span class="status-pill status-pill--neutral" id="det-sal-gallery-count">0 foto</span>
+          </div>
+          <div class="pri-gallery-grid" id="det-sal-gallery">
+            <p style="font-size:0.9rem;margin:0;">Nessuna fotografia disponibile per questa fase SAL al momento.</p>
+          </div>
+        </div>
+
         <details class="expand-box">
           <summary>
             <span>Verifica regolarità DURC, Cassa Edile e Polizza CAR</span>
@@ -2734,6 +3223,30 @@
     </div>
   </div>
 
+  <!-- LIGHTBOX ACCESSIBILE PER FOTO REALI DI CANTIERE -->
+  <div class="pri-lightbox-backdrop" id="pri-photo-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="pri-lightbox-panel">
+      <div class="pri-lightbox-head">
+        <span class="status-pill" id="lightbox-phase-pill">Foto Cantiere</span>
+        <button type="button" class="pri-lightbox-close" id="btn-close-lightbox" aria-label="Chiudi anteprima fotografica">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+          <span>Chiudi</span>
+        </button>
+      </div>
+      <div class="pri-lightbox-media">
+        <img id="lightbox-img" class="pri-lightbox-img" alt="" />
+        <p id="lightbox-error" class="pri-lightbox-error" hidden>Anteprima fotografica non disponibile al momento.</p>
+      </div>
+      <div class="pri-gallery-caption">
+        <strong id="lightbox-caption" class="pri-gallery-caption__title">Foto cantiere</strong>
+        <span id="lightbox-meta" class="pri-gallery-caption__date"></span>
+      </div>
+    </div>
+  </div>
+
   <!-- BARRA INFERIORE FISSA CON 4 VOCI COSTANTI -->
   <nav class="bottom-nav" aria-label="Navigazione principale Portale Committente">
     <div class="bottom-nav__inner">
@@ -2865,6 +3378,8 @@
         document.getElementById('home-hero-approved').hidden = !isApproved || isGov;
         document.getElementById('home-hero-pending').hidden = !isPending;
         document.getElementById('home-hero-governance').hidden = !isGov;
+        var wsGrid = document.getElementById('pri-workspace-grid');
+        if (wsGrid) wsGrid.classList.toggle('is-summary-hidden', !isApproved || isGov);
         document.getElementById('apertura-locked-banner').hidden = isApproved;
         document.getElementById('governance-approval-box').hidden = !isGov;
 
@@ -2976,6 +3491,9 @@
           btn.classList.toggle('is-active', isMatch);
         });
 
+        if (viewKey === 'dettaglio-sal' && typeof renderSalPhotoGallery === 'function') {
+          renderSalPhotoGallery(cfg.selectedSalIdx);
+        }
         if (pushHash !== false) {
           var newHash = '#' + viewKey;
           if (window.location.hash !== newHash) {
@@ -3265,6 +3783,9 @@
           setAccentHeading(document.getElementById('det-sal-title'), m.lead, m.accent);
           document.getElementById('det-sal-desc').textContent =
             'Importo rata contrattuale: ' + (cfg.sqm > 0 ? fmtEuro(total * m.pct) : (Math.round(m.pct * 100) + '% su computo esecutivo')) + ' · Pagabile solo dopo verifica fotografica del venerdì e controllo regolarità DURC.';
+          if (typeof renderSalPhotoGallery === 'function') {
+            renderSalPhotoGallery(idx);
+          }
           showView('dettaglio-sal', true);
         });
       });
@@ -3450,6 +3971,7 @@
               priToken = '';
               cookieAuthenticated = false;
               clearAuthSessionHints();
+              revokeMediaObjectUrls();
               window.location.assign('/accedi?logged_out=1');
             })
             .catch(function() {
@@ -3477,29 +3999,649 @@
         return svg;
       }
 
-      function renderAllocationCard(item, isCash) {
+      var SAL_PHASE_ENUM_BY_IDX = {
+        1: 'AVVIO_15',
+        2: 'SAL1_MURARIE_25',
+        3: 'SAL2_IMPIANTI_25',
+        4: 'SAL3_FINITURE_25',
+        5: 'COLLAUDO_10'
+      };
+
+      var SAL_PHASE_LABELS = {
+        AVVIO_15: 'Avvio Cantiere (15%)',
+        SAL1_MURARIE_25: '1° SAL Murarie (25%)',
+        SAL2_IMPIANTI_25: '2° SAL Impianti (25%)',
+        SAL3_FINITURE_25: '3° SAL Finiture (25%)',
+        COLLAUDO_10: 'Collaudo Finale (10%)'
+      };
+
+      var cantiereMediaState = {
+        status: 'idle',
+        projects: [],
+        lastLedgerData: null
+      };
+      var mediaFetchInFlight = false;
+      var pendingMediaRefetch = false;
+      var mediaAuthEpoch = 0;
+      var mediaObjectUrls = new Map();
+      var mediaPendingFetches = new Map();
+      var lastLightboxTrigger = null;
+      var lastLightboxTriggerKey = '';
+      var lightboxRequestSeq = 0;
+
+      function revokeMediaObjectUrls() {
+        mediaObjectUrls.forEach(function(blobUrl) {
+          try { URL.revokeObjectURL(blobUrl); } catch (_) {}
+        });
+        mediaObjectUrls.clear();
+        mediaPendingFetches.clear();
+      }
+
+      window.addEventListener('pagehide', revokeMediaObjectUrls);
+
+      function formatShotDate(rawDate) {
+        if (!rawDate) return '';
+        var ts = Date.parse(String(rawDate));
+        if (!Number.isFinite(ts)) return '';
+        try {
+          return new Date(ts).toLocaleDateString('it-IT', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric'
+          });
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function getSalPhaseLabel(phaseCode) {
+        if (!phaseCode) return 'Aggiornamento Cantiere';
+        return SAL_PHASE_LABELS[phaseCode] || String(phaseCode);
+      }
+
+      function syncGallerySectionCounts() {
+        var updatesList = document.getElementById('pri-cantiere-updates-list');
+        var updatesBadge = document.getElementById('pri-cantiere-updates-badge');
+        if (updatesList && updatesBadge) {
+          var visibleUpdateCards = updatesList.querySelectorAll('.pri-gallery-card:not([hidden])').length;
+          updatesBadge.textContent = visibleUpdateCards === 1 ? '1 foto reale' : (visibleUpdateCards + ' foto reali');
+        }
+        var salGallery = document.getElementById('det-sal-gallery');
+        var salCount = document.getElementById('det-sal-gallery-count');
+        if (salGallery && salCount) {
+          var visibleSalCards = salGallery.querySelectorAll('.pri-gallery-card:not([hidden])').length;
+          salCount.textContent = visibleSalCards === 1 ? '1 foto' : (visibleSalCards + ' foto');
+          if (visibleSalCards === 0 && salGallery.querySelectorAll('.pri-gallery-card').length > 0 && !salGallery.querySelector('.pri-gallery-empty-note')) {
+            var note = document.createElement('p');
+            note.className = 'pri-gallery-empty-note';
+            note.style.fontSize = '0.9rem';
+            note.style.margin = '0';
+            note.textContent = 'Le anteprime fotografiche non sono al momento raggiungibili.';
+            salGallery.appendChild(note);
+          }
+        }
+      }
+
+      function attachMediaSrc(imgEl, sameOriginUrl, fallbackHideEl, options) {
+        var opts = options || {};
+        var isActiveRequest = typeof opts.isActiveRequest === 'function' ? opts.isActiveRequest : function() { return true; };
+        var onError = typeof opts.onError === 'function' ? opts.onError : null;
+        function handleFailure() {
+          if (!isActiveRequest()) return;
+          if (fallbackHideEl) fallbackHideEl.hidden = true;
+          if (onError) onError();
+          syncGallerySectionCounts();
+        }
+
+        if (!imgEl || typeof sameOriginUrl !== 'string' || sameOriginUrl.indexOf('/api/cantiere-media?photoId=') !== 0) {
+          handleFailure();
+          return;
+        }
+        imgEl.hidden = false;
+        imgEl.addEventListener('error', handleFailure, { once: true });
+
+        if (!priToken || cookieAuthenticated) {
+          imgEl.src = sameOriginUrl;
+          return;
+        }
+        if (mediaObjectUrls.has(sameOriginUrl)) {
+          if (isActiveRequest()) {
+            imgEl.src = mediaObjectUrls.get(sameOriginUrl);
+          }
+          return;
+        }
+
+        var tokenSnap = priToken;
+        var fetchPromise = mediaPendingFetches.get(sameOriginUrl);
+        if (!fetchPromise) {
+          fetchPromise = (function() {
+            var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 9000) : null;
+            return fetch(sameOriginUrl, {
+              method: 'GET',
+              credentials: 'same-origin',
+              headers: { Authorization: 'Bearer ' + tokenSnap },
+              signal: ctrl ? ctrl.signal : undefined
+            })
+              .then(function(res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.blob();
+              })
+              .then(function(blob) {
+                if (mediaObjectUrls.has(sameOriginUrl)) {
+                  return mediaObjectUrls.get(sameOriginUrl);
+                }
+                var objUrl = URL.createObjectURL(blob);
+                mediaObjectUrls.set(sameOriginUrl, objUrl);
+                return objUrl;
+              })
+              .finally(function() {
+                if (timer) clearTimeout(timer);
+                mediaPendingFetches.delete(sameOriginUrl);
+              });
+          })();
+          mediaPendingFetches.set(sameOriginUrl, fetchPromise);
+        }
+
+        fetchPromise
+          .then(function(objUrl) {
+            if (!isActiveRequest()) return;
+            imgEl.src = objUrl;
+          })
+          .catch(function() {
+            handleFailure();
+          });
+      }
+
+      var lightboxBackdrop = document.getElementById('pri-photo-lightbox');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxError = document.getElementById('lightbox-error');
+      var lightboxCaption = document.getElementById('lightbox-caption');
+      var lightboxMeta = document.getElementById('lightbox-meta');
+      var lightboxPhasePill = document.getElementById('lightbox-phase-pill');
+      var btnCloseLightbox = document.getElementById('btn-close-lightbox');
+
+      function openPhotoLightbox(opts) {
+        if (!lightboxBackdrop || !lightboxImg) return;
+        var url = opts && opts.url ? opts.url : '';
+        if (!url || url.indexOf('/api/cantiere-media?photoId=') !== 0) return;
+
+        lightboxRequestSeq += 1;
+        var mySeq = lightboxRequestSeq;
+
+        lastLightboxTrigger = (opts && opts.triggerEl) || document.activeElement;
+        lastLightboxTriggerKey = (lastLightboxTrigger && lastLightboxTrigger.getAttribute)
+          ? (lastLightboxTrigger.getAttribute('data-media-trigger-key') || '')
+          : '';
+        var caption = (opts && opts.caption) || 'Foto avanzamento cantiere';
+        var meta = (opts && opts.meta) || '';
+        var phaseLabel = (opts && opts.phaseLabel) || 'Foto Cantiere';
+
+        lightboxImg.removeAttribute('src');
+        lightboxImg.hidden = false;
+        lightboxImg.alt = caption;
+        if (lightboxError) lightboxError.hidden = true;
+        if (lightboxCaption) lightboxCaption.textContent = caption;
+        if (lightboxMeta) {
+          lightboxMeta.textContent = meta;
+          lightboxMeta.hidden = !meta;
+        }
+        if (lightboxPhasePill) lightboxPhasePill.textContent = phaseLabel;
+
+        lightboxBackdrop.hidden = false;
+        attachMediaSrc(lightboxImg, url, lightboxImg, {
+          isActiveRequest: function() {
+            return mySeq === lightboxRequestSeq && Boolean(lightboxBackdrop) && !lightboxBackdrop.hidden;
+          },
+          onError: function() {
+            if (mySeq === lightboxRequestSeq && lightboxError) {
+              lightboxError.hidden = false;
+            }
+          }
+        });
+        if (btnCloseLightbox) btnCloseLightbox.focus();
+      }
+
+      function isFocusableVisible(el) {
+        return Boolean(el && el.isConnected && !el.hidden && el.offsetParent !== null && typeof el.focus === 'function');
+      }
+
+      function closePhotoLightbox() {
+        lightboxRequestSeq += 1;
+        if (!lightboxBackdrop || lightboxBackdrop.hidden) return;
+        lightboxBackdrop.hidden = true;
+        if (lightboxImg) {
+          lightboxImg.removeAttribute('src');
+          lightboxImg.hidden = false;
+          lightboxImg.alt = '';
+        }
+        if (lightboxError) lightboxError.hidden = true;
+
+        var focusTarget = null;
+        if (isFocusableVisible(lastLightboxTrigger)) {
+          focusTarget = lastLightboxTrigger;
+        } else if (lastLightboxTriggerKey) {
+          var escapedKey = lastLightboxTriggerKey.replace(/["\\]/g, '\\$&');
+          var reFound = document.querySelector('[data-media-trigger-key="' + escapedKey + '"]');
+          if (isFocusableVisible(reFound)) focusTarget = reFound;
+        }
+        if (!isFocusableVisible(focusTarget)) {
+          var candidates = [
+            document.getElementById('btn-pri-refresh'),
+            document.getElementById('btn-header-back'),
+            document.getElementById('btn-open-role-sheet')
+          ];
+          for (var ci = 0; ci < candidates.length; ci++) {
+            if (isFocusableVisible(candidates[ci])) {
+              focusTarget = candidates[ci];
+              break;
+            }
+          }
+        }
+        if (isFocusableVisible(focusTarget)) {
+          try { focusTarget.focus(); } catch (_) {}
+        }
+        lastLightboxTrigger = null;
+        lastLightboxTriggerKey = '';
+      }
+
+      if (btnCloseLightbox) {
+        btnCloseLightbox.addEventListener('click', closePhotoLightbox);
+      }
+      if (lightboxBackdrop) {
+        lightboxBackdrop.addEventListener('click', function(e) {
+          if (e.target === lightboxBackdrop) closePhotoLightbox();
+        });
+      }
+      document.addEventListener('keydown', function(e) {
+        if (!lightboxBackdrop || lightboxBackdrop.hidden) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closePhotoLightbox();
+          return;
+        }
+        if (e.key === 'Tab') {
+          var focusables = Array.from(lightboxBackdrop.querySelectorAll('button:not([disabled]):not([hidden]), a[href]:not([hidden]), [tabindex]:not([tabindex="-1"]):not([hidden])'))
+            .filter(function(el) { return el.offsetParent !== null || el === btnCloseLightbox; });
+          if (focusables.length === 0) return;
+          var firstEl = focusables[0];
+          var lastEl = focusables[focusables.length - 1];
+          if (e.shiftKey && (document.activeElement === firstEl || !lightboxBackdrop.contains(document.activeElement))) {
+            e.preventDefault();
+            lastEl.focus();
+          } else if (!e.shiftKey && (document.activeElement === lastEl || !lightboxBackdrop.contains(document.activeElement))) {
+            e.preventDefault();
+            firstEl.focus();
+          }
+        }
+      });
+
+      function buildMediaProjectIndex(projects) {
+        var byCode = new Map();
+        if (!Array.isArray(projects)) return byCode;
+        for (var i = 0; i < projects.length; i++) {
+          var p = projects[i];
+          if (!p || typeof p !== 'object') continue;
+          var key = String(p.projectCode || p.id || '').trim();
+          if (key) byCode.set(key, p);
+        }
+        return byCode;
+      }
+
+      function createGalleryPhotoFigure(photo, projectTitle) {
+        var fig = document.createElement('figure');
+        fig.className = 'pri-gallery-card';
+
+        var thumbBtn = document.createElement('button');
+        thumbBtn.type = 'button';
+        thumbBtn.className = 'pri-gallery-thumb-btn';
+        if (photo.photoId || photo.id) {
+          thumbBtn.setAttribute('data-media-trigger-key', 'gal:' + String(photo.photoId || photo.id));
+        }
+        var capText = photo.caption || (projectTitle ? (projectTitle + ' · Foto cantiere') : 'Foto avanzamento cantiere');
+        thumbBtn.setAttribute('aria-label', 'Apri foto ingrandita: ' + capText);
+
+        var img = document.createElement('img');
+        img.className = 'pri-gallery-thumb-img';
+        img.alt = capText;
+        img.loading = 'lazy';
+        thumbBtn.appendChild(img);
+        attachMediaSrc(img, photo.url, fig);
+
+        var dateFormatted = formatShotDate(photo.takenAt);
+        var phaseLabel = getSalPhaseLabel(photo.salPhase);
+        var metaParts = [];
+        if (projectTitle) metaParts.push(projectTitle);
+        if (phaseLabel) metaParts.push(phaseLabel);
+        if (dateFormatted) metaParts.push('Scatto: ' + dateFormatted);
+        var metaText = metaParts.join(' · ');
+
+        thumbBtn.addEventListener('click', function() {
+          openPhotoLightbox({
+            url: photo.url,
+            caption: capText,
+            meta: metaText,
+            phaseLabel: phaseLabel,
+            triggerEl: thumbBtn
+          });
+        });
+
+        var figcaption = document.createElement('figcaption');
+        figcaption.className = 'pri-gallery-caption';
+
+        var capStrong = document.createElement('span');
+        capStrong.className = 'pri-gallery-caption__title';
+        capStrong.textContent = capText;
+
+        var dateSpan = document.createElement('span');
+        dateSpan.className = 'pri-gallery-caption__date';
+        dateSpan.textContent = metaText || 'Data scatto non disponibile';
+
+        figcaption.append(capStrong, dateSpan);
+        fig.append(thumbBtn, figcaption);
+        return fig;
+      }
+
+      function renderCantiereUpdatesSection() {
+        var container = document.getElementById('pri-cantiere-updates-list');
+        var badge = document.getElementById('pri-cantiere-updates-badge');
+        if (!container) return;
+        container.replaceChildren();
+
+        var projects = Array.isArray(cantiereMediaState.projects) ? cantiereMediaState.projects : [];
+        var totalPhotos = 0;
+        for (var i = 0; i < projects.length; i++) {
+          var proj = projects[i];
+          var phCount = Array.isArray(proj.photos) ? proj.photos.length : 0;
+          totalPhotos += phCount > 0 ? phCount : (proj.coverUrl ? 1 : 0);
+        }
+
+        if (badge) {
+          badge.textContent = totalPhotos === 1 ? '1 foto reale' : (totalPhotos + ' foto reali');
+        }
+
+        if (cantiereMediaState.status === 'loading') {
+          var loadingP = document.createElement('p');
+          loadingP.style.fontSize = '0.9rem';
+          loadingP.style.margin = '0';
+          loadingP.textContent = 'Verifica aggiornamenti fotografici cantiere in corso...';
+          container.appendChild(loadingP);
+          return;
+        }
+
+        if (projects.length === 0) {
+          var emptyP = document.createElement('p');
+          emptyP.style.fontSize = '0.9rem';
+          emptyP.style.margin = '0';
+          emptyP.textContent = cantiereMediaState.status === 'unavailable'
+            ? 'Aggiornamenti fotografici temporaneamente non disponibili: il ledger Stripe rimane attivo.'
+            : 'Nessun aggiornamento fotografico ancora pubblicato dalla Direzione Tecnica per questa commessa.';
+          container.appendChild(emptyP);
+          return;
+        }
+
+        for (var pi = 0; pi < projects.length; pi++) {
+          var p = projects[pi];
+          var card = document.createElement('article');
+          card.className = 'pri-updates-project';
+
+          var head = document.createElement('div');
+          head.className = 'pri-updates-project__head';
+          var titleWrap = document.createElement('div');
+          titleWrap.style.minWidth = '0';
+          var titleEl = document.createElement('strong');
+          titleEl.style.display = 'block';
+          titleEl.style.color = 'var(--navy)';
+          titleEl.style.fontSize = '1rem';
+          titleEl.textContent = p.title || p.projectCode || 'Cantiere Toscan';
+          titleWrap.appendChild(titleEl);
+          if (p.location) {
+            var locEl = document.createElement('span');
+            locEl.style.display = 'block';
+            locEl.style.fontSize = '0.82rem';
+            locEl.style.color = 'var(--muted)';
+            locEl.textContent = p.location;
+            titleWrap.appendChild(locEl);
+          }
+
+          var phasePill = document.createElement('span');
+          phasePill.className = 'pri-phase-badge';
+          phasePill.textContent = getSalPhaseLabel(p.salPhase);
+          head.append(titleWrap, phasePill);
+          card.appendChild(head);
+
+          var photos = Array.isArray(p.photos) ? p.photos : [];
+          if (photos.length === 0 && p.coverUrl) {
+            photos = [{
+              id: p.coverPhotoId || 'cover',
+              photoId: p.coverPhotoId || 'cover',
+              url: p.coverUrl,
+              salPhase: p.salPhase || '',
+              caption: (p.title || 'Cantiere') + ' · Copertina progetto',
+              takenAt: ''
+            }];
+          }
+
+          if (photos.length === 0) {
+            var noPh = document.createElement('p');
+            noPh.style.fontSize = '0.86rem';
+            noPh.style.margin = '0';
+            noPh.textContent = 'Nessuna fotografia caricata al momento per questo cantiere.';
+            card.appendChild(noPh);
+          } else {
+            var grid = document.createElement('div');
+            grid.className = 'pri-gallery-grid';
+            var limit = Math.min(photos.length, 4);
+            for (var k = 0; k < limit; k++) {
+              grid.appendChild(createGalleryPhotoFigure(photos[k], p.title || p.projectCode));
+            }
+            card.appendChild(grid);
+          }
+          container.appendChild(card);
+        }
+      }
+
+      function renderSalPhotoGallery(salIdx) {
+        var galleryEl = document.getElementById('det-sal-gallery');
+        var countEl = document.getElementById('det-sal-gallery-count');
+        if (!galleryEl) return;
+        galleryEl.replaceChildren();
+
+        var targetPhase = SAL_PHASE_ENUM_BY_IDX[salIdx] || 'SAL1_MURARIE_25';
+        var matches = [];
+        var projects = Array.isArray(cantiereMediaState.projects) ? cantiereMediaState.projects : [];
+        for (var i = 0; i < projects.length; i++) {
+          var proj = projects[i];
+          var photos = Array.isArray(proj.photos) ? proj.photos : [];
+          for (var j = 0; j < photos.length; j++) {
+            if (photos[j] && photos[j].salPhase === targetPhase && photos[j].url) {
+              matches.push({
+                photo: photos[j],
+                projectTitle: proj.title || proj.projectCode || 'Cantiere Toscan'
+              });
+            }
+          }
+        }
+
+        if (countEl) {
+          countEl.textContent = matches.length === 1 ? '1 foto' : (matches.length + ' foto');
+        }
+
+        if (matches.length === 0) {
+          var emptyMsg = document.createElement('p');
+          emptyMsg.style.fontSize = '0.9rem';
+          emptyMsg.style.margin = '0';
+          emptyMsg.textContent = cantiereMediaState.status === 'unavailable'
+            ? 'Servizio fotografico temporaneamente non disponibile per ' + getSalPhaseLabel(targetPhase) + '.'
+            : ('Nessuna fotografia disponibile per la fase ' + getSalPhaseLabel(targetPhase) + ' al momento.');
+          galleryEl.appendChild(emptyMsg);
+          return;
+        }
+
+        for (var m = 0; m < matches.length; m++) {
+          galleryEl.appendChild(createGalleryPhotoFigure(matches[m].photo, matches[m].projectTitle));
+        }
+      }
+
+      function renderSummaryReceipts(transactions, totalBudgetCents) {
+        var budgetEl = document.getElementById('summary-budget-eur');
+        if (budgetEl) {
+          budgetEl.textContent = totalBudgetCents > 0 ? fmtEuroCents(totalBudgetCents) : 'Da computo esecutivo';
+        }
+        var receiptsEl = document.getElementById('pri-summary-receipts');
+        if (!receiptsEl) return;
+        receiptsEl.replaceChildren();
+
+        var txs = Array.isArray(transactions) ? transactions : [];
+        if (txs.length === 0) {
+          var emptyRow = document.createElement('div');
+          emptyRow.className = 'pri-flat-doc-row';
+          emptyRow.style.cursor = 'default';
+          var emptyLbl = document.createElement('span');
+          emptyLbl.className = 'pri-flat-doc-row__label';
+          emptyLbl.style.color = 'var(--muted)';
+          emptyLbl.style.fontWeight = '500';
+          emptyLbl.textContent = 'Ricevute Stripe';
+          var emptyMeta = document.createElement('span');
+          emptyMeta.className = 'pri-flat-doc-row__meta';
+          emptyMeta.textContent = '0 ricevute';
+          emptyRow.append(emptyLbl, emptyMeta);
+          receiptsEl.appendChild(emptyRow);
+          return;
+        }
+
+        var count = Math.min(txs.length, 3);
+        for (var i = 0; i < count; i++) {
+          var tx = txs[i];
+          var row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'pri-flat-doc-row';
+          var lbl = document.createElement('span');
+          lbl.className = 'pri-flat-doc-row__label';
+          var dStr = formatShotDate(tx.occurredAt);
+          lbl.textContent = (tx.projectName || 'Commessa Toscan') + (dStr ? (' · ' + dStr) : '');
+          var meta = document.createElement('span');
+          meta.className = 'pri-flat-doc-row__meta';
+          meta.textContent = fmtEuroCents(tx.netCents || 0);
+          row.append(lbl, meta);
+          row.addEventListener('click', function() {
+            var txSec = document.getElementById('pri-transactions-section');
+            if (txSec) txSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+          receiptsEl.appendChild(row);
+        }
+      }
+
+      function renderAllocationCard(item, isCash, matchedProject) {
         var card = document.createElement('article');
         card.className = 'pri-alloc-card';
 
-        var head = document.createElement('div');
-        head.className = 'pri-alloc-card__head';
-        var titleWrap = document.createElement('div');
-        var titleStrong = document.createElement('strong');
-        titleStrong.style.fontSize = '1rem';
-        titleStrong.style.color = 'var(--navy)';
-        titleStrong.textContent = item.projectName || 'Commessa Toscan Costruzioni';
-        var sourceSpan = document.createElement('span');
-        sourceSpan.style.display = 'block';
-        sourceSpan.style.fontSize = '0.78rem';
-        sourceSpan.style.color = 'var(--muted)';
-        sourceSpan.textContent = isCash ? 'Liquidità portafoglio disponibile' : (item.source || 'Stripe Ledger · Dati reali');
-        titleWrap.append(titleStrong, sourceSpan);
-
         var pctNum = Number.isFinite(Number(item.portfolioSharePct)) ? Number(item.portfolioSharePct) : 0;
-        var pctSpan = document.createElement('span');
-        pctSpan.className = 'pri-alloc-card__pct';
-        pctSpan.textContent = (Number.isInteger(pctNum) ? String(pctNum) : pctNum.toFixed(1)) + '%';
-        head.append(titleWrap, pctSpan);
+        var pctLabel = (Number.isInteger(pctNum) ? String(pctNum) : pctNum.toFixed(1)) + '%';
+        var itemPhasePct = (typeof item.phaseProgressPct === 'number' && Number.isFinite(item.phaseProgressPct)) ? item.phaseProgressPct : 25;
+
+        // a) Fascia stato SAL sopra la foto (mai sovrapposta all'immagine)
+        var topBand = document.createElement('div');
+        topBand.className = 'pri-alloc-card__topband';
+        var phaseBadge = document.createElement('span');
+        phaseBadge.className = 'pri-phase-badge';
+        if (isCash) {
+          phaseBadge.textContent = 'Pronta per allocazione SAL';
+        } else {
+          phaseBadge.textContent = 'Fase ' + (item.phaseIndex || 1) + '/4 · ' + (item.phaseLabel || 'Studio & Due Diligence');
+        }
+        var sharePill = document.createElement('span');
+        sharePill.className = 'status-pill status-pill--neutral';
+        sharePill.textContent = pctLabel + ' portafoglio';
+        topBand.append(phaseBadge, sharePill);
+        card.appendChild(topBand);
+
+        // b) Foto di copertina reale fluida solo se restituita da /api/cantiere-media
+        var titleText = (matchedProject && matchedProject.title) || item.projectName || 'Commessa Toscan Costruzioni';
+        if (!isCash && matchedProject && matchedProject.coverUrl) {
+          var coverBtn = document.createElement('button');
+          coverBtn.type = 'button';
+          coverBtn.className = 'pri-alloc-cover-btn';
+          coverBtn.setAttribute('data-media-trigger-key', 'cover:' + String(matchedProject.projectCode || matchedProject.id || item.projectId || ''));
+          coverBtn.setAttribute('aria-label', 'Apri foto copertina di ' + titleText);
+          var coverImg = document.createElement('img');
+          coverImg.className = 'pri-alloc-cover-img';
+          coverImg.alt = titleText + (matchedProject.location ? (' · ' + matchedProject.location) : '');
+          coverImg.loading = 'lazy';
+          coverBtn.appendChild(coverImg);
+          attachMediaSrc(coverImg, matchedProject.coverUrl, coverBtn);
+          coverBtn.addEventListener('click', function() {
+            var firstPh = Array.isArray(matchedProject.photos) && matchedProject.photos[0];
+            openPhotoLightbox({
+              url: matchedProject.coverUrl,
+              caption: (firstPh && firstPh.caption) || (titleText + ' · Foto cantiere'),
+              meta: [matchedProject.location || '', firstPh ? formatShotDate(firstPh.takenAt) : ''].filter(Boolean).join(' · '),
+              phaseLabel: getSalPhaseLabel(matchedProject.salPhase || (firstPh && firstPh.salPhase)),
+              triggerEl: coverBtn
+            });
+          });
+          card.appendChild(coverBtn);
+        }
+
+        // c) Titolo breve progetto + località
+        var titleBlock = document.createElement('div');
+        titleBlock.className = 'pri-alloc-card__titleblock';
+        var titleStrong = document.createElement('strong');
+        titleStrong.className = 'pri-alloc-card__title';
+        titleStrong.textContent = titleText;
+        var locSpan = document.createElement('span');
+        locSpan.className = 'pri-alloc-card__loc';
+        locSpan.textContent = isCash
+          ? 'Liquidità portafoglio disponibile'
+          : ((matchedProject && matchedProject.location) || item.source || 'Stripe Ledger · Dati reali');
+        titleBlock.append(titleStrong, locSpan);
+        card.appendChild(titleBlock);
+
+        // d) Soli 2 KPI essenziali in primo piano (Budget / Allocato e % Avanzamento / Fase SAL)
+        var kpis = document.createElement('div');
+        kpis.className = 'pri-alloc-kpis';
+
+        var kpi1 = document.createElement('div');
+        kpi1.className = 'pri-alloc-kpi';
+        var kpi1Lbl = document.createElement('span');
+        kpi1Lbl.className = 'pri-alloc-kpi__lbl';
+        kpi1Lbl.textContent = isCash ? 'Disponibile' : 'Allocato / Budget';
+        var kpi1Val = document.createElement('span');
+        kpi1Val.className = 'pri-alloc-kpi__val';
+        kpi1Val.textContent = fmtEuroCents(item.paidCents || 0);
+        var kpi1Sub = document.createElement('span');
+        kpi1Sub.className = 'pri-alloc-kpi__sub';
+        kpi1Sub.textContent = isCash
+          ? 'Pronto per SAL'
+          : ('Budget: ' + (item.budgetCents > 0 ? fmtEuroCents(item.budgetCents) : 'da computo'));
+        kpi1.append(kpi1Lbl, kpi1Val, kpi1Sub);
+
+        var kpi2 = document.createElement('div');
+        kpi2.className = 'pri-alloc-kpi';
+        var kpi2Lbl = document.createElement('span');
+        kpi2Lbl.className = 'pri-alloc-kpi__lbl';
+        kpi2Lbl.textContent = 'Avanzamento / SAL';
+        var kpi2Val = document.createElement('span');
+        kpi2Val.className = 'pri-alloc-kpi__val';
+        kpi2Val.textContent = isCash ? 'Attesa' : (itemPhasePct + '%');
+        var kpi2Sub = document.createElement('span');
+        kpi2Sub.className = 'pri-alloc-kpi__sub';
+        kpi2Sub.textContent = isCash ? 'Non assegnato' : ('Fase ' + (item.phaseIndex || 1) + '/4');
+        kpi2.append(kpi2Lbl, kpi2Val, kpi2Sub);
+
+        kpis.append(kpi1, kpi2);
+        card.appendChild(kpis);
+
+        // Dettagli secondari in <details> collassato
+        var details = document.createElement('details');
+        details.className = 'pri-details';
+        var summary = document.createElement('summary');
+        var sumTxt = document.createElement('span');
+        sumTxt.textContent = 'Dettagli secondari';
+        summary.append(sumTxt, buildChevronSvg());
+
+        var body = document.createElement('div');
+        body.className = 'pri-details__body';
 
         var ticks = document.createElement('div');
         ticks.className = 'pri-ticks';
@@ -3515,43 +4657,22 @@
           ticks.appendChild(tick);
         }
 
-        var foot = document.createElement('div');
-        foot.className = 'pri-alloc-card__foot';
-        var amtSpan = document.createElement('span');
-        amtSpan.appendChild(document.createTextNode(isCash ? 'Disponibile: ' : 'Versato: '));
-        var amtStrong = document.createElement('strong');
-        amtStrong.textContent = fmtEuroCents(item.paidCents || 0);
-        amtSpan.appendChild(amtStrong);
-
-        var phaseBadge = document.createElement('span');
-        phaseBadge.className = 'pri-phase-badge';
-        var itemPhasePct = (typeof item.phaseProgressPct === 'number' && Number.isFinite(item.phaseProgressPct)) ? item.phaseProgressPct : 25;
-        if (isCash) {
-          phaseBadge.textContent = 'Pronta per allocazione SAL';
-        } else {
-          phaseBadge.textContent = 'Fase ' + (item.phaseIndex || 1) + '/4 · ' + (item.phaseLabel || 'Studio & Due Diligence') + ' · ' + itemPhasePct + '%';
-        }
-        foot.append(amtSpan, phaseBadge);
-
-        var details = document.createElement('details');
-        details.className = 'pri-details';
-        var summary = document.createElement('summary');
-        var sumTxt = document.createElement('span');
-        sumTxt.textContent = 'Dettagli';
-        summary.append(sumTxt, buildChevronSvg());
-
-        var body = document.createElement('div');
-        body.className = 'pri-details__body';
         var line1 = document.createElement('span');
-        line1.textContent = 'Quota portafoglio: ' + pctSpan.textContent + ' · Budget progetto: ' + (item.budgetCents > 0 ? fmtEuroCents(item.budgetCents) : 'da computo esecutivo') + '.';
+        line1.textContent = 'Quota portafoglio: ' + pctLabel + ' · Budget progetto: ' + (item.budgetCents > 0 ? fmtEuroCents(item.budgetCents) : 'da computo esecutivo') + '.';
         var line2 = document.createElement('span');
         line2.textContent = isCash
           ? 'Liquidità residua non ancora assegnata ai cantieri attivi.'
           : ('Residuo cantiere: ' + fmtEuroCents(item.remainingCents || 0) + ' · Avanzamento fase: ' + itemPhasePct + '%.');
-        body.append(line1, line2);
-        details.append(summary, body);
+        body.append(ticks, line1, line2);
 
-        card.append(head, ticks, foot, details);
+        if (!isCash && matchedProject && Array.isArray(matchedProject.photos) && matchedProject.photos.length > 0) {
+          var line3 = document.createElement('span');
+          line3.textContent = 'Foto reali disponibili in SmartsBookings: ' + matchedProject.photos.length + '.';
+          body.appendChild(line3);
+        }
+
+        details.append(summary, body);
+        card.appendChild(details);
         return card;
       }
 
@@ -3647,6 +4768,7 @@
 
       function applyPriLedgerToUI(data) {
         if (!data || typeof data !== 'object') return;
+        cantiereMediaState.lastLedgerData = data;
         if (data.clientName && data.clientName !== data.clientCode) {
           cfg.client = data.clientName;
           setAccentHeading(document.getElementById('home-greeting'), 'Bentornato, ', cfg.client);
@@ -3704,6 +4826,7 @@
         var allocList = document.getElementById('pri-allocations-list');
         if (allocList) {
           allocList.replaceChildren();
+          var mediaByCode = buildMediaProjectIndex(cantiereMediaState.projects);
           var allocs = Array.isArray(data.allocations) ? data.allocations : [];
           if (allocs.length === 0) {
             allocList.appendChild(renderAllocationCard({
@@ -3715,10 +4838,12 @@
               phaseIndex: 1,
               phaseLabel: 'Studio & Due Diligence',
               phaseProgressPct: 25
-            }, false));
+            }, false, null));
           } else {
             for (var ai = 0; ai < allocs.length; ai++) {
-              allocList.appendChild(renderAllocationCard(allocs[ai], false));
+              var allocItem = allocs[ai];
+              var matchedProj = allocItem && allocItem.projectId ? mediaByCode.get(String(allocItem.projectId).trim()) : null;
+              allocList.appendChild(renderAllocationCard(allocItem, false, matchedProj));
             }
           }
           if (Number(data.unallocatedCents || 0) > 0) {
@@ -3728,7 +4853,7 @@
               paidCents: data.unallocatedCents || 0,
               budgetCents: totalPortfolioCents,
               remainingCents: 0
-            }, true));
+            }, true, null));
           }
 
           var firstPhase = allocs[0] || { phaseIndex: 1, phaseLabel: 'Studio & Due Diligence', phaseProgressPct: 25 };
@@ -3768,6 +4893,7 @@
           });
         }
 
+        renderSummaryReceipts(data.transactions, totalBudgetCents);
         renderMonthlyFlowChart(data.monthlyFlow);
         renderTransactionsList(data.transactions);
       }
@@ -3835,41 +4961,56 @@
         }
       }
 
+      var cookieBootstrapPromise = null;
+
       function bootstrapCookieSession(andFetchLedger) {
-        return fetchJsonWithTimeout('/api/pri-auth?status=1', {
-          method: 'GET',
-          credentials: 'same-origin',
-          cache: 'no-store'
-        }, 6000)
-          .then(function(resp) {
-            if (resp.ok && resp.body && resp.body.authenticated) {
-              cookieAuthenticated = true;
-              try { sessionStorage.removeItem('tc_pri_token'); } catch (e) {}
-              priToken = '';
-              if (andFetchLedger) {
-                fetchPriLedgerRealtime(pendingSessionId);
-                startPriPolling();
+        if (!cookieBootstrapPromise) {
+          cookieBootstrapPromise = fetchJsonWithTimeout('/api/pri-auth?status=1', {
+            method: 'GET',
+            credentials: 'same-origin',
+            cache: 'no-store'
+          }, 6000)
+            .then(function(resp) {
+              if (resp.ok && resp.body && resp.body.authenticated) {
+                cookieAuthenticated = true;
+                try { sessionStorage.removeItem('tc_pri_token'); } catch (e) {}
+                if (priToken) {
+                  priToken = '';
+                  mediaAuthEpoch += 1;
+                }
+                return true;
               }
-              return true;
-            }
-            if (resp.status === 401) {
-              clearAuthSessionHints();
-              setPriSyncError('Sessione cliente scaduta o non valida', true);
-              if (window.location.protocol === 'https:') {
-                window.location.replace('/accedi');
+              if (resp.status === 401) {
+                clearAuthSessionHints();
+                setPriSyncError('Sessione cliente scaduta o non valida', true);
+                if (window.location.protocol === 'https:') {
+                  window.location.replace('/accedi');
+                }
+                return false;
               }
+              var errMsg = (resp.body && resp.body.error)
+                ? resp.body.error
+                : ('Servizio sessione temporaneamente non disponibile (HTTP ' + resp.status + ')');
+              setPriSyncError(errMsg, false);
               return false;
-            }
-            var errMsg = (resp.body && resp.body.error)
-              ? resp.body.error
-              : ('Servizio sessione temporaneamente non disponibile (HTTP ' + resp.status + ')');
-            setPriSyncError(errMsg, false);
-            return false;
-          })
-          .catch(function() {
-            setPriSyncError('Connessione offline o timeout nella verifica sessione', false);
-            return false;
-          });
+            })
+            .catch(function() {
+              setPriSyncError('Connessione offline o timeout nella verifica sessione', false);
+              return false;
+            })
+            .finally(function() {
+              cookieBootstrapPromise = null;
+            });
+        }
+
+        return cookieBootstrapPromise.then(function(ok) {
+          if (ok && andFetchLedger) {
+            fetchPriLedgerRealtime(pendingSessionId);
+            fetchCantiereMedia();
+            startPriPolling();
+          }
+          return ok;
+        });
       }
 
       function fetchPriLedgerRealtime(explicitSessionId) {
@@ -3885,6 +5026,7 @@
         if (priToken) {
           headers.Authorization = 'Bearer ' + priToken;
         }
+        var usedBearer = Boolean(headers.Authorization);
         fetchJsonWithTimeout(apiUrl, {
           method: 'GET',
           credentials: 'same-origin',
@@ -3909,9 +5051,16 @@
                 setPriSyncError('Errore aggiornamento interfaccia ledger', false);
               }
             } else if (resp.status === 401) {
-              if (priToken && !cookieAuthenticated && hasCookieSessionHint()) {
+              if (usedBearer && cookieAuthenticated) {
+                priPollInFlight = false;
+                fetchPriLedgerRealtime(explicitSessionId);
+                return;
+              }
+              if (usedBearer && !cookieAuthenticated && hasCookieSessionHint()) {
                 priToken = '';
                 try { sessionStorage.removeItem('tc_pri_token'); } catch (e) {}
+                mediaAuthEpoch += 1;
+                priPollInFlight = false;
                 bootstrapCookieSession(true);
                 return;
               }
@@ -3939,11 +5088,84 @@
           });
       }
 
+      function fetchCantiereMedia() {
+        if (!priToken && !cookieAuthenticated) return Promise.resolve();
+        if (mediaFetchInFlight) {
+          pendingMediaRefetch = true;
+          return Promise.resolve();
+        }
+        mediaFetchInFlight = true;
+        var epochAtStart = mediaAuthEpoch;
+        if (cantiereMediaState.status === 'idle') {
+          cantiereMediaState.status = 'loading';
+          renderCantiereUpdatesSection();
+        }
+        var headers = {};
+        if (priToken) {
+          headers.Authorization = 'Bearer ' + priToken;
+        }
+        var usedBearer = Boolean(headers.Authorization);
+        return fetchJsonWithTimeout('/api/cantiere-media', {
+          method: 'GET',
+          credentials: 'same-origin',
+          headers: headers,
+          cache: 'no-store'
+        }, 9000)
+          .then(function(resp) {
+            if (resp && resp.ok && resp.body && Array.isArray(resp.body.projects)) {
+              cantiereMediaState.status = 'ready';
+              cantiereMediaState.projects = resp.body.projects;
+            } else if (resp && resp.status === 401 && usedBearer && cookieAuthenticated) {
+              pendingMediaRefetch = true;
+            } else if (resp && resp.status === 401 && usedBearer && !cookieAuthenticated && hasCookieSessionHint()) {
+              priToken = '';
+              try { sessionStorage.removeItem('tc_pri_token'); } catch (e) {}
+              mediaAuthEpoch += 1;
+              bootstrapCookieSession(false).then(function(ok) {
+                if (ok) fetchCantiereMedia();
+              });
+            } else {
+              cantiereMediaState.status = 'unavailable';
+              cantiereMediaState.projects = [];
+            }
+          })
+          .catch(function() {
+            cantiereMediaState.status = 'unavailable';
+            cantiereMediaState.projects = [];
+          })
+          .finally(function() {
+            mediaFetchInFlight = false;
+            var shouldRefetch = pendingMediaRefetch || (epochAtStart !== mediaAuthEpoch);
+            pendingMediaRefetch = false;
+            if (cantiereMediaState.lastLedgerData) {
+              try {
+                applyPriLedgerToUI(cantiereMediaState.lastLedgerData);
+              } catch (err) {
+                console.error('[cantiere-media] Errore aggiornamento allocazioni UI:', err);
+              }
+            }
+            try {
+              renderCantiereUpdatesSection();
+            } catch (err) {
+              console.error('[cantiere-media] Errore aggiornamento sezione foto:', err);
+            }
+            try {
+              renderSalPhotoGallery(cfg.selectedSalIdx);
+            } catch (err) {
+              console.error('[cantiere-media] Errore aggiornamento galleria SAL:', err);
+            }
+            if (shouldRefetch && (priToken || cookieAuthenticated)) {
+              fetchCantiereMedia();
+            }
+          });
+      }
+
       var btnPriRefresh = document.getElementById('btn-pri-refresh');
       if (btnPriRefresh) {
         btnPriRefresh.addEventListener('click', function() {
           if (priToken || cookieAuthenticated) {
             fetchPriLedgerRealtime(pendingSessionId);
+            fetchCantiereMedia();
           } else if (hasCookieSessionHint()) {
             bootstrapCookieSession(true);
           } else {
@@ -3957,6 +5179,7 @@
 
       if (priToken) {
         fetchPriLedgerRealtime(pendingSessionId);
+        fetchCantiereMedia();
         startPriPolling();
       } else if (hasCookieSessionHint()) {
         bootstrapCookieSession(true);
@@ -3966,6 +5189,8 @@
       applyRoleUI();
       renderCommessaData();
       loadProjectDetail(cfg.selectedProjectKey);
+      renderCantiereUpdatesSection();
+      renderSalPhotoGallery(cfg.selectedSalIdx);
       if (params.get('quota')) {
         var reqQuota = parseInt(params.get('quota'), 10);
         var matchChip = document.querySelector('#sim-quota-chips .chip-btn[data-sim-amt="' + reqQuota + '"]');
