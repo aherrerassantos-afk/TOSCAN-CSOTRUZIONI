@@ -8,7 +8,8 @@
     { "source": "/villa-claudia", "destination": "/#progetti", "permanent": true },
     { "source": "/villa-claudia.html", "destination": "/#progetti", "permanent": true },
     { "source": "/privacy", "destination": "/#privacy", "permanent": false },
-    { "source": "/privacy/", "destination": "/#privacy", "permanent": false }
+    { "source": "/privacy/", "destination": "/#privacy", "permanent": false },
+    { "source": "/privacy.html", "destination": "/#privacy", "permanent": false }
   ],
   "rewrites": [
     { "source": "/guida", "destination": "/guida.html" },
@@ -51,7 +52,7 @@
         { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; form-action 'self' https://wa.me mailto:; script-src 'self' 'unsafe-inline' https://palazzina-holding-blue-arroyo.vercel.app https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://palazzina-holding-blue-arroyo.vercel.app https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://palazzina-holding-blue-arroyo.vercel.app https://*.tile.openstreetmap.org https://*.supabase.co https://www.google-analytics.com https://www.googletagmanager.com; media-src 'self' blob:; connect-src 'self' https://aherreras.app.n8n.cloud https://aunnoivzjeiyiczsxzbp.supabase.co wss://aunnoivzjeiyiczsxzbp.supabase.co https://palazzobluearroyo.it https://palazzina-holding-blue-arroyo.vercel.app https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com; worker-src 'self' blob:;"
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'self' https://palazzina-holding-blue-arroyo.vercel.app https://www.googletagmanager.com https://www.facebook.com; frame-ancestors 'none'; form-action 'self' https://wa.me mailto:; script-src 'self' 'unsafe-inline' https://palazzina-holding-blue-arroyo.vercel.app https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://palazzina-holding-blue-arroyo.vercel.app https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://palazzina-holding-blue-arroyo.vercel.app https://*.tile.openstreetmap.org https://aunnoivzjeiyiczsxzbp.supabase.co https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; media-src 'self' blob:; connect-src 'self' https://aunnoivzjeiyiczsxzbp.supabase.co wss://aunnoivzjeiyiczsxzbp.supabase.co https://palazzobluearroyo.it https://palazzina-holding-blue-arroyo.vercel.app https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net; worker-src 'self' blob:;"
         }
       ]
     },

@@ -8,7 +8,8 @@
     "brand:check": "node scripts/brand-check.js",
     "check:mobile": "node scripts/check-mobile.js",
     "test:pri": "node --test tests/pri-stripe-realtime.test.mjs tests/pri-auth.test.mjs tests/cantiere-media.test.mjs tests/pri-boxes.test.mjs",
-    "test": "npm run brand:check && npm run test:pri && npm run check:mobile"
+    "test:lead": "node --test tests/lead-tracking.test.mjs",
+    "test": "npm run brand:check && npm run test:pri && npm run test:lead && npm run check:mobile"
   },
   "devDependencies": {
     "axe-core": "^4.10.2",

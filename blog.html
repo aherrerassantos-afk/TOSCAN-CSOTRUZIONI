@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://palazzina-holding-blue-arroyo.vercel.app/shared/v1/ui/tracking-consent.js" data-ga4="G-2E3RWHFRHL" data-privacy-url="/privacy.html" data-brand="Toscan Costruzioni" defer></script>
 
   <script type="application/ld+json">
   {
@@ -787,7 +788,7 @@
         btn.addEventListener('click', function() {
           var title = btn.getAttribute('data-share-article');
           var msg = 'Guida tecnica Toscan Costruzioni ("' + title + '"): https://toscancostruzioni.it/blog — Possiamo partire dalla Masterclass di Cantiere prima di impegnare il cantiere.';
-          window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+          window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
         });
       });
 
@@ -826,25 +827,40 @@
       updateGeneratedArticle();
 
       document.getElementById('btn-gen-copy').addEventListener('click', function() {
-        navigator.clipboard.writeText(outBox.textContent);
-        this.textContent = 'Articolo copiato negli appunti';
+        var btn = this;
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          btn.textContent = 'Copia automatica non supportata dal browser';
+          return;
+        }
+        navigator.clipboard.writeText(outBox.textContent).then(function() {
+          btn.textContent = 'Articolo copiato negli appunti';
+        }).catch(function() {
+          btn.textContent = 'Copia non consentita dal browser';
+        });
       });
 
       document.getElementById('btn-gen-wa').addEventListener('click', function() {
-        window.open('https://wa.me/393510380392?text=' + encodeURIComponent(outBox.textContent + '\n\nVorrei partire dalla Masterclass di Cantiere: https://toscancostruzioni.it/blog#prenota-step-a'), '_blank');
+        window.open('https://wa.me/393510380392?text=' + encodeURIComponent(outBox.textContent + '\n\nVorrei partire dalla Masterclass di Cantiere: https://toscancostruzioni.it/blog#prenota-step-a'), '_blank', 'noopener,noreferrer');
       });
 
-      /* 5. Invio Richiesta Step A + Slot Orario + Voucher 150€ al CRM n8n */
+      /* 5. Invio Richiesta Step A + Slot Orario + Voucher 150€ al CRM Holding */
       var btnCopyVoucher = document.getElementById('btn-copy-voucher-iban');
       if (btnCopyVoucher) {
         btnCopyVoucher.addEventListener('click', function() {
           var vName = document.getElementById('b-name').value.trim() || 'Committente';
           var vCity = document.getElementById('b-city').value.trim() || 'Toscana';
           var voucherText = 'Beneficiario: Toscan Costruzioni (Blue Arroyo Group) — Causale Voucher (100% scalabile dai lavori): "' + chosenStep + ' - ' + vName + ' (' + vCity + ')" — Importo: 150,00 € — Invio contabile/link carta immediato via WhatsApp al +39 351 038 0392';
-          navigator.clipboard.writeText(voucherText);
           var fb = document.getElementById('step-a-feedback');
           fb.style.display = 'block';
-          fb.textContent = 'Confermato: Causale ed estremi Voucher 150 € (100% scalati dal cantiere) copiati negli appunti.';
+          if (!navigator.clipboard || !navigator.clipboard.writeText) {
+            fb.textContent = voucherText;
+            return;
+          }
+          navigator.clipboard.writeText(voucherText).then(function() {
+            fb.textContent = 'Confermato: Causale ed estremi Voucher 150 € (100% scalati dal cantiere) copiati negli appunti.';
+          }).catch(function() {
+            fb.textContent = 'Copia automatica non disponibile — Causale: ' + voucherText;
+          });
         });
       }
 
@@ -852,8 +868,20 @@
         var name = document.getElementById('b-name').value.trim();
         var phone = document.getElementById('b-phone').value.trim();
         var city = document.getElementById('b-city').value.trim() || 'Firenze / Toscana';
-        if (!name) { document.getElementById('b-name').focus(); return; }
-        if (!phone) { document.getElementById('b-phone').focus(); return; }
+        var fb = document.getElementById('step-a-feedback');
+        var phoneDigits = phone.replace(/\D/g, '');
+        if (name.length < 2) {
+          document.getElementById('b-name').focus();
+          fb.style.display = 'block';
+          fb.textContent = 'Inserisci nome e cognome (minimo 2 caratteri).';
+          return;
+        }
+        if (phone.length > 40 || phoneDigits.length < 6 || phoneDigits.length > 20) {
+          document.getElementById('b-phone').focus();
+          fb.style.display = 'block';
+          fb.textContent = 'Inserisci un numero di telefono o WhatsApp valido (6–20 cifre).';
+          return;
+        }
 
         try {
           var existing = JSON.parse(localStorage.getItem('tc_active_commessa_v1') || '{}') || {};
@@ -863,25 +891,47 @@
           localStorage.setItem('tc_active_commessa_v1', JSON.stringify(existing));
         } catch (e) {}
 
-        fetch('https://aherreras.app.n8n.cloud/webhook/leads/toscan-costruzioni', {
+        var submitBtn = document.getElementById('btn-submit-step-a');
+        if (submitBtn) submitBtn.disabled = true;
+        fb.style.display = 'block';
+        fb.textContent = 'Registrazione richiesta in corso...';
+
+        fetch('/api/lead', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             source: 'blog_step_scaglionato_slot_150',
-            micro_servizio_scelto: chosenStep,
+            name: name,
+            phone: phone,
+            city: city,
+            project: chosenStep,
             fascia_oraria: chosenSlot,
-            nome: name,
-            telefono: phone,
-            zona: city,
-            note: '[Voucher Masterclass 150€ Scalabile] ' + chosenStep + ' | Slot: ' + chosenSlot
+            message: '[Voucher Masterclass 150€ Scalabile] ' + chosenStep + ' | Slot: ' + chosenSlot,
+            pageUrl: window.location.href
           })
-        }).catch(function(){});
+        }).then(function(res) {
+          return res.json().catch(function() { return null; }).then(function(data) {
+            if (!res.ok || !data || !data.ok) {
+              throw new Error((data && data.error) || ('HTTP ' + res.status));
+            }
+            if (window.BlueArroyoTracking && typeof window.BlueArroyoTracking.track === 'function') {
+              window.BlueArroyoTracking.track('generate_lead', {
+                source: 'blog_step_scaglionato_slot_150',
+                service: chosenStep,
+                city: city
+              });
+            }
+            fb.textContent = 'Slot "' + chosenSlot + '" registrato per "' + chosenStep + '" (Voucher 150 € scalabile dai lavori). Apertura conferma su WhatsApp.';
+          });
+        }).catch(function(err) {
+          fb.textContent = 'Invio diretto al CRM non disponibile (' + (err && err.message || 'rete') + '). Completa la prenotazione diretta su WhatsApp.';
+        }).finally(function() {
+          if (submitBtn) submitBtn.disabled = false;
+        });
 
-        var fb = document.getElementById('step-a-feedback');
-        fb.style.display = 'block';
-        fb.textContent = 'Slot "' + chosenSlot + '" bloccato per "' + chosenStep + '". Voucher da 150 € (100% scalabile dai lavori) attivato. Apertura conferma su WhatsApp.';
         var waMsg = 'Buongiorno Toscan Costruzioni, sono ' + name + ' (' + city + '). Confermo la prenotazione per "' + chosenStep + '" nella fascia "' + chosenSlot + '" (Voucher 150 € scalabile al 100% dai lavori). Inviatemi pure il link rapido di saldo / IBAN per bloccare l\'orario.';
-        window.open('https://wa.me/393510380392?text=' + encodeURIComponent(waMsg), '_blank');
+        window.open('https://wa.me/393510380392?text=' + encodeURIComponent(waMsg), '_blank', 'noopener,noreferrer');
       });
     })();
   </script>

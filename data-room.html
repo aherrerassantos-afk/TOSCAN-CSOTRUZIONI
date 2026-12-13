@@ -638,7 +638,7 @@
         studenti:     { rate: 1600, months: '5 – 8 mesi', label: 'Residenza studenti' }
       };
 
-      var cfg = { type: 'appartamenti', city: 'Firenze', sqm: 280, client: '' };
+      var cfg = { type: 'appartamenti', city: 'Firenze', sqm: 280, client: '', phone: '' };
       try {
         var saved = JSON.parse(localStorage.getItem('tc_active_commessa_v1') || 'null');
         if (saved && typeof saved === 'object') {
@@ -646,6 +646,7 @@
           if (saved.city) cfg.city = saved.city;
           if (saved.sqm) cfg.sqm = parseInt(saved.sqm, 10) || 280;
           if (saved.client) cfg.client = saved.client;
+          if (saved.phone) cfg.phone = saved.phone;
         }
       } catch (e) {}
 
@@ -679,24 +680,52 @@
       if (bLink) bLink.href = '/?citta=' + encodeURIComponent(cfg.city) + '&mq=' + encodeURIComponent(cfg.sqm) + (cfg.client ? '&cliente=' + encodeURIComponent(cfg.client) : '') + '#contatti';
 
       var fb = document.getElementById('dr-action-feedback');
+      function sendDataRoomLead(btnEl, sourceKey, msgText, successMsg) {
+        var phoneDigits = (cfg.phone || '').replace(/\D/g, '');
+        var hasValidPhone = cfg.phone && cfg.phone.length <= 40 && phoneDigits.length >= 6 && phoneDigits.length <= 20;
+        fb.style.display = 'block';
+        if (hasValidPhone) {
+          if (btnEl) btnEl.disabled = true;
+          fb.textContent = 'Registrazione richiesta in corso...';
+          fetch('/api/lead', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              source: sourceKey,
+              name: cfg.client || 'Committente da Data Room',
+              phone: cfg.phone,
+              city: cfg.city,
+              sqm: cfg.sqm,
+              project: info.label,
+              message: msgText,
+              pageUrl: window.location.href
+            })
+          }).then(function(res) {
+            return res.json().catch(function() { return null; }).then(function(data) {
+              if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || ('HTTP ' + res.status));
+              if (window.BlueArroyoTracking && typeof window.BlueArroyoTracking.track === 'function') {
+                window.BlueArroyoTracking.track('generate_lead', { source: sourceKey, city: cfg.city });
+              }
+              fb.textContent = successMsg;
+            });
+          }).catch(function(err) {
+            fb.textContent = 'Invio diretto al CRM non disponibile (' + (err && err.message || 'rete') + '). Procedi su WhatsApp.';
+          }).finally(function() {
+            if (btnEl) btnEl.disabled = false;
+          });
+        } else {
+          if (window.BlueArroyoTracking && typeof window.BlueArroyoTracking.track === 'function') {
+            window.BlueArroyoTracking.track('contact', { source: sourceKey, city: cfg.city });
+          }
+          fb.textContent = 'Richiesta preparata per WhatsApp (inserisci un recapito dalla Home o Preventivo per la registrazione automatica nel CRM).';
+        }
+      }
       var btnAccept = document.getElementById('btn-dr-accept-contract');
       if (btnAccept) {
         btnAccept.addEventListener('click', function() {
-          fetch('https://aherreras.app.n8n.cloud/webhook/leads/toscan-costruzioni', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              source: 'data_room_accettazione_contratto_1tap',
-              nome: cfg.client || 'Committente da Data Room',
-              citta: cfg.city,
-              mq: cfg.sqm,
-              tipologia: info.label,
-              importo_a_corpo: total
-            })
-          }).catch(function(){});
-          fb.style.display = 'block';
-          fb.textContent = 'Richiesta di stesura Contratto Definitivo registrata. Apertura conferma diretta su WhatsApp...';
           var msg = 'Buongiorno Toscan Costruzioni, confermo lo schema contrattuale a 5 SAL per l\'immobile di ' + cfg.city + ' (' + cfg.sqm + ' m² — ' + fmt(total) + ' a corpo' + (cfg.client ? ', rif. ' + cfg.client : '') + ') e richiedo la stesura esecutiva.';
+          sendDataRoomLead(btnAccept, 'data_room_accettazione_contratto_1tap', msg, 'Richiesta di stesura Contratto Definitivo registrata nel CRM.');
           window.open('https://wa.me/393510380392?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
         });
       }
@@ -704,20 +733,8 @@
       var btnActive = document.getElementById('btn-dr-active-client');
       if (btnActive) {
         btnActive.addEventListener('click', function() {
-          fetch('https://aherreras.app.n8n.cloud/webhook/leads/toscan-costruzioni', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              source: 'cliente_attivo_richiesta_sal_durc',
-              nome: cfg.client || 'Cliente Attivo',
-              citta: cfg.city,
-              mq: cfg.sqm,
-              importo_a_corpo: total
-            })
-          }).catch(function(){});
-          fb.style.display = 'block';
-          fb.textContent = 'Richiesta Verbale SAL e DURC inviata all\'Amministrazione.';
           var msg = 'Buongiorno Amministrazione Toscan Costruzioni, per il cantiere attivo di ' + cfg.city + (cfg.client ? ' (' + cfg.client + ')' : '') + ' richiedo l\'invio del verbale SAL aggiornato e del DURC in corso di validità.';
+          sendDataRoomLead(btnActive, 'cliente_attivo_richiesta_sal_durc', msg, 'Richiesta Verbale SAL e DURC inviata all\'Amministrazione via CRM.');
           window.open('https://wa.me/393510380392?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
         });
       }
@@ -782,13 +799,19 @@
             archiviato_at: timestamp
           };
 
+          var localSaved = false;
           try {
             localStorage.setItem('tc_contratto_feq_archiviato_v1', JSON.stringify(payload));
-          } catch (e) {}
+            localSaved = true;
+          } catch (err) {
+            console.warn('[data-room] localStorage unavailable:', err && err.message);
+          }
 
           if (feqFeedback) {
             feqFeedback.style.display = 'block';
-            feqFeedback.textContent = 'Contratto firmato digitalmente (' + mode + ') da ' + signer + ' e archiviato con successo nel Dossier Amministrazione (/amministrazione) · Rif. ' + dossierId + ' · Importo a corpo: ' + fmt(total) + ' + IVA.';
+            feqFeedback.textContent = localSaved
+              ? ('Bozza FEQ (' + mode + ') salvata localmente nel browser per ' + signer + ' · Rif. ' + dossierId + ' · Importo a corpo: ' + fmt(total) + ' + IVA. Per la protocollazione ufficiale procedi con "Approva Schema Contrattuale" o su WhatsApp.')
+              : 'Impossibile salvare la bozza locale nel browser (archiviazione disabilitata). Procedi con "Approva Schema Contrattuale" o WhatsApp.';
           }
         });
       }

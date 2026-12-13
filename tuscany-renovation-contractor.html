@@ -14,14 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JXTBCDYTEK"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-JXTBCDYTEK');
-  </script>
+  <script src="https://palazzina-holding-blue-arroyo.vercel.app/shared/v1/ui/tracking-consent.js" data-ga4="G-2E3RWHFRHL" data-privacy-url="/privacy.html" data-brand="Toscan Costruzioni" defer></script>
 
   <script type="application/ld+json">
   {
@@ -2324,10 +2317,11 @@
         var mq = document.getElementById('f-mq').value.trim();
         var tipo = document.getElementById('f-tipo').value;
         var obiettivo = document.getElementById('f-obiettivo').value;
-        var emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        var emailValid = email.length <= 160 && !email.includes('..') && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email);
+        var telDigits = tel.replace(/\D/g, '');
 
         if (nome.length < 2) { showFormError('Please enter your full name.', nomeEl); return; }
-        if (tel.replace(/\D/g, '').length < 6) { showFormError('Please enter a valid WhatsApp or phone number.', telEl); return; }
+        if (tel.length > 40 || telDigits.length < 6 || telDigits.length > 20) { showFormError('Please enter a valid WhatsApp or phone number (6-20 digits).', telEl); return; }
         if (!emailValid) { showFormError('Please enter a valid email address.', emailEl); return; }
         if (!privEl || !privEl.checked) { showFormError('Please accept the privacy notice to submit your request.', privEl); return; }
 
@@ -2347,28 +2341,44 @@
         var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
         var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 10000) : null;
 
-        fetch('https://aherreras.app.n8n.cloud/webhook/leads/toscan-costruzioni', {
+        fetch('/api/lead', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             source: 'tuscany-renovation-contractor-en',
-            nome: nome,
-            telefono: tel,
+            lang: 'en',
+            name: nome,
+            phone: tel,
             email: email,
-            citta: citta,
-            mq: mq,
-            tipo: tipo,
-            obiettivo: obiettivo
+            city: citta,
+            sqm: mq,
+            project: tipo,
+            goal: obiettivo,
+            pageUrl: window.location.href
           }),
           signal: ctrl ? ctrl.signal : undefined
         })
           .then(function(res) {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            fb.style.borderLeftColor = 'var(--olive)';
-            fb.textContent = 'Thank you, ' + nome + '. Your request has been received by our Florence engineering team. We will reply within 24 business hours.';
+            return res.json().catch(function() { return null; }).then(function(data) {
+              if (!res.ok || !data || !data.ok) {
+                throw new Error((data && data.error) || ('HTTP ' + res.status));
+              }
+              if (window.BlueArroyoTracking && typeof window.BlueArroyoTracking.track === 'function') {
+                window.BlueArroyoTracking.track('generate_lead', {
+                  source: 'tuscany-renovation-contractor-en',
+                  property_type: tipo,
+                  city: citta
+                });
+              }
+              fb.style.borderLeftColor = 'var(--olive)';
+              fb.textContent = 'Thank you, ' + nome + '. Your request has been received by our Florence engineering team. We will reply within 24 business hours.';
+              var leadFormEl = document.getElementById('lead-form');
+              if (leadFormEl) leadFormEl.reset();
+            });
           })
           .catch(function(err) {
-            console.warn('[lead-form-en] Webhook submission failed:', err && err.message);
+            console.warn('[lead-form-en] /api/lead submission failed:', err && err.message);
             fb.style.borderLeftColor = 'var(--terracotta)';
             var aMail = document.createElement('a');
             aMail.href = mailLinkHref;

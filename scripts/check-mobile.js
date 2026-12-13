@@ -394,8 +394,8 @@ async function runHomeInteractiveAudit(page, baseUrl, engineLabel, allErrors) {
     allErrors.push(`[${engineLabel} | index-interactive] Immagini non caricate: ${brokenImgs.join(', ')}`);
   }
 
-  // Accetta il banner cookie se apparso dopo lo scroll per verificare che si chiuda in sicurezza
-  const ckBtn = page.locator('#cookie.show [data-cookie]').first();
+  // Accetta/chiude il banner cookie/consenso unificato se visibile per verificare che si chiuda in sicurezza
+  const ckBtn = page.locator('#baTrackingBanner .ba-tc-btn--outline, #cookie.show [data-cookie]').first();
   if (await ckBtn.count() > 0 && await ckBtn.isVisible().catch(() => false)) {
     await ckBtn.click({ timeout: 2000 }).catch(() => {});
     await page.waitForTimeout(80);
@@ -409,7 +409,7 @@ async function runHomeInteractiveAudit(page, baseUrl, engineLabel, allErrors) {
   // Test apertura/chiusura modale preventivo su mobile/desktop
   try {
     await page.locator('.hero-ctas [data-open="quote"]').first().click({ timeout: 2500 });
-    await page.waitForTimeout(80);
+    await page.waitForTimeout(360);
     const modalErrs = await evaluateViewportState(page, 'quoteModal-aperto');
     for (const e of modalErrs) allErrors.push(`[${engineLabel} | index-modal | ${page.viewportSize().width}x${page.viewportSize().height}] ${e}`);
     await page.locator('#quoteModal [data-close]').first().click({ timeout: 2000 });
@@ -724,12 +724,19 @@ async function runMobileChecks() {
               for (const e of closedErrs) allErrors.push(`${tag} ${e}`);
             }
 
+            // Se è presente il banner consenso iniziale, chiudilo prima di aprire il drawer menu
+            const tcBannerBtn = page.locator('#baTrackingBanner .ba-tc-btn--outline').first();
+            if (await tcBannerBtn.count() > 0 && await tcBannerBtn.isVisible().catch(() => false)) {
+              await tcBannerBtn.click({ timeout: 1500 }).catch(() => {});
+              await page.waitForTimeout(40);
+            }
+
             if (route.hasMenu && vp.width <= 1024) {
               const btn = page.locator('#burger, .burger, #menu-toggle, .menu-toggle, #menuToggle, .site-header__menu-btn, .nav-toggle').first();
               if (await btn.isVisible()) {
                 try {
-                  await btn.click({ timeout: 1500 });
-                  await page.waitForTimeout(50);
+                  await btn.click({ timeout: 2500 });
+                  await page.waitForTimeout(100);
                   const openErrs = await evaluateViewportState(page, 'menu-aperto');
                   for (const e of openErrs) allErrors.push(`${tag} ${e}`);
 

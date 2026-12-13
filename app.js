@@ -9,11 +9,14 @@ const DB_KEY = 'toscan_bluearroyo_gc_v3';
 
 async function loadDB(forceReload = false) {
   if (!forceReload) {
-    const saved = localStorage.getItem(DB_KEY);
-    if (saved) return JSON.parse(saved);
+    try {
+      const saved = localStorage.getItem(DB_KEY);
+      if (saved) return JSON.parse(saved);
+    } catch (_) {}
   }
   try {
     const res = await fetch('database/db.json?t=' + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     saveDB(data);
     return data;
@@ -25,7 +28,11 @@ async function loadDB(forceReload = false) {
 }
 
 function saveDB(data) {
-  localStorage.setItem(DB_KEY, JSON.stringify(data));
+  try {
+    localStorage.setItem(DB_KEY, JSON.stringify(data));
+  } catch (err) {
+    console.warn('[saveDB] localStorage non disponibile:', err && err.message);
+  }
 }
 
 async function resetOfficialDB() {
@@ -517,33 +524,89 @@ function viewNote(title, note) {
   alert(`${title}\n\n${note || 'Nessuna nota.'}`);
 }
 
-function submitForm(e) {
+async function submitForm(e) {
   e.preventDefault();
-  const newId = 'LD' + String(DB.lead.length + 1).padStart(3, '0');
-  DB.lead.push({
-    id: newId,
-    nome_contatto: val('cfNome'),
-    email: val('cfEmail'),
-    telefono: val('cfTelefono'),
-    nazionalita: document.getElementById('cfInternational')?.checked ? 'Internazionale' : 'Italiana',
-    modello_interesse: val('cfModello') || 'Appalto a Corpo 5 SAL',
-    tipo_immobile: val('cfTipo'),
-    localita: val('cfLocalita'),
-    mq_stimati: 0,
-    budget_dichiarato: Number(val('cfBudget')) || 0,
-    stato: 'Nuovo Lead',
-    canale: 'Studio Fattibilità 48h',
-    data_richiesta: new Date().toISOString().slice(0, 10),
-    note: val('cfMessaggio') + (document.getElementById('cfInternational')?.checked ? ' [Committente Internazionale]' : '')
-  });
-  saveDB(DB);
-  renderLeadTable();
-  renderStats();
+  const nome = val('cfNome');
+  const email = val('cfEmail');
+  const telefono = val('cfTelefono');
+  const modello = val('cfModello') || 'Appalto a Corpo 5 SAL';
+  const tipo = val('cfTipo');
+  const localita = val('cfLocalita');
+  const budget = Number(val('cfBudget')) || 0;
+  const note = val('cfMessaggio') + (document.getElementById('cfInternational')?.checked ? ' [Committente Internazionale]' : '');
 
-  const cf = document.getElementById('contactForm');
-  const fs = document.getElementById('formSuccess');
-  if (cf) cf.style.display = 'none';
-  if (fs) fs.style.display = 'block';
+  const phoneDigits = telefono.replace(/\D/g, '');
+  const emailValid = !email || (email.length <= 160 && !email.includes('..') && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(email));
+  const phoneValid = !telefono || (telefono.length <= 40 && phoneDigits.length >= 6 && phoneDigits.length <= 20);
+  if (nome.length < 2 || !emailValid || !phoneValid || (!email && !telefono)) {
+    alert('Inserisci nome valido e almeno un recapito valido (email oppure telefono 6-20 cifre).');
+    return;
+  }
+
+  const submitBtn = document.querySelector('#contactForm button[type="submit"]');
+  if (submitBtn) submitBtn.disabled = true;
+
+  try {
+    const res = await fetch('/api/lead', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        source: 'app-js-form',
+        name: nome,
+        email: email,
+        phone: telefono,
+        project: tipo || modello,
+        city: localita,
+        goal: modello,
+        message: note || ('Richiesta ' + modello + ' · ' + (tipo || 'Immobile') + ' (' + (localita || 'Toscana') + ')'),
+        pageUrl: typeof window !== 'undefined' && window.location ? window.location.href : 'https://toscancostruzioni.it/'
+      })
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || !data || !data.ok) {
+      throw new Error((data && data.error) || ('HTTP ' + res.status));
+    }
+
+    if (typeof window !== 'undefined' && window.BlueArroyoTracking && typeof window.BlueArroyoTracking.track === 'function') {
+      window.BlueArroyoTracking.track('generate_lead', {
+        source: 'app-js-form',
+        property_type: tipo || modello,
+        city: localita
+      });
+    }
+
+    const newId = data.leadId || ('LD' + String((DB.lead || []).length + 1).padStart(3, '0'));
+    DB.lead = DB.lead || [];
+    DB.lead.push({
+      id: newId,
+      nome_contatto: nome,
+      email,
+      telefono,
+      nazionalita: document.getElementById('cfInternational')?.checked ? 'Internazionale' : 'Italiana',
+      modello_interesse: modello,
+      tipo_immobile: tipo,
+      localita,
+      mq_stimati: 0,
+      budget_dichiarato: budget,
+      stato: 'Nuovo Lead',
+      canale: 'Studio Fattibilità 48h',
+      data_richiesta: new Date().toISOString().slice(0, 10),
+      note
+    });
+    saveDB(DB);
+    renderLeadTable();
+    renderStats();
+
+    const cf = document.getElementById('contactForm');
+    const fs = document.getElementById('formSuccess');
+    if (cf) cf.style.display = 'none';
+    if (fs) fs.style.display = 'block';
+  } catch (err) {
+    alert('Invio non riuscito: ' + ((err && err.message) || 'riprova tra qualche istante.'));
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
+  }
 }
 
 function val(id) {

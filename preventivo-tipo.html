@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://palazzina-holding-blue-arroyo.vercel.app/shared/v1/ui/tracking-consent.js" data-ga4="G-2E3RWHFRHL" data-privacy-url="/privacy.html" data-brand="Toscan Costruzioni" defer></script>
 
   <script type="application/ld+json">
   {
@@ -758,34 +759,67 @@
             }));
           } catch (e) {}
 
-          fetch('https://aherreras.app.n8n.cloud/webhook/leads/toscan-costruzioni', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              source: 'accettazione_preventivo_1tap',
-              nome: client,
-              telefono: phone || 'Approvazione da link preventivo',
-              citta: city,
-              mq: sqm,
-              tipologia: state.label,
-              importo_accettato: total,
-              data_approvazione: nowStr
-            })
-          }).catch(function(){});
-
           var bookUrl = '/?citta=' + encodeURIComponent(city) + '&mq=' + encodeURIComponent(sqm) + (client ? '&cliente=' + encodeURIComponent(client) : '') + '#contatti';
           var fb = document.getElementById('accept-quote-feedback');
-          if (fb) {
+          var showQuoteFeedback = function(msgText) {
+            if (!fb) return;
             fb.style.display = 'block';
             var link = document.createElement('a');
             link.href = bookUrl;
             link.style.cssText = 'text-decoration:underline;margin-left:8px;color:var(--terracotta);';
             link.textContent = 'Completa o aggiorna i tuoi recapiti per il sopralluogo 48h';
-            fb.replaceChildren(document.createTextNode('Stima approvata e registrata. '), link);
+            fb.replaceChildren(document.createTextNode(msgText + ' '), link);
+          };
+
+          var phoneDigits = phone ? phone.replace(/\D/g, '') : '';
+          var hasValidPhone = Boolean(phone && phone.length <= 40 && phoneDigits.length >= 6 && phoneDigits.length <= 20);
+          if (hasValidPhone) {
+            btnAccept.disabled = true;
+            showQuoteFeedback('Registrazione approvazione in corso...');
+            fetch('/api/lead', {
+              method: 'POST',
+              credentials: 'same-origin',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                source: 'accettazione_preventivo_1tap',
+                name: client.length >= 2 ? client : 'Committente',
+                phone: phone,
+                city: city,
+                sqm: sqm,
+                project: state.label,
+                message: 'Approvazione preventiva 1-tap (' + fmt(total) + ' EUR a corpo, data ' + nowStr + ')',
+                pageUrl: window.location.href
+              })
+            }).then(function(res) {
+              return res.json().catch(function() { return null; }).then(function(data) {
+                if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || ('HTTP ' + res.status));
+                if (window.BlueArroyoTracking && typeof window.BlueArroyoTracking.track === 'function') {
+                  window.BlueArroyoTracking.track('generate_lead', {
+                    source: 'accettazione_preventivo_1tap',
+                    property_type: state.type,
+                    city: city
+                  });
+                }
+                showQuoteFeedback('Stima approvata e registrata nel CRM.');
+              });
+            }).catch(function(err) {
+              showQuoteFeedback('Stima approvata in locale (invio CRM non disponibile: ' + (err && err.message || 'rete') + ').');
+            }).finally(function() {
+              btnAccept.disabled = false;
+            });
+          } else {
+            if (window.BlueArroyoTracking && typeof window.BlueArroyoTracking.track === 'function') {
+              window.BlueArroyoTracking.track('contact', {
+                source: 'accettazione_preventivo_1tap',
+                property_type: state.type,
+                city: city
+              });
+            }
+            showQuoteFeedback('Stima approvata in locale e pronta su WhatsApp.');
           }
 
           var waMsg = 'Buongiorno Toscan Costruzioni, confermo l\'approvazione preliminare della stima per l\'immobile di ' + city + ' (' + sqm + ' m² — ' + fmt(total) + ' € a corpo, rif. ' + client + ') e richiedo il sopralluogo tecnico gratuito.';
-          window.open('https://wa.me/393510380392?text=' + encodeURIComponent(waMsg), '_blank');
+          window.open('https://wa.me/393510380392?text=' + encodeURIComponent(waMsg), '_blank', 'noopener,noreferrer');
         });
       }
 
@@ -798,27 +832,56 @@
           var phone = accPhone ? accPhone.value.trim() : '';
           var total = state.rate * sqm;
 
-          fetch('https://aherreras.app.n8n.cloud/webhook/leads/toscan-costruzioni', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              source: 'preventivo_scaglione_budget_1tap',
-              scaglione_scelto: stepLabel,
-              nome: client,
-              telefono: phone || 'Da pagina preventivo',
-              citta: city,
-              mq: sqm,
-              tipologia: state.label,
-              stima_totale_riferimento: total
-            })
-          }).catch(function(){});
-
           var fb = document.getElementById('accept-quote-feedback');
           fb.style.display = 'block';
-          fb.textContent = 'Scaglione registrato (' + stepLabel + ' — 100% scalato dall\'appalto). Apertura conferma su WhatsApp...';
+          var phoneDigits = phone ? phone.replace(/\D/g, '') : '';
+          if (phone && phone.length <= 40 && phoneDigits.length >= 6 && phoneDigits.length <= 20) {
+            chip.disabled = true;
+            fb.textContent = 'Registrazione scaglione in corso...';
+            fetch('/api/lead', {
+              method: 'POST',
+              credentials: 'same-origin',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                source: 'preventivo_scaglione_budget_1tap',
+                name: client.length >= 2 ? client : 'Committente',
+                phone: phone,
+                city: city,
+                sqm: sqm,
+                project: stepLabel,
+                message: 'Scaglione budget scelto: ' + stepLabel + ' | Tipologia: ' + state.label + ' | Stima riferimento: ' + fmt(total) + ' EUR',
+                pageUrl: window.location.href
+              })
+            }).then(function(res) {
+              return res.json().catch(function() { return null; }).then(function(data) {
+                if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || ('HTTP ' + res.status));
+                if (window.BlueArroyoTracking && typeof window.BlueArroyoTracking.track === 'function') {
+                  window.BlueArroyoTracking.track('generate_lead', {
+                    source: 'preventivo_scaglione_budget_1tap',
+                    step: stepLabel,
+                    city: city
+                  });
+                }
+                fb.textContent = 'Scaglione registrato nel CRM (' + stepLabel + ' — 100% scalato dall\'appalto). Apertura conferma su WhatsApp...';
+              });
+            }).catch(function(err) {
+              fb.textContent = 'Scaglione pronto su WhatsApp (CRM non disponibile: ' + (err && err.message || 'rete') + ').';
+            }).finally(function() {
+              chip.disabled = false;
+            });
+          } else {
+            if (window.BlueArroyoTracking && typeof window.BlueArroyoTracking.track === 'function') {
+              window.BlueArroyoTracking.track('contact', {
+                source: 'preventivo_scaglione_budget_1tap',
+                step: stepLabel,
+                city: city
+              });
+            }
+            fb.textContent = 'Scaglione selezionato (' + stepLabel + ' — 100% scalato dall\'appalto). Apertura conferma su WhatsApp...';
+          }
 
           var waMsg = 'Buongiorno Toscan Costruzioni, per l\'immobile di ' + city + ' (' + sqm + ' m², rif. ' + client + ') desidero partire con lo scaglione: ' + stepLabel + ' (importo interamente scalato dal successivo appalto a prezzo fisso).';
-          window.open('https://wa.me/393510380392?text=' + encodeURIComponent(waMsg), '_blank');
+          window.open('https://wa.me/393510380392?text=' + encodeURIComponent(waMsg), '_blank', 'noopener,noreferrer');
         });
       });
     })();

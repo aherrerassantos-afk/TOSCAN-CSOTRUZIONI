@@ -372,7 +372,7 @@
            ================================================================= -->
       <div class="role-panel is-active" id="role-sales">
         <h3>Home Vendite: Preventivo Intestato + Invio WhatsApp + CRM in <em>1 solo tap</em></h3>
-        <p style="font-size:0.88rem;margin-top:4px;">Scegli o ritocca i dati nella barra sopra e premi un solo bottone: invia il link personalizzato su WhatsApp e salva contemporaneamente il lead su n8n.</p>
+        <p style="font-size:0.88rem;margin-top:4px;">Scegli o ritocca i dati nella barra sopra e premi un solo bottone: invia il link personalizzato su WhatsApp e sincronizza il lead con il CRM Holding.</p>
 
         <div class="grid-2">
           <div class="card">
@@ -834,16 +834,19 @@
   <script>
     function copyTpl(id, btn) {
       var text = document.getElementById(id).innerText;
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return;
       navigator.clipboard.writeText(text).then(function() {
         var orig = btn.textContent;
         btn.textContent = 'Copiato!';
         setTimeout(function() { btn.textContent = orig; }, 2000);
+      }).catch(function(err) {
+        console.warn('[copyTpl] Clipboard non disponibile:', err && err.message);
       });
     }
 
     (function() {
       var STORAGE_KEY = 'tc_active_commessa_v1';
-      var WEBHOOK_URL = 'https://aherreras.app.n8n.cloud/webhook/leads/toscan-costruzioni';
+      var LEAD_API_URL = '/api/lead';
 
       var rates = {
         appartamenti: { rate: 1550, months: '5–7 mesi', label: 'Appartamenti per affitti brevi' },
@@ -901,29 +904,59 @@
       function sendCrm(actionLabel, extraNote) {
         var info = rates[state.type] || rates.appartamenti;
         var total = state.sqm * info.rate;
+        var cleanPhone = (state.phone || '').trim();
+        if (cleanPhone.replace(/\D/g, '').length < 6) {
+          return Promise.resolve({ ok: false, skipped: true, error: 'Telefono cliente non inserito' });
+        }
         var payload = {
           source: 'console_ruoli_' + state.role,
+          name: state.client,
+          phone: cleanPhone,
+          city: state.city,
+          sqm: state.sqm,
+          project: info.label,
           azione: actionLabel,
-          nome: state.client,
-          telefono: state.phone || 'Da console interna',
-          citta: state.city,
-          mq: state.sqm,
-          tipologia: info.label,
-          importo_stimato: total,
           sal_attuale: state.sal,
-          note: extraNote || ''
+          message: '[Console Ruoli · ' + actionLabel + '] ' + info.label + ' · ' + state.city + ' (' + state.sqm + ' m², stima ' + fmtEur(total) + ') · SAL: ' + state.sal + (extraNote ? ' · ' + extraNote : ''),
+          pageUrl: window.location.href
         };
-        fetch(WEBHOOK_URL, {
+        return fetch(LEAD_API_URL, {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
-        }).catch(function(){});
+        }).then(function(res) {
+          return res.json().catch(function() { return null; }).then(function(data) {
+            var ok = Boolean(res.ok && data && data.ok);
+            if (ok && window.BlueArroyoTracking && typeof window.BlueArroyoTracking.track === 'function') {
+              window.BlueArroyoTracking.track('generate_lead', { source: payload.source, action: actionLabel });
+            }
+            return { ok: ok, error: (data && data.error) || ('HTTP ' + res.status) };
+          });
+        }).catch(function(err) {
+          return { ok: false, error: err && err.message || 'Network error' };
+        });
       }
 
       function openWhatsApp(text, useClientPhone) {
         var cleanPhone = useClientPhone ? (state.phone || '').replace(/[^0-9]/g, '') : '393510380392';
         var base = cleanPhone ? ('https://wa.me/' + cleanPhone) : 'https://wa.me/';
-        window.open(base + '?text=' + encodeURIComponent(text), '_blank');
+        window.open(base + '?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
+      }
+
+      function runCrmAction(btn, statusId, actionLabel, extraNote, okMsg) {
+        var statusEl = statusId ? document.getElementById(statusId) : null;
+        if (btn) btn.disabled = true;
+        return sendCrm(actionLabel, extraNote).then(function(res) {
+          if (statusEl) {
+            statusEl.textContent = res.ok
+              ? okMsg
+              : 'Aperto su WhatsApp (' + (res.error || 'CRM non sincronizzato') + ').';
+          }
+          return res;
+        }).finally(function() {
+          if (btn) btn.disabled = false;
+        });
       }
 
       function activateRole(slug) {
@@ -1100,6 +1133,7 @@
 
       /* AZIONE 1-TAP VENDITE: WHATSAPP + CRM INSIEME */
       document.getElementById('btn-sales-one-tap').addEventListener('click', function() {
+        var btnSales = this;
         saveAndRender();
         var info = rates[state.type] || rates.appartamenti;
         var total = state.sqm * info.rate;
@@ -1107,8 +1141,8 @@
                       '&city=' + encodeURIComponent(state.city) +
                       '&sqm=' + encodeURIComponent(state.sqm) +
                       '&cliente=' + encodeURIComponent(state.client);
-        sendCrm('preventivo_inviato_wa_1tap', fullUrl);
-        document.getElementById('sales-status').textContent = 'Confermato: Salvato nel CRM (n8n) e aperto su WhatsApp!';
+        document.getElementById('sales-status').textContent = 'Aperto su WhatsApp, sincronizzazione CRM in corso...';
+        runCrmAction(btnSales, 'sales-status', 'preventivo_inviato_wa_1tap', fullUrl, 'Confermato: Salvato nel CRM Holding e aperto su WhatsApp!');
         var msg = 'Buongiorno ' + state.client + ', come concordato ecco la stima analitica chiavi in mano preparata per il Suo immobile a ' +
                   state.city + ' (' + state.sqm + ' m² — importo a corpo ' + fmtEur(total) + ', durata ' + info.months + '): ' + fullUrl +
                   ' — Resto a disposizione per il sopralluogo tecnico gratuito. Giuliano · Toscan Costruzioni';
@@ -1117,8 +1151,14 @@
 
       document.getElementById('btn-sales-copy').addEventListener('click', function() {
         var fullUrl = 'https://toscancostruzioni.it' + document.getElementById('btn-sales-open').getAttribute('href');
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          document.getElementById('sales-status').textContent = 'Copia automatica non supportata: ' + fullUrl;
+          return;
+        }
         navigator.clipboard.writeText(fullUrl).then(function() {
           document.getElementById('sales-status').textContent = 'Confermato: Link cliente copiato negli appunti!';
+        }).catch(function() {
+          document.getElementById('sales-status').textContent = 'Impossibile copiare automaticamente: ' + fullUrl;
         });
       });
 
@@ -1162,7 +1202,7 @@
               break;
             }
           }
-          sendCrm('outbound_partner_wa_sprint10', id);
+          runCrmAction(btn, 'sales-status', 'outbound_partner_wa_sprint10', id, 'Confermato: Template ' + id + ' registrato nel CRM Holding e aperto su WhatsApp!');
           openWhatsApp(text, true);
         });
       });
@@ -1172,16 +1212,14 @@
         var info = rates[state.type] || rates.appartamenti;
         var total = state.sqm * info.rate;
         var contractUrl = 'https://toscancostruzioni.it' + document.getElementById('dir-open-contract').getAttribute('href');
-        sendCrm('direzione_approva_contratto', contractUrl);
-        document.getElementById('dir-status').textContent = 'Confermato: Offerta approvata e Contratto sbloccato nel CRM!';
+        runCrmAction(this, 'dir-status', 'direzione_approva_contratto', contractUrl, 'Confermato: Offerta approvata e Contratto registrato nel CRM Holding!');
         openWhatsApp('APPROVAZIONE DIREZIONE — Commessa ' + state.client + ' (' + state.city + ', ' + state.sqm + ' m²): approvato prezzo fisso a corpo di ' + fmtEur(total) + '. Procedere con invio Contratto Tipo: ' + contractUrl, false);
       });
 
       document.getElementById('btn-dir-sal-ok').addEventListener('click', function() {
         var info = rates[state.type] || rates.appartamenti;
         var total = state.sqm * info.rate;
-        sendCrm('direzione_autorizza_sal', state.sal);
-        document.getElementById('dir-status').textContent = 'Confermato: Autorizzazione SAL inviata ad Amministrazione!';
+        runCrmAction(this, 'dir-status', 'direzione_autorizza_sal', state.sal, 'Confermato: Autorizzazione SAL registrata nel CRM Holding!');
         openWhatsApp('NULLA OSTA DIREZIONE SAL — Commessa ' + state.client + ' (' + state.city + '): autorizzata emissione fattura per ' + state.sal + ' su contratto da ' + fmtEur(total) + '.', false);
       });
 
@@ -1193,8 +1231,7 @@
           var memberPortalUrl = 'https://toscancostruzioni.it/stato-cantiere?ruolo=membro&view=area-apertura&cliente=' + encodeURIComponent(state.client) + '&city=' + encodeURIComponent(state.city) + '&sqm=' + encodeURIComponent(state.sqm) + '#view-area-apertura';
           var mLink = document.getElementById('dir-open-member-portal');
           if (mLink) mLink.href = '/stato-cantiere?ruolo=membro&view=area-apertura&cliente=' + encodeURIComponent(state.client) + '&city=' + encodeURIComponent(state.city) + '&sqm=' + encodeURIComponent(state.sqm) + '#view-area-apertura';
-          sendCrm('direzione_abilita_portale_committente_5sal', memberPortalUrl);
-          document.getElementById('dir-status').textContent = 'Confermato: Committente abilitato al Portale 5 SAL e Lotto Pilota (Prezzo Chiuso 1.350–2.400 €/m²)!';
+          runCrmAction(btnDirMember, 'dir-status', 'direzione_abilita_portale_committente_5sal', memberPortalUrl, 'Confermato: Committente abilitato al Portale 5 SAL e registrato nel CRM Holding!');
           openWhatsApp('Buongiorno ' + state.client + ', la Direzione Tecnica di Toscan Costruzioni (Blue Arroyo Group) ha validato la Sua commessa e abilitato il Portale Committente 5 SAL (Prezzo Chiuso a corpo, Masterclass 150 € scalata al 100%, Deep Cleaning PBA 30 €/ora DOC): ' + memberPortalUrl, true);
         });
       }
@@ -1212,16 +1249,14 @@
 
       document.getElementById('btn-tech-wa').addEventListener('click', function() {
         var msg = document.getElementById('t-out-msg').textContent;
-        sendCrm('report_venerdi_cantiere', state.sal);
-        document.getElementById('tech-status').textContent = 'Confermato: Report del Venerdì registrato nel CRM e pronto su WhatsApp!';
+        runCrmAction(this, 'tech-status', 'report_venerdi_cantiere', state.sal, 'Confermato: Report del Venerdì registrato nel CRM Holding e pronto su WhatsApp!');
         openWhatsApp(msg, true);
       });
 
       document.querySelectorAll('[data-tech-alert]').forEach(function(btn) {
         btn.addEventListener('click', function() {
           var issue = btn.getAttribute('data-tech-alert');
-          sendCrm('segnalazione_cantiere_urgente', issue);
-          document.getElementById('tech-status').textContent = 'Confermato: Segnalazione inviata a Direzione e Amministrazione!';
+          runCrmAction(btn, 'tech-status', 'segnalazione_cantiere_urgente', issue, 'Confermato: Segnalazione registrata nel CRM Holding!');
           openWhatsApp('SEGNALAZIONE CANTIERE [' + state.client + ' · ' + state.city + ' — ' + state.sal + ']: ' + issue, false);
         });
       });
@@ -1241,8 +1276,7 @@
         var info = rates[state.type] || rates.appartamenti;
         var total = state.sqm * info.rate;
         var quotaSal = fmtEur(total * 0.25);
-        sendCrm('avviso_emissione_fattura_sal', state.sal);
-        document.getElementById('admin-status').textContent = 'Confermato: Avviso emissione SAL registrato e pronto per il cliente!';
+        runCrmAction(this, 'admin-status', 'avviso_emissione_fattura_sal', state.sal, 'Confermato: Avviso emissione SAL registrato nel CRM Holding e pronto per il cliente!');
         openWhatsApp(
           'Gentile ' + state.client + ', in seguito alla certificazione del traguardo "' + state.sal + '" per il cantiere di ' + state.city + ', Le confermiamo la regolarità del DURC aggiornato e l\'emissione della relativa rata contrattuale (' + quotaSal + ' oltre IVA di legge). — Amministrazione Toscan Costruzioni · Blue Arroyo Group',
           true
@@ -1270,8 +1304,7 @@
 
       document.getElementById('btn-hosp-wa').addEventListener('click', function() {
         var msg = document.getElementById('h-welcome-msg').textContent;
-        sendCrm('avvio_gestione_ospiti_blue_arroyo', '100% Collaudato');
-        document.getElementById('hosp-status').textContent = 'Confermato: Passaggio Cantiere Ospiti registrato e inviato!';
+        runCrmAction(this, 'hosp-status', 'avvio_gestione_ospiti_blue_arroyo', '100% Collaudato', 'Confermato: Passaggio Cantiere Ospiti registrato nel CRM Holding!');
         openWhatsApp(msg, true);
       });
 
@@ -1279,8 +1312,7 @@
         btn.addEventListener('click', function() {
           var t = btn.getAttribute('data-hosp-ticket');
           var ep = btn.getAttribute('data-hosp-endpoint') || 'subentroToscanCollaudoOneTap';
-          sendCrm('endpoint_interprogetto_' + ep, t);
-          document.getElementById('hosp-status').textContent = 'Confermato: Payload inviato all\'endpoint ' + ep + ' e pronto su WhatsApp!';
+          runCrmAction(btn, 'hosp-status', 'endpoint_interprogetto_' + ep, t, 'Confermato: Richiesta ' + ep + ' registrata nel CRM Holding!');
           openWhatsApp('SINERGIA GRUPPO [' + ep + ' · ' + state.client + ' · ' + state.city + ']: ' + t, false);
         });
       });
@@ -1288,27 +1320,17 @@
       var btnDec16All = document.getElementById('btn-dec16-test-all');
       if (btnDec16All) {
         btnDec16All.addEventListener('click', function() {
-          var info = rates[state.type] || rates.appartamenti;
           var oreCleaning = Math.max(24, Math.round(state.sqm * 0.35));
-          var payloadDec16 = {
-            decisione: 'DEC-16',
-            evento: 'subentroToscanCollaudoOneTap',
-            committente: state.client,
-            citta: state.city,
-            mq: state.sqm,
-            tipologia: info.label,
-            endpoints_collaudati: [
-              { piano: 4, target: 'Itassitance', endpoint: 'subentroToscanCollaudoOneTap', task_itass: '#91, #92', stato: 'OK_VERIFICATO', cin_alloggiati_domotica: true },
-              { piano: 2, target: 'PBA', endpoint: 'deepCleaningToscanPba30EurDoc', listino: '30 EUR/ora tutto incluso pago per risultato finale DOC', sede_legale: 'BLUEARROYO S.R.L. – Sede legale: Via Matteo Palmieri 20/R, 50122 Firenze (FI)', p_iva: '07480210488', rea: 'FI-706161', sdi: 'M5UXCR1', ore_stimate: oreCleaning, importo_doc_eur: oreCleaning * 30, foto_sha256_1500: true, stato: 'OK_VERIFICATO' },
-              { piano: 3, target: 'SmartsBookings', endpoint: 'smartsBookingsFeedIcalCashback48h', payout_proprietario_pct: 85, cashback_ospite_pct: 15, stato: 'OK_VERIFICATO' }
-            ]
-          };
-          fetch(WEBHOOK_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payloadDec16)
-          }).catch(function(){});
-          document.getElementById('hosp-status').textContent = 'Collaudo DEC-16 completato: 3 endpoint (subentroToscanCollaudoOneTap + PBA 30 €/h DOC + SmartsBookings 85%) sincronizzati!';
+          var summary = 'DEC-16 Collaudo 3 endpoint (Itassitance + PBA ' + oreCleaning + 'h DOC 30 EUR/h + SmartsBookings 85%)';
+          btnDec16All.disabled = true;
+          document.getElementById('hosp-status').textContent = 'Invio collaudo DEC-16 al CRM Holding...';
+          sendCrm('dec16_subentro_collaudo_3_endpoint', summary).then(function(res) {
+            document.getElementById('hosp-status').textContent = res.ok
+              ? 'Collaudo DEC-16 completato e registrato nel CRM Holding (subentroToscanCollaudoOneTap + PBA 30 €/h DOC + SmartsBookings 85%)!'
+              : 'Collaudo DEC-16 non inviato al server (' + (res.error || 'inserisci telefono cliente valido') + ').';
+          }).finally(function() {
+            btnDec16All.disabled = false;
+          });
         });
       }
 
@@ -1362,8 +1384,7 @@
         btnHospUpWa.addEventListener('click', function() {
           var extraNet85 = Math.round(upState.adr * 215 * 0.85);
           var mcUrl = 'https://toscancostruzioni.it/blog?mc=1D&cliente=' + encodeURIComponent(state.client) + '&city=' + encodeURIComponent(state.city) + '#prenota-step-a';
-          sendCrm('sinergia_gruppo_riqualificazione_invernale', upState.pkg + ' (' + fmtEur(upState.cost) + ')');
-          document.getElementById('hosp-upgrade-status').textContent = 'Confermato: Proposta Riqualificazione Invernale registrata nel CRM e pronta su WhatsApp!';
+          runCrmAction(btnHospUpWa, 'hosp-upgrade-status', 'sinergia_gruppo_riqualificazione_invernale', upState.pkg + ' (' + fmtEur(upState.cost) + ')', 'Confermato: Proposta Riqualificazione Invernale registrata nel CRM Holding!');
           var msg = 'Gentile ' + state.client + ', dai dati di gestione del nostro Gruppo Blue Arroyo (itassistance & SmartsBookings) sul Suo immobile di ' + state.city + ', abbiamo verificato che con l\'intervento "' + upState.pkg + '" (Prezzo Chiuso Toscan ' + fmtEur(upState.cost) + ', durata ' + upState.weeks + ' in finestra invernale con penale ritardo) la tariffa giornaliera sale di circa +' + upState.adr + ' €/notte (+' + fmtEur(extraNet85) + '/anno netti con Payout 85%). Può bloccare qui lo slot con il nostro Architetto Ricettivo: ' + mcUrl;
           openWhatsApp(msg, true);
         });
@@ -1530,8 +1551,7 @@
             saveAndRender();
             var step2Url = 'https://toscancostruzioni.it/blog?mc=S2&cliente=' + encodeURIComponent(inv.name) + '&city=' + encodeURIComponent(inv.city) + '&sqm=' + encodeURIComponent(inv.sqm) + '#prenota-step-a';
             var msg = 'Gentile ' + inv.name + ', grazie per la Masterclass di Cantiere di oggi con il nostro Direttore Tecnico sull\'immobile di ' + inv.city + ' (' + inv.sqm + ' m²).\n\nCome da regola Toscan Costruzioni, i 150 € della Masterclass sono integralmente detratti dallo Step 2 (Sopralluogo Geometra in Sito + Business Plan Bancabile: da 950 € a 800 € netti, anch\'essi 100% scalati dall\'appalto).\n\nPuò confermare qui l\'avvio dello Step 2: ' + step2Url;
-            sendCrm('esito_masterclass_upsell_step2_sconto150', step2Url);
-            document.getElementById('crm-cold-status').textContent = 'Confermato: ' + inv.name + ' promosso allo Step 2 con detrazione automatica di 150 € e proposta inviata su WhatsApp!';
+            runCrmAction(btn, 'crm-cold-status', 'esito_masterclass_upsell_step2_sconto150', step2Url, 'Confermato: ' + inv.name + ' promosso allo Step 2 e registrato nel CRM Holding!');
             openWhatsApp(msg, true);
           });
         });
@@ -1552,8 +1572,7 @@
               '&city=' + encodeURIComponent(inv.city.split('·')[0].trim()) +
               '&sqm=' + encodeURIComponent(inv.sqm) + '#area-apertura';
             var msg = 'Gentile ' + inv.name + ', la Sua commessa è stata abilitata dalla Direzione Tecnica di Toscan Costruzioni. Da questo link riservato può accedere al Portale Committente 5 SAL (Prezzo Chiuso 1.350–2.400 €/m², Masterclass 150 € scalata e Lotti Pilota): ' + memberPortalUrl;
-            sendCrm('abilitazione_portale_committente_5sal', memberPortalUrl);
-            document.getElementById('crm-cold-status').textContent = 'Confermato: ' + inv.name + ' abilitato al Portale Committente 5 SAL e link inviato su WhatsApp!';
+            runCrmAction(btn, 'crm-cold-status', 'abilitazione_portale_committente_5sal', memberPortalUrl, 'Confermato: ' + inv.name + ' abilitato al Portale 5 SAL e registrato nel CRM Holding!');
             openWhatsApp(msg, true);
           });
         });
@@ -1600,8 +1619,7 @@
               'Qui trova il link già pre-compilato per bloccare il Suo slot e il Voucher 100% scalabile: ' + prefillBlogUrl + '\n' +
               'Ci sentiamo 10 minuti in settimana? Giuliano · Toscan Costruzioni (+39 351 038 0392)';
 
-            sendCrm('cold_calling_step_' + inv.step + '_blog_wa', sm.badge + ' | ' + sm.blogUrl);
-            document.getElementById('crm-cold-status').textContent = 'Confermato: Offerta Scaglionata (' + sm.badge + ') + Articolo Blog inviati su WhatsApp e salvati nel CRM!';
+            runCrmAction(btn, 'crm-cold-status', 'cold_calling_step_' + inv.step + '_blog_wa', sm.badge + ' | ' + sm.blogUrl, 'Confermato: Offerta Scaglionata (' + sm.badge + ') registrata nel CRM Holding!');
             openWhatsApp(msg, true);
           });
         });
@@ -1636,8 +1654,7 @@
         btnBcastWa.addEventListener('click', function() {
           var bcastUrl = 'https://toscancostruzioni.it/blog?cliente=' + encodeURIComponent(state.client) + '&city=' + encodeURIComponent(state.city) + '&sqm=' + encodeURIComponent(state.sqm) + '#prenota-step-a';
           var msg = 'Buongiorno ' + state.client + ',\noggi nella nostra rubrica "' + bcastDay + '" abbiamo pubblicato l\'analisi pratica per chi opera a ' + state.city + ':\n\n"' + bcastTopic + '"\n\nCosa faremmo noi se l\'immobile fosse nostro: partiremmo dalla Masterclass di Cantiere (150 € interamente scalati dai lavori) con il Direttore di settore. Qui trova l\'articolo completo e lo slot riservato: ' + bcastUrl;
-          sendCrm('broadcast_blog_' + bcastDay, bcastTopic);
-          document.getElementById('crm-cold-status').textContent = 'Confermato: Broadcast "' + bcastDay + '" inviato a ' + state.client + ' su WhatsApp e registrato nel CRM!';
+          runCrmAction(btnBcastWa, 'crm-cold-status', 'broadcast_blog_' + bcastDay, bcastTopic, 'Confermato: Broadcast "' + bcastDay + '" registrato nel CRM Holding!');
           openWhatsApp(msg, true);
         });
       }
@@ -1671,11 +1688,15 @@
           sSqm.value = nSqm;
           sPhone.value = nPhone;
           saveAndRender();
-          sendCrm('nuovo_investitore_tabella_cold_calling', 'Step ' + activeStepCode + ' | ' + nIssue);
+          sendCrm('nuovo_investitore_tabella_cold_calling', 'Step ' + activeStepCode + ' | ' + nIssue).then(function(res) {
+            document.getElementById('crm-cold-status').textContent = res.ok
+              ? 'Confermato: Nuovo investitore aggiunto alla Prima Tabella CRM e sincronizzato con il CRM Holding!'
+              : 'Nuovo investitore salvato in tabella locale (' + (res.error || 'inserisci telefono per sync CRM') + ').';
+          });
 
           document.getElementById('crm-new-name').value = '';
           document.getElementById('crm-new-issue').value = '';
-          document.getElementById('crm-cold-status').textContent = 'Confermato: Nuovo investitore aggiunto alla Prima Tabella CRM e sincronizzato con n8n!';
+          document.getElementById('crm-cold-status').textContent = 'Nuovo investitore aggiunto alla Prima Tabella CRM...';
         });
       }
 
@@ -1772,21 +1793,31 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           })
-          .then(function(res) { return res.json().catch(function() { return { ok: res.ok }; }); })
-          .then(function() {
-            var msg = 'Inviato a /api/amministrazione/company-input (azienda_id: toscan · ' + payload.tipo_report + ') per Gabriela, Biviana e Julian!';
-            if (statusEl) statusEl.textContent = msg;
-            if (techStatusEl && reportType === 'verbale_sal_ore_cantiere') techStatusEl.textContent = msg;
+          .then(function(res) {
+            return res.json().catch(function() { return null; }).then(function(data) {
+              if (!res.ok || !data || data.ok === false) {
+                throw new Error((data && data.error) || ('HTTP ' + res.status));
+              }
+              var msg = 'Inviato a /api/amministrazione/company-input (azienda_id: toscan · ' + payload.tipo_report + ') per Gabriela, Biviana e Julian!';
+              if (statusEl) statusEl.textContent = msg;
+              if (techStatusEl && reportType === 'verbale_sal_ore_cantiere') techStatusEl.textContent = msg;
+            });
           })
-          .catch(function() {
-            try { localStorage.setItem('tc_company_input_last_v1', JSON.stringify(payload)); } catch (e) {}
-            var msg = 'Payload registrato in coda locale per /api/amministrazione/company-input (azienda_id: toscan · ' + payload.tipo_report + ').';
+          .catch(function(err) {
+            var localSaved = false;
+            try { localStorage.setItem('tc_company_input_last_v1', JSON.stringify(payload)); localSaved = true; } catch (e) { console.warn('[company-input] localStorage error:', e && e.message); }
+            var msg = localSaved
+              ? ('Invio server non riuscito (' + (err && err.message || 'rete') + '): salvato solo in bozza locale nel browser.')
+              : ('Invio server non riuscito e archiviazione locale non disponibile.');
             if (statusEl) statusEl.textContent = msg;
             if (techStatusEl && reportType === 'verbale_sal_ore_cantiere') techStatusEl.textContent = msg;
           });
         } else {
-          try { localStorage.setItem('tc_company_input_last_v1', JSON.stringify(payload)); } catch (e) {}
-          var msgProd = 'Pacchetto ' + payload.tipo_report + ' (azienda_id: toscan) archiviato per la sessione /amministrazione (Gabriela, Biviana e Julian).';
+          var localDraftOk = false;
+          try { localStorage.setItem('tc_company_input_last_v1', JSON.stringify(payload)); localDraftOk = true; } catch (e) { console.warn('[company-input] localStorage error:', e && e.message); }
+          var msgProd = localDraftOk
+            ? ('Bozza ' + payload.tipo_report + ' (azienda_id: toscan) salvata solo localmente nel browser (endpoint server /amministrazione non configurato).')
+            : 'Archiviazione locale nel browser non disponibile per questa bozza.';
           if (statusEl) statusEl.textContent = msgProd;
           if (techStatusEl && reportType === 'verbale_sal_ore_cantiere') techStatusEl.textContent = msgProd;
         }

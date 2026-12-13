@@ -7,6 +7,7 @@
 <meta name="description" content="Toscan Costruzioni, general contractor a Firenze e in Toscana: ristrutturazione e conversione chiavi in mano di hotel, agriturismi, casali e appartamenti per affitti brevi. Prezzo Chiuso Toscan 1.350–2.400 €/m², consegna in 5–12 mesi con penali, pagamento in 5 SAL.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#1F1B17">
+<meta name="facebook-domain-verification" content="8w017hnxzz55vpaownnggsiyf9v9ox" />
 <link rel="canonical" href="https://toscancostruzioni.it/">
 <link rel="alternate" hreflang="it" href="https://toscancostruzioni.it/">
 <link rel="alternate" hreflang="en" href="https://toscancostruzioni.it/tuscany-renovation-contractor.html">
@@ -15,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://palazzina-holding-blue-arroyo.vercel.app/shared/v1/ui/tracking-consent.js" data-ga4="G-2E3RWHFRHL" data-privacy-url="/privacy.html" data-brand="Toscan Costruzioni" defer></script>
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('tc-pl')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-preload')}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -628,7 +630,7 @@ footer { background: var(--ink); color: rgba(246,241,233,.68); padding: 88px 0 c
 .legal a, .legal button { display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
 
 /* ==========================================================================
-   POPUP: dialog nativi (@starting-style), drawer cookie, toast stile Sonner
+   POPUP: dialog nativi (@starting-style), toast stile Sonner
    ========================================================================== */
 dialog.modal { width: min(940px, 100% - 24px); max-width: none; max-height: min(90dvh, 880px); padding: 0; border: 0; border-radius: var(--radius); background: var(--stone); color: var(--ink); overflow: hidden; box-shadow: 0 40px 100px -30px rgba(0,0,0,.55);
   opacity: 0; transform: translateY(16px) scale(.97); transition: opacity 260ms var(--ease-out), transform 320ms var(--ease-out), overlay 320ms allow-discrete, display 320ms allow-discrete; }
@@ -689,16 +691,6 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
 .clauses i { font: italic 400 1.4rem/1 var(--serif); color: var(--terracotta-strong); grid-row: span 2; }
 .clauses b { font: 500 1.2rem/1.2 var(--serif); }
 .clauses span { font-size: .9375rem; color: var(--muted); }
-
-.cookie { position: fixed; left: var(--pad-l); right: var(--pad-r); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 180; max-width: 440px; padding: 22px; border-radius: var(--radius);
-  background: var(--ink); color: var(--on-dark); border: 1px solid var(--line-dark); box-shadow: 0 24px 60px -20px rgba(0,0,0,.5);
-  transform: translateY(calc(100% + 40px)); visibility: hidden; transition: transform 500ms var(--ease-drawer), visibility 0s linear 500ms; }
-.cookie.show { transform: none; visibility: visible; transition: transform 500ms var(--ease-drawer); }
-.cookie h4 { font-size: 1.4rem; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
-.cookie h4 svg { width: 22px; color: var(--terracotta-on-dark); }
-.cookie p { margin: 0 0 16px; font-size: .9375rem; color: var(--on-dark-muted); }
-.cookie .row { display: flex; gap: 8px; flex-wrap: wrap; }
-.cookie .btn { flex: 1 1 140px; }
 
 .toaster { position: fixed; right: var(--pad-r); bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 260; width: min(380px, calc(100% - var(--pad-l) - var(--pad-r))); pointer-events: none; }
 .toast { position: absolute; right: 0; bottom: 0; width: 100%; pointer-events: auto; touch-action: none; user-select: none; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; padding: 16px 18px; border-radius: var(--radius); background: var(--ink); color: var(--on-dark); border: 1px solid rgba(212,122,91,.4); box-shadow: 0 18px 40px -14px rgba(0,0,0,.45);
@@ -821,8 +813,6 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
   .brand-t b { font-size: clamp(.95rem, 3.9vw, 1.08rem); }
   .mats { grid-template-columns: minmax(0, 1fr); }
   .mat { aspect-ratio: 4 / 3; }
-  .cookie { padding: 14px 16px; }
-  .cookie p { margin-bottom: 10px; font-size: .875rem; }
   .mbar .btn { font-size: .9375rem; padding: 6px 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1423,7 +1413,7 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
         <button type="button" class="link-arrow" id="fWa" style="justify-self:start"><svg aria-hidden="true" style="width:20px" viewBox="0 0 24 24"><use href="#wa"/></svg><span data-i18n="fwa">Preferisci WhatsApp? Invia gli stessi dati</span></button>
       </div>
       <div class="reassure"><span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ok"/></svg><span data-i18n="r1">Risposta entro 24h</span></span><span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ok"/></svg><span data-i18n="r2">Sopralluogo gratuito</span></span><span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#ok"/></svg><span data-i18n="r3">Nessun impegno</span></span></div>
-      <p class="note" style="margin:0" data-i18n="form_note">Il modulo prepara un'email per toscancostruzioni@bluearroyo.it nella tua app di posta: la richiesta parte quando premi Invia.</p>
+      <p class="note" style="margin:0" data-i18n="form_note">Il modulo invia la richiesta direttamente al nostro team tecnico di Firenze (toscancostruzioni@bluearroyo.it): ti rispondiamo entro 24 ore.</p>
     </form>
   </div>
 </section>
@@ -1590,16 +1580,10 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
   <div class="modal-inner"><div class="m-body">
     <div class="eyebrow">GDPR · Reg. UE 2016/679</div>
     <h3 id="pvTitle" data-i18n="pv_t">Informativa privacy in breve</h3>
-    <p style="margin:0;color:var(--muted)" data-i18n="pv_p">Titolare del trattamento è BLUEARROYO S.R.L., Via Matteo Palmieri 20/R, 50122 Firenze, P.IVA 07480210488, PEC bluearroyosrl@pec.it. I dati che ci invii via email o WhatsApp servono solo a rispondere alla tua richiesta di studio di fattibilità o Masterclass e non vengono ceduti a terzi. Puoi chiederne accesso, rettifica o cancellazione scrivendo a toscancostruzioni@bluearroyo.it. Questa pagina salva solo preferenze tecniche (lingua, avviso cookie) nel tuo browser.</p>
+    <p style="margin:0;color:var(--muted)" data-i18n="pv_p">Titolare del trattamento è BLUEARROYO S.R.L., Via Matteo Palmieri 20/R, 50122 Firenze, P.IVA 07480210488, PEC bluearroyosrl@pec.it. I dati che ci invii tramite modulo, email o WhatsApp servono a rispondere alla tua richiesta di studio di fattibilità o Masterclass e vengono gestiti nel CRM del gruppo senza cessione a terzi esterni. Puoi chiederne accesso, rettifica o cancellazione scrivendo a toscancostruzioni@bluearroyo.it. Le preferenze su cookie analitici e marketing sono sempre modificabili dal pulsante Cookie nel footer.</p>
     <div class="m-actions"><button type="button" class="btn btn-dark" data-close><span data-i18n="close">Chiudi</span></button></div>
   </div></div>
 </dialog>
-
-<div class="cookie" id="cookie" role="region" aria-label="Cookie">
-  <h4><svg aria-hidden="true" viewBox="0 0 64 70"><use href="#mono"/></svg>Cookie</h4>
-  <p data-i18n="ck_p">Usiamo solo archiviazione tecnica per ricordare lingua e preferenze. Nessun cookie di profilazione o pubblicità.</p>
-  <div class="row"><button type="button" class="btn btn-ghost-light" data-open="privacy"><span data-i18n="ck_more">Informativa</span></button><button type="button" class="btn btn-primary" data-cookie="ok"><span data-i18n="ck_ok">Ho capito</span></button></div>
-</div>
 
 <div class="mbar" id="mbar">
   <button type="button" class="btn btn-primary" data-open="quote"><span data-i18n="mb1">Studio gratuito</span></button>
@@ -1681,20 +1665,20 @@ var EN = {
   ct_eyebrow: 'Free study in 48 hours', ct_h: 'Tell us about your <em>property</em>', ct_lead: 'Two steps, one minute. Within 24 hours we call you back for the free inspection or your Masterclass.', ci1: 'Phone and WhatsApp', ci3: 'Registered office', copy: 'Copy',
   form_h: 'Free feasibility study', fs1: 'Step 1 of 2 · Property', fs2: 'Step 2 of 2 · Contact', ff1: 'What type of property?', fty1: 'Apartment', fty2: 'Farmhouse or agriturismo', fty3: 'Hotel', fty4: 'Change of use', ff2: 'Town in Tuscany *', err_city: 'Enter the town where the property is.', ff3: 'Approximate square metres *', err_sqm: 'Enter a number of at least 30 m².', ff4: 'What is your goal?', fg1: 'Turnkey renovation', fg2: 'Start with the €150 Masterclass', fg3: 'Assess a purchase', fnext: 'Continue: your details',
   ff5: 'First and last name *', err_name: 'Enter your first and last name.', ff6: 'Phone or WhatsApp *', err_phone: 'Enter a valid number.', ff7: 'Email (optional)', err_email: 'Check the email address.', ff8: 'Notes (optional)', fpriv: 'I have read the <a href="#privacy" data-open="privacy">privacy notice</a> and agree to be contacted. *', err_priv: 'Accept the privacy notice to continue.', back: 'Back', fwa: 'Prefer WhatsApp? Send the same details',
-  r1: 'Reply within 24h', r2: 'Free inspection', r3: 'No commitment', form_note: 'The form prepares an email to toscancostruzioni@bluearroyo.it in your mail app: the request is sent when you press Send.',
+  r1: 'Reply within 24h', r2: 'Free inspection', r3: 'No commitment', form_note: 'The form sends your request directly to our Florence technical team (toscancostruzioni@bluearroyo.it): we reply within 24 hours.',
   fin_eyebrow: 'Renaissance Efficiency', fin_h: 'Every stone tells a story.<br><em>Let\'s write the next one.</em>', fin_lead: 'Address, square metres, goal. We take care of the rest: design, permits, works, furniture and guests.',
   foot_p: 'Construction company and general contractor for hotels, agriturismi and short and mid-stay apartments in Tuscany. Toscan Fixed Price, 5-step progress payments and the Blue Arroyo Cycle.', fh1: 'Services', fl1: 'Hotels and boutique hotels', fl2: 'Farmhouses and agriturismi', fl3: 'Short and mid stays', fl4: 'Change of use', fl5: 'Building incentives guide 2026', fh2: 'Resources', fl7: 'Sample quote', fl8: 'Journal and guides', fl9: 'Partner programme', fh3: 'Contact',
   pm_cta: 'Request a study for a similar property', pm_close: 'Back to projects',
   q_e1: 'Step 1 of 3', q_t1: 'What property do you want to transform?', q_e2: 'Step 2 of 3', q_t2: 'Where is it and how big?', next: 'Continue', q_e3: 'Step 3 of 3', q_t3: 'Who should we send the study to?', q_send: 'Prepare the request', q_t4: 'Your request is ready', q_p4: 'Choose how to send it: we receive it at toscancostruzioni@bluearroyo.it or on WhatsApp at +39 351 038 0392.', q_mail: 'Send by email',
   mc_e: 'Site Masterclass · 60 minutes · €150 credited', mc_t1: 'Which expert do you want to talk to?', mc1: 'Surveyor and technical checks', mc2: 'Business plan and bank leverage', mc3: 'Site administration and 5 payments', mc4: 'Pre-sales: selling off-plan', mc_e2: 'Step 2 of 2', mc_t2: 'Your details', mc_p3: 'Send it by email or WhatsApp: we will propose a date and time for the Masterclass and payment instructions.',
   ctr_e: 'Lump-sum building contract · art. 1655 Civil Code', ctr_t: 'The clauses we sign', cl1: 'Toscan Fixed Price', cl1s: 'Amount locked when the executive bill of quantities is signed; technical surprises on site are borne by the contractor.', cl2: 'Schedule and penalties', cl2s: 'Firm completion date attached to the contract, with a €150/day penalty (up to 5% cap) for each day of delay attributable to the contractor.', cl3: '5-step progress payments', cl3s: '15% start, 25% structures, 25% systems, 25% finishes, 10% final testing, paid only for verified works and with valid DURC.', cl4: 'Insurance', cl4s: 'CAR (all site risks) and professional liability policies active for the whole duration of the works.', cl5: '10-year warranty', cl5s: 'Latent-defect warranty on structural works under art. 1669 Civil Code.', cl6: 'Friday report', cl6s: 'Photo progress report every Friday, available to the client.', ctr_cta: 'Open the sample PDF quote', close: 'Close',
-  pv_t: 'Privacy notice in brief', pv_p: 'The data controller is BLUEARROYO S.R.L., Via Matteo Palmieri 20/R, 50122 Florence, VAT 07480210488, PEC bluearroyosrl@pec.it. The data you send by email or WhatsApp is used only to answer your feasibility-study or Masterclass request and is not shared with third parties. You can request access, correction or deletion by writing to toscancostruzioni@bluearroyo.it. This page only stores technical preferences (language, cookie notice) in your browser.',
-  ck_p: 'We only use technical storage to remember language and preferences. No profiling or advertising cookies.', ck_more: 'Privacy notice', ck_ok: 'Got it', mb1: 'Free study'
+  pv_t: 'Privacy notice in brief', pv_p: 'The data controller is BLUEARROYO S.R.L., Via Matteo Palmieri 20/R, 50122 Florence, VAT 07480210488, PEC bluearroyosrl@pec.it. The data you submit via form, email or WhatsApp is used to answer your feasibility-study or Masterclass request within the group CRM and is not shared with external third parties. You can request access, correction or deletion by writing to toscancostruzioni@bluearroyo.it. Analytics and marketing cookie preferences can be updated at any time via the Cookie button in the footer.',
+  mb1: 'Free study'
 };
 var EN_PH = { ff8p: 'E.g. property already owned, best time to call' };
 var MSG = {
-  it: { drag: 'Trascina', open: 'Apri', err: 'Controlla i campi evidenziati', errS: 'Mancano alcune informazioni per preparare la richiesta.', mailT: 'Email pronta nella tua app di posta', mailS: 'Premi Invia per completare: ti rispondiamo entro 24 ore.', waT: 'WhatsApp aperto in una nuova scheda', waS: 'Il messaggio è precompilato, premi Invia.', copied: 'Copiato negli appunti', cookieOk: 'Preferenza salvata', cookieS: 'Solo archiviazione tecnica, nessun tracciamento.', lang: 'Lingua: italiano', estT: 'Stima aggiornata', months: 'mesi', choose: 'Scegli un\'opzione per continuare' },
-  en: { drag: 'Drag', open: 'Open', err: 'Check the highlighted fields', errS: 'Some details are missing to prepare the request.', mailT: 'Email ready in your mail app', mailS: 'Press Send to complete it: we reply within 24 hours.', waT: 'WhatsApp opened in a new tab', waS: 'The message is pre-filled, press Send.', copied: 'Copied to clipboard', cookieOk: 'Preference saved', cookieS: 'Technical storage only, no tracking.', lang: 'Language: English', estT: 'Estimate updated', months: 'months', choose: 'Pick an option to continue' }
+  it: { drag: 'Trascina', open: 'Apri', err: 'Controlla i campi evidenziati', errS: 'Mancano alcune informazioni per preparare la richiesta.', sentT: 'Richiesta inviata al team tecnico', sentS: 'Abbiamo ricevuto i tuoi dati: ti ricontattiamo entro 24 ore lavorative.', sendErrT: 'Invio diretto non riuscito', sendErrS: 'Puoi completare subito via email o WhatsApp senza perdere i dati.', mailT: 'Email pronta nella tua app di posta', mailS: 'Premi Invia per completare: ti rispondiamo entro 24 ore.', waT: 'WhatsApp aperto in una nuova scheda', waS: 'Il messaggio è precompilato, premi Invia.', copied: 'Copiato negli appunti', lang: 'Lingua: italiano', estT: 'Stima aggiornata', months: 'mesi', choose: 'Scegli un\'opzione per continuare' },
+  en: { drag: 'Drag', open: 'Open', err: 'Check the highlighted fields', errS: 'Some details are missing to prepare the request.', sentT: 'Request sent to our engineering team', sentS: 'We received your details and will reply within 24 business hours.', sendErrT: 'Direct submission unavailable', sendErrS: 'You can complete right away via email or WhatsApp.', mailT: 'Email ready in your mail app', mailS: 'Press Send to complete it: we reply within 24 hours.', waT: 'WhatsApp opened in a new tab', waS: 'The message is pre-filled, press Send.', copied: 'Copied to clipboard', lang: 'Language: English', estT: 'Estimate updated', months: 'months', choose: 'Pick an option to continue' }
 };
 var IT = {}, IT_PH = {};
 function mkSvgUse(hrefId, viewBox) {
@@ -2288,8 +2272,8 @@ $('#faqList').addEventListener('click', function (e) { var b = e.target.closest(
 /* =========================================================================
    FORM: validazione + invio reale (mailto / WhatsApp), nessun finto "inviato"
    ========================================================================= */
-var emailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
-var phoneOk = function (v) { return v.replace(/[^\d]/g, '').length >= 8; };
+var emailOk = function (v) { return v.length <= 160 && !v.includes('..') && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(v); };
+var phoneOk = function (v) { var d = v.replace(/[^\d]/g, '').length; return v.trim().length <= 40 && d >= 8 && d <= 20; };
 function flag(el, bad) { var w = el.closest('.f, .chk'); w.classList.remove('err'); if (bad) { void w.offsetWidth; w.classList.add('err'); } return bad; }
 $$('.f input, .f textarea, .chk input').forEach(function (el) { var h = function () { var w = el.closest('.f, .chk'); if (w) w.classList.remove('err'); }; el.addEventListener('input', h); el.addEventListener('change', h); });
 function mailHref(subject, body) { return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); }
@@ -2310,7 +2294,6 @@ function step2Bad(withPriv) {
   if (withPriv) r.push(flag($('#fPriv'), !$('#fPriv').checked));
   return r.some(Boolean);
 }
-var N8N_LEAD_WEBHOOK = 'https://aherreras.app.n8n.cloud/webhook/leads/toscan-costruzioni';
 function syncLead(data) {
   try {
     localStorage.setItem('tc_active_commessa_v1', JSON.stringify({
@@ -2320,45 +2303,66 @@ function syncLead(data) {
   } catch (e) {
     console.warn('[syncLead] localStorage unavailable:', e && e.message);
   }
-  try {
-    if (window.fetch) {
-      var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
-      fetch(N8N_LEAD_WEBHOOK, {
-        method: 'POST', mode: 'cors', keepalive: true,
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-        signal: ctrl ? ctrl.signal : undefined
-      }).then(function (res) {
-        if (!res.ok) console.warn('[syncLead] Webhook HTTP', res.status);
-      }).catch(function (err) {
-        console.warn('[syncLead] Webhook sync warning:', err && err.message);
-      }).finally(function () {
-        if (timer) clearTimeout(timer);
-      });
-    }
-  } catch (e) {
-    console.warn('[syncLead] Fetch setup error:', e && e.message);
-  }
+  if (!window.fetch) return Promise.resolve({ ok: false, error: 'Fetch unavailable' });
+  var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 8000) : null;
+  return fetch('/api/lead', {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(Object.assign({}, data, { pageUrl: location.href })),
+    signal: ctrl ? ctrl.signal : undefined
+  }).then(function (res) {
+    return res.json().catch(function () { return null; }).then(function (payload) {
+      var ok = Boolean(res.ok && payload && payload.ok);
+      if (!ok) console.warn('[syncLead] /api/lead HTTP', res.status, payload && payload.error);
+      return { ok: ok, status: res.status, leadId: payload && payload.leadId || null, error: (payload && payload.error) || ('HTTP ' + res.status) };
+    });
+  }).catch(function (err) {
+    console.warn('[syncLead] /api/lead warning:', err && err.message);
+    return { ok: false, status: 0, error: err && err.message || 'Network error' };
+  }).finally(function () {
+    if (timer) clearTimeout(timer);
+  });
 }
-lf.addEventListener('submit', function (e) {
+lf.addEventListener('submit', async function (e) {
   e.preventDefault(); if (lf.website.value) return;
   if (step2Bad(true)) { toast(MSG[lang].err, MSG[lang].errS, true); return; }
-  syncLead({
+  var submitBtn = $('#fSubmit');
+  if (submitBtn) submitBtn.disabled = true;
+  var payload = {
     source: 'home-form', lang: lang, type: sel($('#fType')), city: $('#fCity').value.trim(),
     sqm: $('#fSqm').value.trim(), goal: sel($('#fGoal')), name: $('#fName').value.trim(),
-    phone: $('#fPhone').value.trim(), email: $('#fEmail').value.trim(), note: $('#fNote').value.trim()
-  });
-  location.href = mailHref('[Studio di fattibilità] ' + sel($('#fType')) + ' · ' + $('#fCity').value.trim() + ' · ' + $('#fSqm').value.trim() + ' m²', leadText());
-  toast(MSG[lang].mailT, MSG[lang].mailS);
+    phone: $('#fPhone').value.trim(), email: $('#fEmail').value.trim(), note: $('#fNote').value.trim(),
+    website: lf.website.value
+  };
+  var res = await syncLead(payload);
+  if (submitBtn) submitBtn.disabled = false;
+  if (res.ok) {
+    if (window.BlueArroyoTracking && typeof window.BlueArroyoTracking.track === 'function') {
+      window.BlueArroyoTracking.track('generate_lead', { source: 'home-form', property_type: payload.type, city: payload.city });
+    }
+    toast(MSG[lang].sentT, MSG[lang].sentS);
+    lf.reset();
+    fStep(0, true);
+  } else {
+    toast(MSG[lang].sendErrT, res.error || MSG[lang].sendErrS, true);
+    location.href = mailHref('[Studio di fattibilità] ' + payload.type + ' · ' + payload.city + ' · ' + payload.sqm + ' m²', leadText());
+  }
 });
 $('#fWa').addEventListener('click', function () {
   if (lf.website.value) return;
   if (step2Bad(true)) { toast(MSG[lang].err, MSG[lang].errS, true); return; }
-  syncLead({
+  var payload = {
     source: 'home-wa', lang: lang, type: sel($('#fType')), city: $('#fCity').value.trim(),
     sqm: $('#fSqm').value.trim(), goal: sel($('#fGoal')), name: $('#fName').value.trim(),
-    phone: $('#fPhone').value.trim(), email: $('#fEmail').value.trim(), note: $('#fNote').value.trim()
+    phone: $('#fPhone').value.trim(), email: $('#fEmail').value.trim(), note: $('#fNote').value.trim(),
+    website: lf.website.value
+  };
+  syncLead(payload).then(function (res) {
+    if (res && res.ok && window.BlueArroyoTracking && typeof window.BlueArroyoTracking.track === 'function') {
+      window.BlueArroyoTracking.track('contact', { source: 'home-wa', property_type: payload.type, city: payload.city });
+    }
   });
   window.open(waHref(leadText()), '_blank', 'noopener'); toast(MSG[lang].waT, MSG[lang].waS);
 });
@@ -2379,18 +2383,31 @@ $('#qType').addEventListener('click', function (e) { var b = e.target.closest('b
 $('#qNext2').addEventListener('click', function () { if (step1Bad($('#qCity'), $('#qSqm'))) { toast(MSG[lang].err, MSG[lang].errS, true); return; } dStep(qm, 2); $('#qName').focus(); });
 $$('[data-back]').forEach(function (b) { b.addEventListener('click', function () { dStep(b.closest('dialog'), +b.dataset.back, true); }); });
 var TYPE_L = { appartamenti: 'Appartamenti per affitti brevi e medi', hotel: 'Hotel o boutique hotel', agriturismo: 'Agriturismo o casale', cambio: 'Cambio d\'uso / residenza studenti' };
-$('#qSend').addEventListener('click', function () {
+$('#qSend').addEventListener('click', async function () {
   var bad = [flag($('#qName'), $('#qName').value.trim().length < 3), flag($('#qPhone'), !phoneOk($('#qPhone').value)), flag($('#qPriv'), !$('#qPriv').checked)];
   if (bad.some(Boolean)) { toast(MSG[lang].err, MSG[lang].errS, true); return; }
-  syncLead({
+  var qSendBtn = $('#qSend');
+  if (qSendBtn) qSendBtn.disabled = true;
+  var qPayload = {
     source: 'quote-modal', lang: lang, type: qType || '', city: $('#qCity').value.trim(),
     sqm: $('#qSqm').value.trim(), name: $('#qName').value.trim(), phone: $('#qPhone').value.trim()
-  });
-  var body = 'Richiesta studio di fattibilità gratuito — Toscan Costruzioni\n\nTipo: ' + (TYPE_L[qType] || '-') + '\nComune: ' + $('#qCity').value.trim() + '\nMetri quadri: ' + $('#qSqm').value.trim() +
-    '\n\nNome: ' + $('#qName').value.trim() + '\nTelefono: ' + $('#qPhone').value.trim() + '\nLingua: ' + lang.toUpperCase();
+  };
+  var res = await syncLead(qPayload);
+  if (qSendBtn) qSendBtn.disabled = false;
+  var body = 'Richiesta studio di fattibilità gratuito — Toscan Costruzioni\n\nTipo: ' + (TYPE_L[qType] || '-') + '\nComune: ' + qPayload.city + '\nMetri quadri: ' + qPayload.sqm +
+    '\n\nNome: ' + qPayload.name + '\nTelefono: ' + qPayload.phone + '\nLingua: ' + lang.toUpperCase();
   $('#qSummary').textContent = body.split('\n\n').slice(1).join('\n');
-  $('#qMail').href = mailHref('[Studio di fattibilità] ' + (TYPE_L[qType] || '') + ' · ' + $('#qCity').value.trim(), body);
-  $('#qWa').href = waHref(body); dStep(qm, 3);
+  $('#qMail').href = mailHref('[Studio di fattibilità] ' + (TYPE_L[qType] || '') + ' · ' + qPayload.city, body);
+  $('#qWa').href = waHref(body);
+  if (res.ok) {
+    if (window.BlueArroyoTracking && typeof window.BlueArroyoTracking.track === 'function') {
+      window.BlueArroyoTracking.track('generate_lead', { source: 'quote-modal', property_type: qType || '', city: qPayload.city });
+    }
+    toast(MSG[lang].sentT, MSG[lang].sentS);
+  } else {
+    toast(MSG[lang].sendErrT, res.error || MSG[lang].sendErrS, true);
+  }
+  dStep(qm, 3);
 });
 $('#qMail').addEventListener('click', function () { toast(MSG[lang].mailT, MSG[lang].mailS); });
 $('#qWa').addEventListener('click', function () { toast(MSG[lang].waT, MSG[lang].waS); });
@@ -2399,16 +2416,29 @@ $('#qWa').addEventListener('click', function () { toast(MSG[lang].waT, MSG[lang]
 var mcm = $('#mcModal'), mcTopic = null;
 $('#mcChoice').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; mcTopic = b.dataset.v + ' · ' + $('b', b).textContent;
   $$('#mcChoice button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); setTimeout(function () { dStep(mcm, 1); $('#mcName').focus(); }, 140); });
-$('#mcSend').addEventListener('click', function () {
+$('#mcSend').addEventListener('click', async function () {
   var bad = [flag($('#mcName'), $('#mcName').value.trim().length < 3), flag($('#mcPhone'), !phoneOk($('#mcPhone').value)), flag($('#mcPriv'), !$('#mcPriv').checked)];
   if (bad.some(Boolean)) { toast(MSG[lang].err, MSG[lang].errS, true); return; }
-  syncLead({
+  var mcSendBtn = $('#mcSend');
+  if (mcSendBtn) mcSendBtn.disabled = true;
+  var mcPayload = {
     source: 'masterclass-modal', lang: lang, type: mcTopic || 'Masterclass',
     name: $('#mcName').value.trim(), phone: $('#mcPhone').value.trim()
-  });
-  var body = 'Prenotazione Masterclass di Cantiere (60 min · 150 € scalati) — Toscan Costruzioni\n\nEsperto: ' + mcTopic + '\nNome: ' + $('#mcName').value.trim() + '\nTelefono: ' + $('#mcPhone').value.trim() + '\nLingua: ' + lang.toUpperCase();
+  };
+  var res = await syncLead(mcPayload);
+  if (mcSendBtn) mcSendBtn.disabled = false;
+  var body = 'Prenotazione Masterclass di Cantiere (60 min · 150 € scalati) — Toscan Costruzioni\n\nEsperto: ' + mcTopic + '\nNome: ' + mcPayload.name + '\nTelefono: ' + mcPayload.phone + '\nLingua: ' + lang.toUpperCase();
   $('#mcSummary').textContent = body.split('\n\n').slice(1).join('\n');
-  $('#mcMail').href = mailHref('[Masterclass] ' + mcTopic, body); $('#mcWa').href = waHref(body); dStep(mcm, 2);
+  $('#mcMail').href = mailHref('[Masterclass] ' + mcTopic, body); $('#mcWa').href = waHref(body);
+  if (res.ok) {
+    if (window.BlueArroyoTracking && typeof window.BlueArroyoTracking.track === 'function') {
+      window.BlueArroyoTracking.track('generate_lead', { source: 'masterclass-modal', service: mcTopic || 'Masterclass' });
+    }
+    toast(MSG[lang].sentT, MSG[lang].sentS);
+  } else {
+    toast(MSG[lang].sendErrT, res.error || MSG[lang].sendErrS, true);
+  }
+  dStep(mcm, 2);
 });
 $('#mcMail').addEventListener('click', function () { toast(MSG[lang].mailT, MSG[lang].mailS); });
 $('#mcWa').addEventListener('click', function () { toast(MSG[lang].waT, MSG[lang].waS); });
@@ -2431,12 +2461,8 @@ document.addEventListener('click', function (e) {
 });
 
 /* =========================================================================
-   COOKIE · copia negli appunti
+   Copia negli appunti
    ========================================================================= */
-var ck = $('#cookie'), ckSaved = null; try { ckSaved = localStorage.getItem('tc-cookie'); } catch (e) {}
-if (!ckSaved) { var ckShow = function () { if (scrollY > 200) { ck.classList.add('show'); removeEventListener('scroll', ckShow); } }; addEventListener('scroll', ckShow, { passive: true }); setTimeout(function () { ck.classList.add('show'); removeEventListener('scroll', ckShow); }, 9000); }
-ck.addEventListener('click', function (e) { var b = e.target.closest('[data-cookie]'); if (!b) return; try { localStorage.setItem('tc-cookie', '1'); } catch (x) {} ck.classList.remove('show'); toast(MSG[lang].cookieOk, MSG[lang].cookieS); });
-$('#cookiePrefs').addEventListener('click', function () { ck.classList.add('show'); });
 $$('[data-copy]').forEach(function (b) { b.addEventListener('click', function () {
   var v = b.dataset.copy, ok = function () { toast(MSG[lang].copied, v); };
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(ok, function () { toast(v); }); else toast(v); }); });

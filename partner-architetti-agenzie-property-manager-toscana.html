@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://palazzina-holding-blue-arroyo.vercel.app/shared/v1/ui/tracking-consent.js" data-ga4="G-2E3RWHFRHL" data-privacy-url="/privacy.html" data-brand="Toscan Costruzioni" defer></script>
 
   <script type="application/ld+json">
   {
@@ -378,33 +379,80 @@
       });
 
       document.getElementById('btn-partner-1tap').addEventListener('click', function() {
-        var name = document.getElementById('p-name').value.trim() || 'Partner Professionale';
-        var phone = document.getElementById('p-phone').value.trim();
+        var nameInput = document.getElementById('p-name');
+        var phoneInput = document.getElementById('p-phone');
+        var name = nameInput.value.trim();
+        var phone = phoneInput.value.trim();
         var city = document.getElementById('p-city').value.trim() || 'Firenze';
+        var st = document.getElementById('p-status');
 
-        fetch('https://aherreras.app.n8n.cloud/webhook/leads/toscan-costruzioni', {
+        if (name.length < 2) {
+          st.style.display = 'block';
+          st.style.color = 'var(--terracotta)';
+          st.textContent = 'Inserisci il nome del professionista o studio (minimo 2 caratteri).';
+          nameInput.focus();
+          return;
+        }
+        var phoneDigits = phone.replace(/\D/g, '');
+        if (phone.length > 40 || phoneDigits.length < 6 || phoneDigits.length > 20) {
+          st.style.display = 'block';
+          st.style.color = 'var(--terracotta)';
+          st.textContent = 'Inserisci un numero di telefono o WhatsApp valido (6–20 cifre).';
+          phoneInput.focus();
+          return;
+        }
+
+        var btn = document.getElementById('btn-partner-1tap');
+        if (btn) btn.disabled = true;
+        st.style.display = 'block';
+        st.style.color = 'var(--olive)';
+        st.textContent = 'Registrazione richiesta partner in corso...';
+
+        var docUrl = '/preventivo-tipo?cliente=' + encodeURIComponent(name + ' (' + role + ')') + '&city=' + encodeURIComponent(city);
+        var renderStatusWithPdf = function(prefixText, isError) {
+          st.style.color = isError ? 'var(--terracotta)' : 'var(--olive)';
+          var link = document.createElement('a');
+          link.href = docUrl;
+          link.style.cssText = 'text-decoration:underline;color:var(--terracotta);margin-left:6px;';
+          link.textContent = 'Apri il Preventivo Standard intestato per il tuo cliente (PDF)';
+          st.replaceChildren(document.createTextNode(prefixText + ' '), link);
+        };
+
+        fetch('/api/lead', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             source: 'partner_page_1tap',
-            profilo_partner: role,
-            nome: name,
-            telefono: phone || 'Non inserito',
-            citta: city
+            name: name,
+            phone: phone,
+            city: city,
+            project: role,
+            message: 'Richiesta partnership B2B (' + role + ') da ' + name + ' (' + city + ')',
+            pageUrl: window.location.href
           })
-        }).catch(function(){});
-
-        var docUrl = '/preventivo-tipo?cliente=' + encodeURIComponent(name + ' (' + role + ')') + '&city=' + encodeURIComponent(city);
-        var st = document.getElementById('p-status');
-        st.style.display = 'block';
-        var link = document.createElement('a');
-        link.href = docUrl;
-        link.style.cssText = 'text-decoration:underline;color:var(--terracotta);margin-left:6px;';
-        link.textContent = 'Apri il Preventivo Standard intestato per il tuo cliente (PDF)';
-        st.replaceChildren(document.createTextNode('Richiesta registrata. '), link);
+        }).then(function(res) {
+          return res.json().catch(function() { return null; }).then(function(data) {
+            if (!res.ok || !data || !data.ok) {
+              throw new Error((data && data.error) || ('HTTP ' + res.status));
+            }
+            if (window.BlueArroyoTracking && typeof window.BlueArroyoTracking.track === 'function') {
+              window.BlueArroyoTracking.track('generate_lead', {
+                source: 'partner_page_1tap',
+                role: role,
+                city: city
+              });
+            }
+            renderStatusWithPdf('Richiesta registrata nel CRM.', false);
+          });
+        }).catch(function(err) {
+          renderStatusWithPdf('Invio diretto al CRM non disponibile (' + (err && err.message || 'rete') + '). Puoi proseguire via WhatsApp.', true);
+        }).finally(function() {
+          if (btn) btn.disabled = false;
+        });
 
         var waMsg = 'Buongiorno Toscan Costruzioni, sono ' + name + ' (' + role + ' — ' + city + '). Vorrei attivare l\'accordo di segnalazione partner / valutare un immobile.';
-        window.open('https://wa.me/393510380392?text=' + encodeURIComponent(waMsg), '_blank');
+        window.open('https://wa.me/393510380392?text=' + encodeURIComponent(waMsg), '_blank', 'noopener,noreferrer');
       });
     })();
   </script>
