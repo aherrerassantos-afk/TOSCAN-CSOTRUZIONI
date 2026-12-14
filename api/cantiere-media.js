@@ -341,9 +341,9 @@ function createCantiereMediaHandler(deps = {}) {
       });
     }
 
-    const syncSecret = typeof env.INTERPROJECT_SYNC_SECRET === 'string'
-      ? env.INTERPROJECT_SYNC_SECRET.trim()
-      : '';
+    const syncSecret = (typeof env.TOSCAN_CANTIERE_SYNC_SECRET === 'string' && env.TOSCAN_CANTIERE_SYNC_SECRET.trim())
+      ? env.TOSCAN_CANTIERE_SYNC_SECRET.trim()
+      : (typeof env.INTERPROJECT_SYNC_SECRET === 'string' ? env.INTERPROJECT_SYNC_SECRET.trim() : '');
     if (!syncSecret) {
       return sendJson(res, 503, {
         authenticated: true,
@@ -545,6 +545,23 @@ function createCantiereMediaHandler(deps = {}) {
         available: false,
         error: timeout ? 'Timeout lettura risposta SmartsBookings' : 'Risposta JSON SmartsBookings non valida',
         code: timeout ? 'UPSTREAM_TIMEOUT' : 'INVALID_UPSTREAM_JSON'
+      });
+    }
+
+    const hasProjectArray = Array.isArray(payload) ||
+      Boolean(payload && typeof payload === 'object' && (Array.isArray(payload.projects) || Array.isArray(payload.items)));
+    const hasUpstreamAppError = Boolean(payload && typeof payload === 'object' && !Array.isArray(payload) && (payload.ok === false || payload.error));
+    if (hasUpstreamAppError || !hasProjectArray) {
+      console.error('[cantiere-media] Payload upstream anomalo pur con HTTP 200:', {
+        clientCode: verifiedClientCode,
+        hasUpstreamAppError,
+        hasProjectArray
+      });
+      return sendJson(res, 502, {
+        authenticated: true,
+        available: false,
+        error: 'Risposta SmartsBookings non valida',
+        code: 'INVALID_UPSTREAM_JSON'
       });
     }
 

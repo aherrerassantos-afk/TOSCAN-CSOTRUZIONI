@@ -16,7 +16,15 @@ CREATE TABLE IF NOT EXISTS public.pri_clients (
 );
 
 ALTER TABLE public.pri_clients
-  ADD COLUMN IF NOT EXISTS password_hash TEXT;
+  ADD COLUMN IF NOT EXISTS password_hash TEXT,
+  ADD COLUMN IF NOT EXISTS stripe_customer_id TEXT,
+  ADD COLUMN IF NOT EXISTS default_payment_method JSONB,
+  ADD COLUMN IF NOT EXISTS contract_version TEXT,
+  ADD COLUMN IF NOT EXISTS contract_accepted_at TIMESTAMPTZ,
+  ADD COLUMN IF NOT EXISTS contract_accepted_ip TEXT,
+  ADD COLUMN IF NOT EXISTS contract_hash TEXT,
+  ADD COLUMN IF NOT EXISTS contract_accepted_by_name TEXT,
+  ADD COLUMN IF NOT EXISTS contract_accepted_by_email TEXT;
 
 CREATE UNIQUE INDEX IF NOT EXISTS idx_pri_clients_email
   ON public.pri_clients (LOWER(email))
@@ -62,7 +70,8 @@ CREATE TABLE IF NOT EXISTS public.pri_transactions (
 
 ALTER TABLE public.pri_transactions
   ADD COLUMN IF NOT EXISTS roi_annual_percent NUMERIC(5,2) NOT NULL DEFAULT 15.00,
-  ADD COLUMN IF NOT EXISTS payment_trace TEXT;
+  ADD COLUMN IF NOT EXISTS payment_trace TEXT,
+  ADD COLUMN IF NOT EXISTS confirmation_email_sent_at TIMESTAMPTZ;
 
 CREATE INDEX IF NOT EXISTS idx_pri_transactions_client_occurred
   ON public.pri_transactions (client_code, occurred_at DESC);
@@ -119,6 +128,13 @@ ALTER TABLE public.pri_investment_boxes
 CREATE INDEX IF NOT EXISTS idx_pri_investment_boxes_client
   ON public.pri_investment_boxes (client_code, closed_at DESC);
 
+CREATE TABLE IF NOT EXISTS public.pri_project_configs (
+  project_id TEXT PRIMARY KEY,
+  funding_cap_eur NUMERIC(14,2),
+  manual_sold_out BOOLEAN NOT NULL DEFAULT FALSE,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 -- Sicurezza: RLS attiva con zero policy anonime (accesso esclusivo lato server)
 ALTER TABLE public.pri_clients ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.pri_projects ENABLE ROW LEVEL SECURITY;
@@ -126,3 +142,4 @@ ALTER TABLE public.pri_transactions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.pri_stripe_events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.pri_pending_refunds ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.pri_investment_boxes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.pri_project_configs ENABLE ROW LEVEL SECURITY;

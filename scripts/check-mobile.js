@@ -143,7 +143,20 @@ function startStaticServer(rootDir) {
     const server = http.createServer((req, res) => {
       try {
         let cleanUrl = decodeURIComponent((req.url || '/').split('?')[0]);
+        if (cleanUrl.startsWith('/dossier/') && cleanUrl.endsWith('.pdf')) {
+          res.writeHead(200, {
+            'Content-Type': 'application/pdf',
+            'Content-Disposition': 'inline'
+          });
+          res.end('%PDF-1.4\n1 0 obj <<>> endobj\ntrailer <<>>\n%%EOF\n');
+          return;
+        }
         if (vercelRewrites.has(cleanUrl)) cleanUrl = vercelRewrites.get(cleanUrl);
+        if (cleanUrl.startsWith('https://') || cleanUrl.startsWith('http://')) {
+          res.writeHead(404);
+          res.end('External rewrite not served locally');
+          return;
+        }
         let relPath = cleanUrl;
         if (relPath === '/' || relPath.endsWith('/')) relPath += 'index.html';
         const fullPath = path.resolve(rootResolved, relPath.replace(/^\/+/, ''));
@@ -531,10 +544,23 @@ async function runDesktopAndSecurityAudit(browser, baseUrl, allErrors) {
     paidCents: 1000000,
     stripeConfigured: true,
     lastUpdatedAt: '2026-12-12T10:00:00.000Z',
+    investorProfile: {
+      clientCode: 'CLI-MOBILE',
+      clientName: 'Cliente Test',
+      email: 'cliente@test.it',
+      stripeCustomerId: '',
+      defaultPaymentMethod: null,
+      contract: {
+        accepted: false,
+        contractVersion: 'TOSCAN-INV-2026-v1',
+        acceptedAt: '',
+        contractHash: ''
+      }
+    },
     verifiedProjects: [
-      { projectId: 'villa-greve-chianti', name: 'Villa Greve in Chianti', location: 'Greve in Chianti (Chianti)', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Tenuta rurale storica nel Chianti.' },
-      { projectId: 'via-della-billona-lucca', name: 'Via della Billona', location: 'Via della Billona, Lucca', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Complesso rurale storico a Lucca.' },
-      { projectId: 'hotel-boutique-firenze', name: 'Hotel Boutique Firenze', location: 'Firenze', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Boutique hotel a Firenze.' }
+      { projectId: 'villa-greve-chianti', name: 'Villa Greve in Chianti', location: 'Greve in Chianti (Chianti)', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Tenuta rurale storica nel Chianti.', dossierUrl: '/dossier/villa-greve-in-chianti.pdf', dossierDownloadName: 'Villa-Greve-in-Chianti-Dossier-Toscan-Costruzioni.pdf', raisedEur: 10000, fundingCapEur: null, manualSoldOut: false, isSoldOut: false },
+      { projectId: 'via-della-billona-lucca', name: 'Via della Billona', location: 'Via della Billona, Lucca', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Complesso rurale storico a Lucca.', dossierUrl: '/dossier/via-della-billona-lucca.pdf', dossierDownloadName: 'Via-della-Billona-Lucca-Dossier-Toscan-Costruzioni.pdf', raisedEur: 5000, fundingCapEur: null, manualSoldOut: false, isSoldOut: false },
+      { projectId: 'hotel-boutique-firenze', name: 'Hotel Boutique Firenze', location: 'Firenze', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Boutique hotel a Firenze.', dossierUrl: '/dossier/hotel-boutique-firenze.pdf', dossierDownloadName: 'Hotel-Boutique-Firenze-Dossier-Toscan-Costruzioni.pdf', raisedEur: 25000, fundingCapEur: 25000, manualSoldOut: false, isSoldOut: true }
     ],
     investmentBoxes: [
       {
@@ -575,6 +601,45 @@ async function runDesktopAndSecurityAudit(browser, baseUrl, allErrors) {
   });
   await page.route(`${baseUrl}/api/cantiere-media*`, async route => {
     await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ projects: [] }) });
+  });
+  await page.route(`${baseUrl}/api/pri-funds*`, async route => {
+    const req = route.request();
+    if (req.method() === 'POST') {
+      const payload = JSON.parse(req.postData() || '{}');
+      if (payload.action === 'accept_contract') {
+        const updated = Object.assign({}, mockLedgerPayload, {
+          investorProfile: Object.assign({}, mockLedgerPayload.investorProfile, {
+            contract: {
+              accepted: true,
+              contractVersion: 'TOSCAN-INV-2026-v1',
+              acceptedAt: '2026-12-14T10:00:00.000Z',
+              contractHash: 'c'.repeat(64),
+              acceptedByName: payload.fullName || 'Cliente Test',
+              acceptedByEmail: payload.email || 'cliente@test.it'
+            }
+          })
+        });
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            ok: true,
+            action: 'accept_contract',
+            contract: updated.investorProfile.contract,
+            emailSent: true,
+            summary: updated
+          })
+        });
+        return;
+      }
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, url: `${baseUrl}/stato-cantiere.html` }) });
+      return;
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ ok: true, investorProfile: mockLedgerPayload.investorProfile, verifiedProjects: mockLedgerPayload.verifiedProjects })
+    });
   });
   await page.route(`${baseUrl}/api/pri-ledger*`, async route => {
     if (route.request().method() === 'POST') {
@@ -638,6 +703,31 @@ async function runDesktopAndSecurityAudit(browser, baseUrl, allErrors) {
     allErrors.push(`[Desktop-StatoCantiere | popup] ${e}`);
   }
   await page.locator('#btn-close-cashout-success').click();
+
+  // Verifica 3 PDF dossier links, bottone in alto Aggiungi fondi + Metodo predefinito, stato neutro 0 foto e modale Aggiungi fondi desktop
+  const mediaErrVisibleDesktop = await page.locator('#pri-cantiere-media-error').isVisible();
+  if (mediaErrVisibleDesktop) {
+    allErrors.push('[Desktop-StatoCantiere] Box errore foto visibile con 0 foto');
+  }
+  const dossierLinkCount = await page.locator('#pri-verified-projects-grid a[href^="/dossier/"]').count();
+  if (dossierLinkCount < 6) {
+    allErrors.push(`[Desktop-StatoCantiere] Attesi almeno 6 link dossier (Apri + Scarica x 3 progetti), trovati ${dossierLinkCount}`);
+  }
+  await page.locator('#btn-open-add-funds').click();
+  await page.waitForSelector('#pri-add-funds-modal:not([hidden])');
+  for (const e of await evaluateViewportState(page, 'stato-cantiere-add-funds-desktop')) {
+    allErrors.push(`[Desktop-StatoCantiere | add-funds] ${e}`);
+  }
+  const soldOutChipDisabled = await page.locator('#add-funds-project-chips [data-add-project="hotel-boutique-firenze"]').isDisabled();
+  if (!soldOutChipDisabled) {
+    allErrors.push('[Desktop-StatoCantiere] Chip SOLD OUT non disabilitato nel modale Aggiungi fondi');
+  }
+  await page.fill('#contract-signer-name', 'Cliente Test');
+  await page.fill('#contract-signer-email', 'cliente@test.it');
+  await page.check('#contract-accept-checkbox');
+  await page.locator('#btn-accept-contract').click();
+  await page.waitForSelector('#modal-contract-accepted-strip:not([hidden])');
+  await page.locator('#btn-close-add-funds').click();
   await page.unroute(`${baseUrl}/api/**`);
 
   if (alertFired) allErrors.push('[RedTeam XSS] Dialog JS inatteso attivato');
@@ -764,10 +854,18 @@ async function runMobileChecks() {
                 paidCents: 1000000,
                 stripeConfigured: true,
                 lastUpdatedAt: '2026-12-12T10:00:00.000Z',
+                investorProfile: {
+                  clientCode: 'CLI-MOB',
+                  clientName: 'Cliente Mobile',
+                  email: 'mobile@test.it',
+                  stripeCustomerId: '',
+                  defaultPaymentMethod: null,
+                  contract: { accepted: false, contractVersion: 'TOSCAN-INV-2026-v1', acceptedAt: '', contractHash: '' }
+                },
                 verifiedProjects: [
-                  { projectId: 'villa-greve-chianti', name: 'Villa Greve in Chianti', location: 'Greve in Chianti (Chianti)', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Tenuta rurale storica nel Chianti.' },
-                  { projectId: 'via-della-billona-lucca', name: 'Via della Billona', location: 'Via della Billona, Lucca', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Complesso rurale storico a Lucca.' },
-                  { projectId: 'hotel-boutique-firenze', name: 'Hotel Boutique Firenze', location: 'Firenze', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Boutique hotel a Firenze.' }
+                  { projectId: 'villa-greve-chianti', name: 'Villa Greve in Chianti', location: 'Greve in Chianti (Chianti)', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Tenuta rurale storica nel Chianti.', dossierUrl: '/dossier/villa-greve-in-chianti.pdf', dossierDownloadName: 'Villa-Greve-in-Chianti-Dossier-Toscan-Costruzioni.pdf', raisedEur: 10000, fundingCapEur: null, manualSoldOut: false, isSoldOut: false },
+                  { projectId: 'via-della-billona-lucca', name: 'Via della Billona', location: 'Via della Billona, Lucca', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Complesso rurale storico a Lucca.', dossierUrl: '/dossier/via-della-billona-lucca.pdf', dossierDownloadName: 'Via-della-Billona-Lucca-Dossier-Toscan-Costruzioni.pdf', raisedEur: 5000, fundingCapEur: null, manualSoldOut: false, isSoldOut: false },
+                  { projectId: 'hotel-boutique-firenze', name: 'Hotel Boutique Firenze', location: 'Firenze', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Boutique hotel a Firenze.', dossierUrl: '/dossier/hotel-boutique-firenze.pdf', dossierDownloadName: 'Hotel-Boutique-Firenze-Dossier-Toscan-Costruzioni.pdf', raisedEur: 25000, fundingCapEur: 25000, manualSoldOut: false, isSoldOut: true }
                 ],
                 investmentBoxes: [
                   {
@@ -789,6 +887,7 @@ async function runMobileChecks() {
               };
               await page.route(`${baseUrl}/api/pri-auth*`, r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ authenticated: true, clientCode: 'CLI-MOB', role: 'client' }) }));
               await page.route(`${baseUrl}/api/cantiere-media*`, r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ projects: [] }) }));
+              await page.route(`${baseUrl}/api/pri-funds*`, r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, investorProfile: boxMock.investorProfile, verifiedProjects: boxMock.verifiedProjects }) }));
               await page.route(`${baseUrl}/api/pri-ledger*`, r => {
                 if (r.request().method() === 'POST') {
                   return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, action: 'cashout', message: 'I frutti del tuo investimento sono in cammino!', box: boxMock.investmentBoxes[0], summary: boxMock }) });
@@ -811,6 +910,12 @@ async function runMobileChecks() {
               await page.waitForSelector('#pri-cashout-success-modal:not([hidden])');
               for (const e of await evaluateViewportState(page, 'popup-incasso')) allErrors.push(`${tag} ${e}`);
               await page.locator('#btn-close-cashout-success').click();
+
+              await page.locator('#btn-open-add-funds').click();
+              await page.waitForSelector('#pri-add-funds-modal:not([hidden])');
+              for (const e of await evaluateViewportState(page, 'modal-aggiungi-fondi')) allErrors.push(`${tag} ${e}`);
+              await page.locator('#btn-close-add-funds').click();
+
               await page.unroute(`${baseUrl}/api/**`);
             }
           }

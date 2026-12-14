@@ -638,6 +638,144 @@
       flex-wrap: wrap;
     }
 
+    .bw-project-card__stats {
+      font-size: 0.82rem;
+      color: var(--bw-muted);
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .bw-project-card__docs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .bw-btn--sm {
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      flex: 1 1 auto;
+    }
+
+    .bw-portfolio-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: stretch;
+      min-width: 0;
+    }
+
+    .bw-portfolio-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2px;
+      text-align: left;
+      flex: 1 1 240px;
+      min-height: 54px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+    }
+
+    .bw-portfolio-cta__title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .bw-portfolio-cta__sub {
+      font-size: 0.78rem;
+      font-weight: 500;
+      opacity: 0.85;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .bw-status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--bw-border);
+      background: var(--bw-subtle);
+      min-width: 0;
+    }
+
+    .bw-status-strip[hidden] {
+      display: none !important;
+    }
+
+    .bw-contract-box {
+      border: 1px solid var(--bw-border);
+      border-radius: var(--radius-sm);
+      background: var(--bw-subtle);
+      padding: 12px;
+      max-height: 210px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.84rem;
+      line-height: 1.48;
+      color: var(--bw-ink);
+    }
+
+    .bw-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 1px solid var(--bw-border);
+      border-radius: var(--radius-sm);
+      background: var(--bw-surface);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--bw-ink);
+    }
+
+    .bw-check-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 1px;
+      accent-color: var(--bw-ink);
+      cursor: pointer;
+    }
+
+    .bw-chip:disabled,
+    .bw-choice-card:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background: var(--bw-bg);
+    }
+
+    .bw-admin-row {
+      border: 1px solid var(--bw-border);
+      border-radius: var(--radius-md);
+      background: var(--bw-subtle);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .bw-admin-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+      min-width: 0;
+    }
+
     /* GALLERIA FOTO REALI CANTIERE */
     .bw-chips-row {
       display: flex;
@@ -905,7 +1043,7 @@
     </div>
 
     <!-- 1. RIEPILOGO PORTAFOGLIO ESSENZIALE -->
-    <section class="bw-card" aria-label="Riepilogo portafoglio">
+    <section class="bw-card" id="pri-portfolio-card" aria-label="Riepilogo portafoglio">
       <div class="bw-sync-row">
         <span class="bw-sync-pill" id="pri-stripe-status-badge">
           <span class="bw-sync-dot" aria-hidden="true"></span>
@@ -925,6 +1063,32 @@
         <div class="bw-portfolio-amount" id="pri-total-paid">0,00 €</div>
         <h1 class="bw-title" id="home-greeting">Bentornato, Cliente</h1>
         <p class="bw-subtitle" id="pri-last-updated">Nessun versamento registrato (0,00 € reali).</p>
+      </div>
+
+      <div class="bw-portfolio-actions" aria-label="Azioni rapide versamento e pagamento">
+        <button type="button" class="bw-btn bw-btn--primary bw-portfolio-cta" id="btn-open-add-funds">
+          <span class="bw-portfolio-cta__title">Aggiungi fondi</span>
+          <span class="bw-portfolio-cta__sub">Apple Pay · Google Pay · Link · Carta · SEPA · Bonifico</span>
+        </button>
+        <button type="button" class="bw-btn bw-btn--secondary bw-portfolio-cta" id="btn-default-payment-method">
+          <span class="bw-portfolio-cta__title" id="default-pm-btn-title">Collega metodo predefinito</span>
+          <span class="bw-portfolio-cta__sub" id="default-pm-btn-sub">Salva Carta o SEPA su Stripe</span>
+        </button>
+      </div>
+
+      <div class="bw-status-strip" id="pri-contract-status-bar" hidden>
+        <span class="bw-badge bw-badge--action" id="pri-contract-status-badge">Contratto BLUEARROYO S.R.L. accettato</span>
+        <button type="button" class="bw-refresh-btn" id="btn-download-contract-copy">Scarica copia contratto</button>
+      </div>
+
+      <div class="bw-banner bw-banner--ok" id="pri-funds-feedback-ok" role="status" aria-live="polite" hidden>
+        <strong id="pri-funds-feedback-ok-title">Operazione completata</strong>
+        <span id="pri-funds-feedback-ok-text"></span>
+      </div>
+
+      <div class="bw-banner bw-banner--error" id="pri-funds-feedback-err" role="alert" aria-live="polite" hidden>
+        <strong>Avviso pagamento</strong>
+        <span id="pri-funds-feedback-err-text"></span>
       </div>
 
       <div class="bw-ticks" id="pri-portfolio-ticks" aria-hidden="true">
@@ -1005,40 +1169,85 @@
       <div class="bw-projects-grid" id="pri-verified-projects-grid">
         <article class="bw-project-card" data-project-id="villa-greve-chianti">
           <div style="display:flex;flex-direction:column;gap:8px;">
-            <span class="bw-badge">Greve in Chianti (Chianti)</span>
+            <div class="bw-box-top">
+              <span class="bw-badge">Greve in Chianti (Chianti)</span>
+              <span class="bw-badge">Raccolta aperta</span>
+            </div>
             <h3 class="bw-box-title">Villa Greve in Chianti</h3>
             <p class="bw-subtitle">Tenuta rurale storica riconvertita in destinazione ricettiva boutique con camere d’hotel, suite e serviced apartments, ristorante, spa, jacuzzi, piscina, scuderia ed esperienza winery.</p>
           </div>
-          <div class="bw-project-card__roi">
-            <span class="bw-eyebrow">Rendimento</span>
-            <strong>15% – 20% ROI annuale</strong>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="bw-project-card__roi">
+              <span class="bw-eyebrow">Rendimento</span>
+              <strong>15% – 20% ROI annuale</strong>
+            </div>
+            <div class="bw-project-card__docs">
+              <a class="bw-btn bw-btn--primary bw-btn--sm" href="/dossier/villa-greve-in-chianti.pdf" target="_blank" rel="noopener noreferrer">Apri file di vendita (PDF)</a>
+              <a class="bw-btn bw-btn--secondary bw-btn--sm" href="/dossier/villa-greve-in-chianti.pdf" download="Villa-Greve-in-Chianti-Dossier-Toscan-Costruzioni.pdf">Scarica dossier</a>
+            </div>
           </div>
         </article>
 
         <article class="bw-project-card" data-project-id="via-della-billona-lucca">
           <div style="display:flex;flex-direction:column;gap:8px;">
-            <span class="bw-badge">Via della Billona, Lucca</span>
+            <div class="bw-box-top">
+              <span class="bw-badge">Via della Billona, Lucca</span>
+              <span class="bw-badge">Raccolta aperta</span>
+            </div>
             <h3 class="bw-box-title">Via della Billona</h3>
             <p class="bw-subtitle">Complesso rurale storico su oltre 860 m² a circa 4 km dal centro storico di Lucca, con corte e oltre 3 ettari di uliveti. Recupero conservativo in 8–9 appartamenti indipendenti.</p>
           </div>
-          <div class="bw-project-card__roi">
-            <span class="bw-eyebrow">Rendimento</span>
-            <strong>15% – 20% ROI annuale</strong>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="bw-project-card__roi">
+              <span class="bw-eyebrow">Rendimento</span>
+              <strong>15% – 20% ROI annuale</strong>
+            </div>
+            <div class="bw-project-card__docs">
+              <a class="bw-btn bw-btn--primary bw-btn--sm" href="/dossier/via-della-billona-lucca.pdf" target="_blank" rel="noopener noreferrer">Apri file di vendita (PDF)</a>
+              <a class="bw-btn bw-btn--secondary bw-btn--sm" href="/dossier/via-della-billona-lucca.pdf" download="Via-della-Billona-Lucca-Dossier-Toscan-Costruzioni.pdf">Scarica dossier</a>
+            </div>
           </div>
         </article>
 
         <article class="bw-project-card" data-project-id="hotel-boutique-firenze">
           <div style="display:flex;flex-direction:column;gap:8px;">
-            <span class="bw-badge">Firenze</span>
+            <div class="bw-box-top">
+              <span class="bw-badge">Firenze</span>
+              <span class="bw-badge">Raccolta aperta</span>
+            </div>
             <h3 class="bw-box-title">Hotel Boutique Firenze</h3>
             <p class="bw-subtitle">Riqualificazione di un edificio esistente a Firenze in boutique hotel con camere con bagno privato, cucina e sala da pranzo condivisa e terrazza aperta verso il paesaggio.</p>
           </div>
-          <div class="bw-project-card__roi">
-            <span class="bw-eyebrow">Rendimento</span>
-            <strong>15% – 20% ROI annuale</strong>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="bw-project-card__roi">
+              <span class="bw-eyebrow">Rendimento</span>
+              <strong>15% – 20% ROI annuale</strong>
+            </div>
+            <div class="bw-project-card__docs">
+              <a class="bw-btn bw-btn--primary bw-btn--sm" href="/dossier/hotel-boutique-firenze.pdf" target="_blank" rel="noopener noreferrer">Apri file di vendita (PDF)</a>
+              <a class="bw-btn bw-btn--secondary bw-btn--sm" href="/dossier/hotel-boutique-firenze.pdf" download="Hotel-Boutique-Firenze-Dossier-Toscan-Costruzioni.pdf">Scarica dossier</a>
+            </div>
           </div>
         </article>
       </div>
+    </section>
+
+    <!-- 3B. GESTIONE ADMIN TETTI RACCOLTA / SOLD OUT (SOLO ADMIN / DEVELOPER) -->
+    <section class="bw-card" id="pri-admin-projects-section" aria-label="Gestione Raccolta Progetti Admin" hidden>
+      <div class="bw-section-head">
+        <div>
+          <span class="bw-eyebrow">Pannello Amministrazione · 3 Operazioni</span>
+          <h2 class="bw-title" style="margin-top:4px;">Gestione Raccolta e Sold Out</h2>
+        </div>
+        <span class="bw-badge bw-badge--action">Admin</span>
+      </div>
+      <div class="bw-banner bw-banner--error" id="pri-admin-error-box" role="alert" hidden>
+        <span id="pri-admin-error-text"></span>
+      </div>
+      <div class="bw-banner bw-banner--ok" id="pri-admin-ok-box" role="status" hidden>
+        <span id="pri-admin-ok-text"></span>
+      </div>
+      <div class="bw-boxes-list" id="pri-admin-projects-list"></div>
     </section>
 
     <!-- 4. FOTO REALI CANTIERE (/api/cantiere-media) -->
@@ -1065,7 +1274,7 @@
       </div>
 
       <div class="bw-gallery-grid" id="pri-cantiere-gallery">
-        <p class="bw-subtitle" id="pri-cantiere-empty" style="margin:0;">Nessuna fotografia pubblicata per i tuoi cantieri al momento.</p>
+        <p class="bw-subtitle" id="pri-cantiere-empty" style="margin:0;">Nessuna foto reale caricata al momento.</p>
       </div>
     </section>
   </main>
@@ -1073,6 +1282,108 @@
   <footer class="bw-footer">
     <strong>Toscan Costruzioni</strong> · BLUEARROYO S.R.L. · Via Matteo Palmieri 20/R, 50122 Firenze (FI) · P.IVA / C.F. 07480210488 · REA FI-706161 · SDI M5UXCR1
   </footer>
+
+  <!-- MODALE AGGIUNGI FONDI (FLOW 2026 + CONTRATTO 1° INVESTIMENTO) -->
+  <div class="bw-modal-backdrop" id="pri-add-funds-modal" role="dialog" aria-modal="true" aria-labelledby="add-funds-modal-title" hidden>
+    <div class="bw-modal-panel bw-modal-panel--wide">
+      <div class="bw-modal-head">
+        <div>
+          <span class="bw-eyebrow">Nuova Box Investimento (+12 mesi)</span>
+          <h2 class="bw-title" id="add-funds-modal-title" style="font-size:1.25rem;margin-top:2px;">Aggiungi fondi</h2>
+        </div>
+        <button type="button" class="bw-modal-close" id="btn-close-add-funds" aria-label="Chiudi modale aggiungi fondi">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- BLOCCO CONTRATTO (1° INVESTIMENTO OBBLIGATORIO / DAL 2° IN POI BADGE + SCARICA COPIA) -->
+      <div id="add-funds-contract-gate" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="bw-status-strip" id="modal-contract-accepted-strip" hidden>
+          <span class="bw-badge bw-badge--action" id="modal-contract-accepted-text">Contratto BLUEARROYO S.R.L. accettato</span>
+          <button type="button" class="bw-refresh-btn" id="btn-modal-download-contract">Scarica copia contratto</button>
+        </div>
+
+        <div id="modal-contract-sign-block" style="display:flex;flex-direction:column;gap:10px;">
+          <span class="bw-eyebrow">Contratto di Investimento Obbligatorio (1° Investimento)</span>
+          <div class="bw-contract-box" id="modal-contract-fulltext" tabindex="0" aria-label="Testo completo Contratto di Investimento BLUEARROYO S.R.L.">
+            <strong>Contratto di Investimento — BLUEARROYO S.R.L. (Toscan Costruzioni)</strong>
+            <p><strong>1. Parti e Dati Societari Verificati:</strong> BLUEARROYO S.R.L., sede legale Via Matteo Palmieri 20/R, 50122 Firenze (FI), P.IVA / C.F. 07480210488, REA FI-706161, PEC bluearroyosrl@pec.it, Codice SDI M5UXCR1, email info@bluearroyo.it.</p>
+            <p><strong>2. Oggetto e Ciclo Box Investimento (+12 mesi):</strong> Ogni versamento genera una singola Box Investimento nominativa con ciclo di +12 mesi solari dalla registrazione del versamento, destinata esclusivamente alle 3 operazioni ufficiali: Villa Greve in Chianti, Via della Billona (Lucca), Hotel Boutique Firenze.</p>
+            <p><strong>3. Rendimento Annuo Indicativo (15% – 20% ROI):</strong> La fascia indicativa del 15%–20% ROI annuale non costituisce promessa né garanzia di rendimento fisso (art. 11 TUB e art. 2468 c.c.).</p>
+            <p><strong>4. Libera Scelta a 12 Mesi (Reinvestimento o Incasso 100%):</strong> Alla riapertura a +12 mesi scegli liberamente tra reinvestimento in un progetto aperto oppure incasso del 100% del capitale più gli interessi maturati via bonifico tracciabile.</p>
+            <p><strong>5. Tracciabilità AML (D.Lgs. 231/2007) e Artt. 1341–1342 c.c.:</strong> I versamenti provengono esclusivamente da strumenti tracciabili intestati all’investitore. L’accettazione digitale produce copia PDF firmata con hash SHA-256 inviata via email.</p>
+          </div>
+
+          <div class="bw-field">
+            <label class="bw-field__label" for="contract-signer-name">Nome e Cognome Investitore *</label>
+            <input type="text" id="contract-signer-name" class="bw-input" autocomplete="name" placeholder="Nome e Cognome completi" />
+          </div>
+
+          <div class="bw-field">
+            <label class="bw-field__label" for="contract-signer-email">Email Investitore (per invio copia PDF) *</label>
+            <input type="email" id="contract-signer-email" class="bw-input" autocomplete="email" inputmode="email" placeholder="nome@dominio.it" />
+          </div>
+
+          <label class="bw-check-row" for="contract-accept-checkbox">
+            <input type="checkbox" id="contract-accept-checkbox" />
+            <span>Ho letto e accetto il Contratto di Investimento di BLUEARROYO S.R.L.</span>
+          </label>
+
+          <div class="bw-banner bw-banner--error" id="contract-error-box" role="alert" hidden>
+            <span id="contract-error-text"></span>
+          </div>
+
+          <button type="button" class="bw-btn bw-btn--primary" id="btn-accept-contract">
+            Conferma Accettazione Contratto e Invia Copia PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- BLOCCO PROGETTO + IMPORTO + METODO PAGAMENTO -->
+      <div id="add-funds-payment-block" style="display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--bw-border);padding-top:14px;">
+        <div class="bw-banner" id="add-funds-contract-locked-hint">
+          <strong>Firma contratto richiesta prima del 1° versamento</strong>
+          <span>Conferma l’accettazione del Contratto di Investimento BLUEARROYO S.R.L. qui sopra per sbloccare il pagamento.</span>
+        </div>
+
+        <div class="bw-field">
+          <span class="bw-field__label" id="add-funds-proj-label">1. Seleziona Progetto Ufficiale</span>
+          <div class="bw-chips-row" id="add-funds-project-chips" role="radiogroup" aria-labelledby="add-funds-proj-label"></div>
+        </div>
+
+        <div class="bw-field">
+          <label class="bw-field__label" for="add-funds-amount">2. Importo da investire (EUR) *</label>
+          <input type="number" id="add-funds-amount" class="bw-input" min="1" step="1" inputmode="decimal" placeholder="Inserisci importo in EUR" />
+        </div>
+
+        <div class="bw-field">
+          <span class="bw-field__label" id="add-funds-method-label">3. Metodo di pagamento</span>
+          <div class="bw-choice-list" id="add-funds-method-choices" role="radiogroup" aria-labelledby="add-funds-method-label">
+            <button type="button" class="bw-choice-card is-selected" role="radio" aria-checked="true" data-pay-method="stripe_checkout">
+              <strong>Apple Pay · Google Pay · Link · Carta · SEPA</strong>
+              <span class="bw-subtitle" id="add-funds-stripe-sub" style="font-size:0.82rem;">Checkout dinamico Stripe con tutti i metodi EUR attivi (Apple Pay su Safari, Google Pay, Link, Carte, Addebito SEPA).</span>
+            </button>
+            <button type="button" class="bw-choice-card" role="radio" aria-checked="false" data-pay-method="bank_transfer">
+              <strong>Bonifico bancario</strong>
+              <span class="bw-subtitle" style="font-size:0.82rem;">Richiedi coordinate IBAN ufficiali via email all’amministrazione BLUEARROYO S.R.L.</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bw-banner bw-banner--error" id="add-funds-error-box" role="alert" hidden>
+          <span id="add-funds-error-text"></span>
+        </div>
+
+        <div class="bw-box-actions">
+          <button type="button" class="bw-btn bw-btn--secondary" id="btn-cancel-add-funds">Annulla</button>
+          <button type="button" class="bw-btn bw-btn--primary" id="btn-confirm-add-funds">Procedi al pagamento</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- MODALE REINVESTI -->
   <div class="bw-modal-backdrop" id="pri-reinvest-modal" role="dialog" aria-modal="true" aria-labelledby="reinvest-modal-title" hidden>
@@ -1202,6 +1513,13 @@
           location: 'Greve in Chianti (Chianti)',
           typology: 'Tenuta Rurale · Hotel, Suite & Serviced Apartments',
           roiLabel: '15% – 20% ROI annuale',
+          dossierUrl: '/dossier/villa-greve-in-chianti.pdf',
+          dossierDownloadName: 'Villa-Greve-in-Chianti-Dossier-Toscan-Costruzioni.pdf',
+          raisedCents: 0,
+          raisedEur: 0,
+          fundingCapEur: null,
+          manualSoldOut: false,
+          isSoldOut: false,
           summaryIt: 'Trasformazione di una tenuta rurale storica nel paesaggio del Chianti in destinazione ricettiva boutique con camere d’hotel, suite e serviced apartments, ristorante, spa, jacuzzi, piscina, scuderia ed esperienza winery.'
         },
         {
@@ -1210,6 +1528,13 @@
           location: 'Via della Billona, Lucca',
           typology: 'Tenuta Rurale · 8–9 Appartamenti Indipendenti (Short-Term)',
           roiLabel: '15% – 20% ROI annuale',
+          dossierUrl: '/dossier/via-della-billona-lucca.pdf',
+          dossierDownloadName: 'Via-della-Billona-Lucca-Dossier-Toscan-Costruzioni.pdf',
+          raisedCents: 0,
+          raisedEur: 0,
+          fundingCapEur: null,
+          manualSoldOut: false,
+          isSoldOut: false,
           summaryIt: 'Complesso rurale storico su oltre 860 m² a circa 4 km dal centro storico di Lucca, con corte interna e oltre 3 ettari di uliveti. Recupero conservativo in 8–9 appartamenti indipendenti con spazi comuni.'
         },
         {
@@ -1218,6 +1543,13 @@
           location: 'Firenze',
           typology: 'Boutique Hotel',
           roiLabel: '15% – 20% ROI annuale',
+          dossierUrl: '/dossier/hotel-boutique-firenze.pdf',
+          dossierDownloadName: 'Hotel-Boutique-Firenze-Dossier-Toscan-Costruzioni.pdf',
+          raisedCents: 0,
+          raisedEur: 0,
+          fundingCapEur: null,
+          manualSoldOut: false,
+          isSoldOut: false,
           summaryIt: 'Riqualificazione di un edificio esistente a Firenze in boutique hotel con camere con bagno privato, cucina e sala da pranzo condivisa e terrazza aperta sul paesaggio.'
         }
       ];
@@ -1247,11 +1579,14 @@
         selectedReinvestBox: null,
         selectedReinvestProjectId: 'villa-greve-chianti',
         selectedCashoutBox: null,
+        selectedAddFundsProjectId: 'villa-greve-chianti',
+        selectedAddFundsMethod: 'stripe_checkout',
         lastTriggerEl: null,
         pollTimer: null,
         pollInFlight: false,
         mediaInFlight: false,
-        pendingSessionId: ''
+        pendingSessionId: '',
+        pendingSetupSessionId: ''
       };
 
       var mediaBlobUrls = new Map();
@@ -1259,6 +1594,7 @@
       try {
         var urlParams = new URLSearchParams(window.location.search);
         state.pendingSessionId = (urlParams.get('session_id') || '').trim();
+        state.pendingSetupSessionId = (urlParams.get('setup_session_id') || '').trim();
         var clientQ = (urlParams.get('cliente') || urlParams.get('client') || '').trim();
         if (clientQ) {
           document.getElementById('home-greeting').textContent = 'Bentornato, ' + clientQ;
@@ -1377,7 +1713,7 @@
       }
 
       function closeAllModals() {
-        ['pri-reinvest-modal', 'pri-cashout-modal', 'pri-cashout-success-modal', 'pri-photo-lightbox'].forEach(function (id) {
+        ['pri-add-funds-modal', 'pri-reinvest-modal', 'pri-cashout-modal', 'pri-cashout-success-modal', 'pri-photo-lightbox'].forEach(function (id) {
           var el = document.getElementById(id);
           if (el) el.hidden = true;
         });
@@ -1392,6 +1728,79 @@
           closeAllModals();
         }
       });
+
+      function showFundsFeedback(kind, title, text) {
+        var okBox = document.getElementById('pri-funds-feedback-ok');
+        var okTitle = document.getElementById('pri-funds-feedback-ok-title');
+        var okText = document.getElementById('pri-funds-feedback-ok-text');
+        var errBox = document.getElementById('pri-funds-feedback-err');
+        var errText = document.getElementById('pri-funds-feedback-err-text');
+        if (okBox) okBox.hidden = true;
+        if (errBox) errBox.hidden = true;
+        if (kind === 'ok' && okBox) {
+          if (okTitle) okTitle.textContent = title || 'Operazione completata';
+          if (okText) okText.textContent = text || '';
+          okBox.hidden = false;
+        } else if (kind === 'error' && errBox) {
+          if (errText) errText.textContent = text || '';
+          errBox.hidden = false;
+        }
+      }
+
+      function getCurrentVerifiedProjects() {
+        return (state.ledger && Array.isArray(state.ledger.verifiedProjects) && state.ledger.verifiedProjects.length === 3)
+          ? state.ledger.verifiedProjects
+          : VERIFIED_PROJECTS_FALLBACK;
+      }
+
+      function isSafePaymentRedirectUrl(rawUrl) {
+        if (typeof rawUrl !== 'string' || !rawUrl.trim()) return false;
+        try {
+          var parsed = new URL(rawUrl, window.location.origin);
+          if (parsed.origin === window.location.origin) return true;
+          return parsed.protocol === 'https:' && (
+            parsed.hostname === 'checkout.stripe.com' ||
+            parsed.hostname === 'billing.stripe.com'
+          );
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function getFallbackDossierHref(projectId) {
+        if (projectId === 'villa-greve-chianti') return '/dossier/villa-greve-in-chianti.pdf';
+        if (projectId === 'via-della-billona-lucca') return '/dossier/via-della-billona-lucca.pdf';
+        if (projectId === 'hotel-boutique-firenze') return '/dossier/hotel-boutique-firenze.pdf';
+        return '/dossier/' + projectId + '.pdf';
+      }
+
+      function downloadContractCopyPdf() {
+        showFundsFeedback('', '', '');
+        var modalErrBox = document.getElementById('add-funds-error-box');
+        var modalErrTxt = document.getElementById('add-funds-error-text');
+        if (modalErrBox) modalErrBox.hidden = true;
+        fetchBlobWithTimeout('/api/pri-funds?action=contract_pdf', 12000)
+          .then(function (blob) {
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'Contratto-Investimento-BLUEARROYO.pdf';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          })
+          .catch(function (err) {
+            var msg = (err && err.message) ? ('Impossibile scaricare la copia contratto: ' + err.message) : 'Impossibile scaricare la copia contratto.';
+            var modalEl = document.getElementById('pri-add-funds-modal');
+            if (modalEl && !modalEl.hidden && modalErrBox && modalErrTxt) {
+              modalErrTxt.textContent = msg;
+              modalErrBox.hidden = false;
+            } else {
+              showFundsFeedback('error', '', msg);
+            }
+          });
+      }
 
       function renderVerifiedProjects(list) {
         var grid = document.getElementById('pri-verified-projects-grid');
@@ -1408,9 +1817,18 @@
           top.style.flexDirection = 'column';
           top.style.gap = '8px';
 
+          var badgesTop = document.createElement('div');
+          badgesTop.className = 'bw-box-top';
+
           var loc = document.createElement('span');
           loc.className = 'bw-badge';
           loc.textContent = p.location;
+
+          var statusBadge = document.createElement('span');
+          statusBadge.className = 'bw-badge' + (p.isSoldOut ? ' bw-badge--action' : '');
+          statusBadge.textContent = p.isSoldOut ? 'SOLD OUT' : 'Raccolta aperta';
+
+          badgesTop.append(loc, statusBadge);
 
           var h3 = document.createElement('h3');
           h3.className = 'bw-box-title';
@@ -1420,7 +1838,21 @@
           desc.className = 'bw-subtitle';
           desc.textContent = p.summaryIt || '';
 
-          top.append(loc, h3, desc);
+          var stats = document.createElement('span');
+          stats.className = 'bw-project-card__stats';
+          var raisedStr = fmtEuroCents(p.raisedCents || 0);
+          if (p.fundingCapEur !== null && p.fundingCapEur !== undefined && Number(p.fundingCapEur) > 0) {
+            stats.textContent = 'Raccolto: ' + raisedStr + ' / Tetto: ' + fmtEuroCents(Math.round(Number(p.fundingCapEur) * 100));
+          } else {
+            stats.textContent = 'Raccolto: ' + raisedStr + ' · Illimitato';
+          }
+
+          top.append(badgesTop, h3, desc, stats);
+
+          var bottomWrap = document.createElement('div');
+          bottomWrap.style.display = 'flex';
+          bottomWrap.style.flexDirection = 'column';
+          bottomWrap.style.gap = '10px';
 
           var roiRow = document.createElement('div');
           roiRow.className = 'bw-project-card__roi';
@@ -1431,11 +1863,288 @@
           roiVal.textContent = p.roiLabel || '15% – 20% ROI annuale';
           roiRow.append(roiLbl, roiVal);
 
-          card.append(top, roiRow);
+          var docsRow = document.createElement('div');
+          docsRow.className = 'bw-project-card__docs';
+
+          var dossierHref = p.dossierUrl || getFallbackDossierHref(p.projectId);
+          var openBtn = document.createElement('a');
+          openBtn.className = 'bw-btn bw-btn--primary bw-btn--sm';
+          openBtn.href = dossierHref;
+          openBtn.target = '_blank';
+          openBtn.rel = 'noopener noreferrer';
+          openBtn.textContent = 'Apri file di vendita (PDF)';
+
+          var dlBtn = document.createElement('a');
+          dlBtn.className = 'bw-btn bw-btn--secondary bw-btn--sm';
+          dlBtn.href = dossierHref;
+          dlBtn.setAttribute('download', p.dossierDownloadName || (p.projectId + '-dossier.pdf'));
+          dlBtn.textContent = 'Scarica dossier';
+
+          docsRow.append(openBtn, dlBtn);
+          bottomWrap.append(roiRow, docsRow);
+
+          card.append(top, bottomWrap);
           grid.appendChild(card);
         });
         var countEl = document.getElementById('kpi-projects-count');
         if (countEl) countEl.textContent = String(items.length);
+      }
+
+      function renderAdminProjectsSection(data) {
+        var section = document.getElementById('pri-admin-projects-section');
+        var listEl = document.getElementById('pri-admin-projects-list');
+        if (!section || !listEl) return;
+        if (!data || !data.isAdmin) {
+          section.hidden = true;
+          return;
+        }
+        section.hidden = false;
+        listEl.replaceChildren();
+        var projects = getCurrentVerifiedProjects();
+
+        projects.forEach(function (p) {
+          var row = document.createElement('div');
+          row.className = 'bw-admin-row';
+          row.setAttribute('data-admin-project', p.projectId);
+
+          var head = document.createElement('div');
+          head.className = 'bw-box-top';
+
+          var left = document.createElement('div');
+          left.style.display = 'flex';
+          left.style.flexDirection = 'column';
+          left.style.gap = '2px';
+          var title = document.createElement('strong');
+          title.textContent = p.name;
+          var raisedInfo = document.createElement('span');
+          raisedInfo.className = 'bw-subtitle';
+          raisedInfo.style.fontSize = '0.84rem';
+          raisedInfo.textContent = 'Totale raccolto: ' + fmtEuroCents(p.raisedCents || 0) + (p.fundingCapEur ? (' · Tetto attuale: ' + fmtEuroCents(Math.round(Number(p.fundingCapEur) * 100))) : ' · Tetto attuale: Illimitato');
+          left.append(title, raisedInfo);
+
+          var statusPill = document.createElement('span');
+          statusPill.className = 'bw-badge' + (p.isSoldOut ? ' bw-badge--action' : '');
+          statusPill.textContent = p.isSoldOut ? 'SOLD OUT' : 'Aperto';
+          head.append(left, statusPill);
+
+          var controls = document.createElement('div');
+          controls.className = 'bw-admin-controls';
+
+          var capField = document.createElement('div');
+          capField.className = 'bw-field';
+          capField.style.flex = '1 1 200px';
+          var capLbl = document.createElement('label');
+          capLbl.className = 'bw-field__label';
+          var capInputId = 'admin-cap-' + p.projectId;
+          capLbl.setAttribute('for', capInputId);
+          capLbl.textContent = 'Tetto fondo EUR (vuoto = illimitato)';
+          var capInput = document.createElement('input');
+          capInput.type = 'number';
+          capInput.min = '0';
+          capInput.step = '100';
+          capInput.id = capInputId;
+          capInput.className = 'bw-input';
+          capInput.placeholder = 'Illimitato';
+          capInput.value = (p.fundingCapEur !== null && p.fundingCapEur !== undefined && Number(p.fundingCapEur) > 0) ? String(p.fundingCapEur) : '';
+          capField.append(capLbl, capInput);
+
+          var selectedManualSoldOut = Boolean(p.manualSoldOut);
+          var toggleGroup = document.createElement('div');
+          toggleGroup.className = 'bw-chips-row';
+          toggleGroup.setAttribute('role', 'radiogroup');
+          toggleGroup.setAttribute('aria-label', 'Stato manuale ' + p.name);
+
+          var btnOpen = document.createElement('button');
+          btnOpen.type = 'button';
+          btnOpen.className = 'bw-chip' + (!selectedManualSoldOut ? ' is-active' : '');
+          btnOpen.setAttribute('role', 'radio');
+          btnOpen.setAttribute('aria-checked', String(!selectedManualSoldOut));
+          btnOpen.textContent = 'Aperto';
+
+          var btnSold = document.createElement('button');
+          btnSold.type = 'button';
+          btnSold.className = 'bw-chip' + (selectedManualSoldOut ? ' is-active' : '');
+          btnSold.setAttribute('role', 'radio');
+          btnSold.setAttribute('aria-checked', String(selectedManualSoldOut));
+          btnSold.textContent = 'Sold Out';
+
+          btnOpen.addEventListener('click', function () {
+            selectedManualSoldOut = false;
+            btnOpen.classList.add('is-active');
+            btnOpen.setAttribute('aria-checked', 'true');
+            btnSold.classList.remove('is-active');
+            btnSold.setAttribute('aria-checked', 'false');
+          });
+          btnSold.addEventListener('click', function () {
+            selectedManualSoldOut = true;
+            btnSold.classList.add('is-active');
+            btnSold.setAttribute('aria-checked', 'true');
+            btnOpen.classList.remove('is-active');
+            btnOpen.setAttribute('aria-checked', 'false');
+          });
+          toggleGroup.append(btnOpen, btnSold);
+
+          var saveBtn = document.createElement('button');
+          saveBtn.type = 'button';
+          saveBtn.className = 'bw-btn bw-btn--primary bw-btn--sm';
+          saveBtn.textContent = 'Salva progetto';
+          saveBtn.addEventListener('click', function () {
+            var errBox = document.getElementById('pri-admin-error-box');
+            var errTxt = document.getElementById('pri-admin-error-text');
+            var okBox = document.getElementById('pri-admin-ok-box');
+            var okTxt = document.getElementById('pri-admin-ok-text');
+            if (errBox) errBox.hidden = true;
+            if (okBox) okBox.hidden = true;
+            saveBtn.disabled = true;
+
+            var rawCap = (capInput.value || '').trim();
+            var capVal = rawCap === '' ? null : Number(rawCap);
+            if (rawCap !== '' && (!Number.isFinite(capVal) || capVal <= 0)) {
+              if (errTxt) errTxt.textContent = 'Inserisci un tetto positivo in EUR oppure lascia vuoto per illimitato.';
+              if (errBox) errBox.hidden = false;
+              saveBtn.disabled = false;
+              return;
+            }
+
+            fetchJsonWithTimeout('/api/pri-funds', {
+              method: 'POST',
+              credentials: 'same-origin',
+              headers: buildAuthHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify({
+                action: 'admin_update_project',
+                projectId: p.projectId,
+                fundingCapEur: capVal,
+                manualSoldOut: selectedManualSoldOut
+              })
+            }, 10000)
+              .then(function (resp) {
+                if (!resp.ok || !resp.body || !resp.body.ok) {
+                  throw new Error((resp.body && resp.body.error) || 'Aggiornamento non riuscito');
+                }
+                if (resp.body.summary) applyLedgerToUI(resp.body.summary);
+                if (okTxt) okTxt.textContent = 'Impostazioni salvate per ' + p.name + '.';
+                if (okBox) okBox.hidden = false;
+              })
+              .catch(function (err) {
+                if (errTxt) errTxt.textContent = (err && err.message) || 'Errore salvataggio impostazioni progetto';
+                if (errBox) errBox.hidden = false;
+              })
+              .finally(function () {
+                saveBtn.disabled = false;
+              });
+          });
+
+          controls.append(capField, toggleGroup, saveBtn);
+          row.append(head, controls);
+          listEl.appendChild(row);
+        });
+      }
+
+      function renderAddFundsModalState() {
+        var profile = (state.ledger && state.ledger.investorProfile) || {};
+        var contract = profile.contract || {};
+        var isContractAccepted = Boolean(contract.accepted && contract.acceptedAt);
+
+        var acceptedStrip = document.getElementById('modal-contract-accepted-strip');
+        var acceptedTxt = document.getElementById('modal-contract-accepted-text');
+        var signBlock = document.getElementById('modal-contract-sign-block');
+        var lockedHint = document.getElementById('add-funds-contract-locked-hint');
+        var confirmPayBtn = document.getElementById('btn-confirm-add-funds');
+
+        if (isContractAccepted) {
+          if (acceptedStrip) acceptedStrip.hidden = false;
+          if (acceptedTxt) acceptedTxt.textContent = 'Contratto BLUEARROYO S.R.L. accettato il ' + fmtDateIt(contract.acceptedAt);
+          if (signBlock) signBlock.hidden = true;
+          if (lockedHint) lockedHint.hidden = true;
+        } else {
+          if (acceptedStrip) acceptedStrip.hidden = true;
+          if (signBlock) signBlock.hidden = false;
+          if (lockedHint) lockedHint.hidden = false;
+          var signerName = document.getElementById('contract-signer-name');
+          var signerEmail = document.getElementById('contract-signer-email');
+          if (signerName && !signerName.value && state.ledger && state.ledger.clientName && state.ledger.clientName !== state.ledger.clientCode) {
+            signerName.value = state.ledger.clientName;
+          }
+          if (signerEmail && !signerEmail.value && profile.email) {
+            signerEmail.value = profile.email;
+          }
+        }
+
+        var projects = getCurrentVerifiedProjects();
+        var openProjects = projects.filter(function (p) { return !p.isSoldOut; });
+        var currentSelected = projects.find(function (p) { return p.projectId === state.selectedAddFundsProjectId; });
+        if (!currentSelected || currentSelected.isSoldOut) {
+          state.selectedAddFundsProjectId = openProjects[0] ? openProjects[0].projectId : '';
+        }
+
+        var chipsWrap = document.getElementById('add-funds-project-chips');
+        chipsWrap.replaceChildren();
+        projects.forEach(function (p) {
+          var chip = document.createElement('button');
+          chip.type = 'button';
+          var isSelected = !p.isSoldOut && p.projectId === state.selectedAddFundsProjectId;
+          chip.className = 'bw-chip' + (isSelected ? ' is-active' : '');
+          chip.setAttribute('role', 'radio');
+          chip.setAttribute('aria-checked', String(isSelected));
+          chip.setAttribute('data-add-project', p.projectId);
+          chip.disabled = Boolean(p.isSoldOut);
+          if (p.isSoldOut) {
+            chip.setAttribute('aria-disabled', 'true');
+            chip.textContent = p.name + ' · SOLD OUT';
+          } else {
+            chip.textContent = p.name;
+          }
+          chip.addEventListener('click', function () {
+            if (p.isSoldOut) return;
+            state.selectedAddFundsProjectId = p.projectId;
+            chipsWrap.querySelectorAll('.bw-chip').forEach(function (el) {
+              var active = el.getAttribute('data-add-project') === p.projectId;
+              el.classList.toggle('is-active', active);
+              el.setAttribute('aria-checked', String(active));
+            });
+          });
+          chipsWrap.appendChild(chip);
+        });
+
+        var defaultPm = profile.defaultPaymentMethod;
+        var stripeSub = document.getElementById('add-funds-stripe-sub');
+        if (stripeSub) {
+          if (defaultPm && defaultPm.brand) {
+            stripeSub.textContent = 'Metodo predefinito collegato (' + defaultPm.brand + (defaultPm.last4 ? (' •••• ' + defaultPm.last4) : '') + ') + Apple Pay, Google Pay, Link, Carta, SEPA.';
+          } else {
+            stripeSub.textContent = 'Checkout dinamico Stripe con tutti i metodi EUR attivi (Apple Pay su Safari, Google Pay, Link, Carte, Addebito SEPA).';
+          }
+        }
+
+        var methodBtns = document.querySelectorAll('#add-funds-method-choices [data-pay-method]');
+        methodBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-pay-method') === state.selectedAddFundsMethod;
+          btn.classList.toggle('is-selected', active);
+          btn.setAttribute('aria-checked', String(active));
+        });
+
+        if (confirmPayBtn) {
+          confirmPayBtn.disabled = !isContractAccepted || openProjects.length === 0;
+          if (openProjects.length === 0) {
+            confirmPayBtn.textContent = 'Tutti i progetti risultano SOLD OUT';
+          } else if (state.selectedAddFundsMethod === 'bank_transfer') {
+            confirmPayBtn.textContent = 'Richiedi coordinate IBAN ufficiali via email';
+          } else {
+            confirmPayBtn.textContent = 'Procedi al pagamento';
+          }
+        }
+      }
+
+      function openAddFundsModal(triggerEl) {
+        state.lastTriggerEl = triggerEl || null;
+        var err1 = document.getElementById('contract-error-box');
+        var err2 = document.getElementById('add-funds-error-box');
+        if (err1) err1.hidden = true;
+        if (err2) err2.hidden = true;
+        renderAddFundsModalState();
+        var modal = document.getElementById('pri-add-funds-modal');
+        modal.hidden = false;
+        document.getElementById('btn-close-add-funds').focus();
       }
 
       function createMetaCell(label, value) {
@@ -1462,24 +2171,26 @@
           summaryEl.textContent = 'Box ' + box.boxId + ' · Capitale: ' + fmtEuroCents(box.capitalCents) + ' · Seleziona uno dei 3 progetti ufficiali (15% – 20% ROI annuale) per avviare un nuovo ciclo +12 mesi.';
         }
 
-        var projects = (state.ledger && Array.isArray(state.ledger.verifiedProjects) && state.ledger.verifiedProjects.length === 3)
-          ? state.ledger.verifiedProjects
-          : VERIFIED_PROJECTS_FALLBACK;
-        var hasBoxProj = projects.some(function (p) { return p.projectId === box.projectId; });
-        state.selectedReinvestProjectId = hasBoxProj ? box.projectId : projects[0].projectId;
+        var projects = getCurrentVerifiedProjects();
+        var openProjects = projects.filter(function (p) { return !p.isSoldOut; });
+        var hasBoxProj = openProjects.some(function (p) { return p.projectId === box.projectId; });
+        state.selectedReinvestProjectId = hasBoxProj ? box.projectId : (openProjects[0] ? openProjects[0].projectId : '');
 
         var choicesEl = document.getElementById('reinvest-project-choices');
         choicesEl.replaceChildren();
         projects.forEach(function (p) {
           var btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'bw-choice-card' + (p.projectId === state.selectedReinvestProjectId ? ' is-selected' : '');
+          var isSelected = !p.isSoldOut && p.projectId === state.selectedReinvestProjectId;
+          btn.className = 'bw-choice-card' + (isSelected ? ' is-selected' : '');
           btn.setAttribute('role', 'radio');
-          btn.setAttribute('aria-checked', String(p.projectId === state.selectedReinvestProjectId));
+          btn.setAttribute('aria-checked', String(isSelected));
           btn.setAttribute('data-target-project', p.projectId);
+          btn.disabled = Boolean(p.isSoldOut);
+          if (p.isSoldOut) btn.setAttribute('aria-disabled', 'true');
 
           var t = document.createElement('strong');
-          t.textContent = p.name;
+          t.textContent = p.isSoldOut ? (p.name + ' · SOLD OUT') : p.name;
           var sub = document.createElement('span');
           sub.className = 'bw-subtitle';
           sub.style.fontSize = '0.82rem';
@@ -1487,6 +2198,7 @@
           btn.append(t, sub);
 
           btn.addEventListener('click', function () {
+            if (p.isSoldOut) return;
             state.selectedReinvestProjectId = p.projectId;
             choicesEl.querySelectorAll('.bw-choice-card').forEach(function (el) {
               var active = el.getAttribute('data-target-project') === p.projectId;
@@ -1496,6 +2208,15 @@
           });
           choicesEl.appendChild(btn);
         });
+
+        var confirmReinvestBtn = document.getElementById('btn-confirm-reinvest');
+        var reinvestErrBox = document.getElementById('reinvest-error-box');
+        var reinvestErrTxt = document.getElementById('reinvest-error-text');
+        if (confirmReinvestBtn) confirmReinvestBtn.disabled = openProjects.length === 0;
+        if (openProjects.length === 0 && reinvestErrBox && reinvestErrTxt) {
+          reinvestErrTxt.textContent = 'Tutti i 3 progetti ufficiali risultano SOLD OUT al momento. Puoi richiedere l’incasso 100%.';
+          reinvestErrBox.hidden = false;
+        }
 
         var modal = document.getElementById('pri-reinvest-modal');
         modal.hidden = false;
@@ -1733,6 +2454,40 @@
 
         renderVerifiedProjects(data.verifiedProjects);
         renderBoxes(boxes);
+        renderAdminProjectsSection(data);
+
+        var prof = data.investorProfile || {};
+        var pm = prof.defaultPaymentMethod;
+        var pmTitle = document.getElementById('default-pm-btn-title');
+        var pmSub = document.getElementById('default-pm-btn-sub');
+        if (pmTitle && pmSub) {
+          if (pm && pm.brand) {
+            pmTitle.textContent = 'Metodo predefinito: ' + pm.brand + (pm.last4 ? (' •••• ' + pm.last4) : '');
+            pmSub.textContent = 'Gestisci o aggiorna su Stripe Customer Portal';
+          } else if (prof.hasStripeCustomer) {
+            pmTitle.textContent = 'Metodo predefinito';
+            pmSub.textContent = 'Collega o gestisci pagamento su Stripe';
+          } else {
+            pmTitle.textContent = 'Collega metodo predefinito';
+            pmSub.textContent = 'Salva Carta o SEPA su Stripe';
+          }
+        }
+
+        var contractBar = document.getElementById('pri-contract-status-bar');
+        var contractBadge = document.getElementById('pri-contract-status-badge');
+        if (contractBar && contractBadge) {
+          if (prof.contract && prof.contract.accepted && prof.contract.acceptedAt) {
+            contractBadge.textContent = 'Contratto BLUEARROYO S.R.L. accettato il ' + fmtDateIt(prof.contract.acceptedAt);
+            contractBar.hidden = false;
+          } else {
+            contractBar.hidden = true;
+          }
+        }
+
+        var addModal = document.getElementById('pri-add-funds-modal');
+        if (addModal && !addModal.hidden) {
+          renderAddFundsModalState();
+        }
       }
 
       function showMediaWarning(msg) {
@@ -1868,7 +2623,9 @@
             var p = document.createElement('p');
             p.className = 'bw-subtitle';
             p.style.margin = '0';
-            p.textContent = 'Nessuna fotografia disponibile per questo filtro al momento.';
+            p.textContent = state.activeSalFilter === 'ALL'
+              ? 'Nessuna foto reale caricata al momento.'
+              : 'Nessuna foto reale caricata per questa fase al momento.';
             gallery.appendChild(p);
           }
           return;
@@ -2024,6 +2781,44 @@
         }
       }
 
+      function verifySetupSessionReturn(setupSessionId) {
+        if (!setupSessionId) return Promise.resolve();
+        return fetchJsonWithTimeout('/api/pri-funds', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: buildAuthHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({
+            action: 'confirm_setup_session',
+            setupSessionId: setupSessionId
+          })
+        }, 12000)
+          .then(function (resp) {
+            state.pendingSetupSessionId = '';
+            try {
+              var u = new URL(window.location.href);
+              if (u.searchParams.has('setup_session_id')) {
+                u.searchParams.delete('setup_session_id');
+                window.history.replaceState({}, '', u.pathname + u.search + u.hash);
+              }
+            } catch (_) {}
+            if (resp.ok && resp.body) {
+              if (resp.body.summary) applyLedgerToUI(resp.body.summary);
+              if (resp.body.completed) {
+                var pm = resp.body.defaultPaymentMethod;
+                var label = (pm && pm.brand) ? (pm.brand + (pm.last4 ? (' •••• ' + pm.last4) : '')) : 'Stripe';
+                showFundsFeedback('ok', 'Metodo di pagamento collegato', 'Il metodo predefinito (' + label + ') è ora salvato su Stripe per i prossimi versamenti.');
+              } else {
+                showFundsFeedback('error', 'Collegamento non completato', 'Il metodo di pagamento non risulta ancora confermato su Stripe.');
+              }
+            } else {
+              showFundsFeedback('error', 'Verifica metodo non riuscita', (resp.body && resp.body.error) || 'Impossibile verificare il metodo su Stripe.');
+            }
+          })
+          .catch(function (err) {
+            showFundsFeedback('error', 'Errore verifica metodo', (err && err.message) || 'Connessione interrotta durante la verifica del metodo su Stripe.');
+          });
+      }
+
       function bootstrapSession() {
         if (state.bootstrapInFlight) return;
         state.bootstrapInFlight = true;
@@ -2037,6 +2832,9 @@
             if (resp.ok && resp.body && resp.body.authenticated) {
               state.cookieAuthenticated = true;
               fetchPriLedgerRealtime(state.pendingSessionId);
+              if (state.pendingSetupSessionId) {
+                verifySetupSessionReturn(state.pendingSetupSessionId);
+              }
               fetchCantiereMedia();
               ensurePollTimer();
             } else if (resp.status === 401) {
@@ -2110,6 +2908,198 @@
           el.classList.toggle('is-active', el === chip);
         });
         renderCantiereGallery();
+      });
+
+      document.getElementById('btn-open-add-funds').addEventListener('click', function (e) {
+        openAddFundsModal(e.currentTarget);
+      });
+
+      document.getElementById('btn-default-payment-method').addEventListener('click', function () {
+        var btn = document.getElementById('btn-default-payment-method');
+        var prof = (state.ledger && state.ledger.investorProfile) || {};
+        var hasSaved = Boolean(prof.defaultPaymentMethod && prof.defaultPaymentMethod.id);
+        var targetAction = hasSaved ? 'payment_portal' : 'setup_payment_method';
+        btn.disabled = true;
+        showFundsFeedback('', '', '');
+        fetchJsonWithTimeout('/api/pri-funds', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: buildAuthHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({ action: targetAction })
+        }, 12000)
+          .then(function (resp) {
+            if (!resp.ok || !resp.body || !resp.body.ok || !isSafePaymentRedirectUrl(resp.body.url)) {
+              throw new Error((resp.body && resp.body.error) || 'Servizio metodo pagamento non disponibile');
+            }
+            window.location.href = resp.body.url;
+          })
+          .catch(function (err) {
+            showFundsFeedback('error', '', (err && err.message) || 'Errore apertura portale pagamenti Stripe');
+          })
+          .finally(function () {
+            btn.disabled = false;
+          });
+      });
+
+      document.getElementById('btn-download-contract-copy').addEventListener('click', downloadContractCopyPdf);
+      document.getElementById('btn-modal-download-contract').addEventListener('click', downloadContractCopyPdf);
+      document.getElementById('btn-close-add-funds').addEventListener('click', closeAllModals);
+      document.getElementById('btn-cancel-add-funds').addEventListener('click', closeAllModals);
+
+      document.getElementById('add-funds-method-choices').addEventListener('click', function (e) {
+        var card = e.target.closest('[data-pay-method]');
+        if (!card) return;
+        state.selectedAddFundsMethod = card.getAttribute('data-pay-method') || 'stripe_checkout';
+        renderAddFundsModalState();
+      });
+
+      document.getElementById('btn-accept-contract').addEventListener('click', function () {
+        var errBox = document.getElementById('contract-error-box');
+        var errTxt = document.getElementById('contract-error-text');
+        errBox.hidden = true;
+
+        var fullName = (document.getElementById('contract-signer-name').value || '').trim();
+        var email = (document.getElementById('contract-signer-email').value || '').trim();
+        var accepted = Boolean(document.getElementById('contract-accept-checkbox').checked);
+
+        if (!accepted) {
+          errTxt.textContent = 'Devi spuntare "Ho letto e accetto il Contratto di Investimento di BLUEARROYO S.R.L." prima di continuare.';
+          errBox.hidden = false;
+          return;
+        }
+        if (fullName.length < 2) {
+          errTxt.textContent = 'Inserisci Nome e Cognome completi dell’investitore.';
+          errBox.hidden = false;
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          errTxt.textContent = 'Inserisci un indirizzo email valido per ricevere la copia PDF.';
+          errBox.hidden = false;
+          return;
+        }
+
+        var btn = document.getElementById('btn-accept-contract');
+        btn.disabled = true;
+        fetchJsonWithTimeout('/api/pri-funds', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: buildAuthHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({
+            action: 'accept_contract',
+            accepted: true,
+            fullName: fullName,
+            email: email
+          })
+        }, 14000)
+          .then(function (resp) {
+            if (!resp.ok || !resp.body || !resp.body.ok) {
+              throw new Error((resp.body && resp.body.error) || 'Accettazione contratto non riuscita');
+            }
+            if (resp.body.summary) applyLedgerToUI(resp.body.summary);
+            renderAddFundsModalState();
+            if (resp.body.emailSent) {
+              showFundsFeedback('ok', 'Contratto accettato e inviato', 'Copia PDF firmata inviata via email a ' + email + '. Ora puoi completare il versamento.');
+            } else {
+              var mailWarn = resp.body.emailError ? (' (' + resp.body.emailError + ')') : '';
+              var warnMsg = 'Contratto registrato con hash SHA-256, ma invio email copia PDF non riuscito' + mailWarn + '. Scarica comunque la copia PDF con il pulsante qui sopra.';
+              showFundsFeedback('error', 'Contratto registrato · invio email non riuscito', warnMsg);
+              var modalAddErrBox = document.getElementById('add-funds-error-box');
+              var modalAddErrTxt = document.getElementById('add-funds-error-text');
+              if (modalAddErrBox && modalAddErrTxt) {
+                modalAddErrTxt.textContent = warnMsg;
+                modalAddErrBox.hidden = false;
+              }
+            }
+          })
+          .catch(function (err) {
+            errTxt.textContent = (err && err.message) || 'Errore registrazione accettazione contratto';
+            errBox.hidden = false;
+          })
+          .finally(function () {
+            btn.disabled = false;
+          });
+      });
+
+      document.getElementById('btn-confirm-add-funds').addEventListener('click', function () {
+        var errBox = document.getElementById('add-funds-error-box');
+        var errTxt = document.getElementById('add-funds-error-text');
+        errBox.hidden = true;
+
+        var prof = (state.ledger && state.ledger.investorProfile) || {};
+        if (!prof.contract || !prof.contract.accepted) {
+          errTxt.textContent = 'Accetta prima il Contratto di Investimento BLUEARROYO S.R.L.';
+          errBox.hidden = false;
+          return;
+        }
+
+        var projId = state.selectedAddFundsProjectId;
+        if (!projId) {
+          errTxt.textContent = 'Nessun progetto aperto selezionabile al momento.';
+          errBox.hidden = false;
+          return;
+        }
+
+        var amountVal = Number((document.getElementById('add-funds-amount').value || '').trim());
+        if (!Number.isFinite(amountVal) || amountVal < 1 || amountVal > 999999) {
+          errTxt.textContent = 'Inserisci un importo valido in EUR (tra 1 e 999.999 EUR).';
+          errBox.hidden = false;
+          return;
+        }
+
+        var btn = document.getElementById('btn-confirm-add-funds');
+        btn.disabled = true;
+
+        if (state.selectedAddFundsMethod === 'bank_transfer') {
+          fetchJsonWithTimeout('/api/pri-funds', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: buildAuthHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({
+              action: 'bank_transfer_request',
+              projectId: projId,
+              amountEur: amountVal
+            })
+          }, 12000)
+            .then(function (resp) {
+              if (!resp.ok || !resp.body || !resp.body.ok) {
+                throw new Error((resp.body && resp.body.error) || 'Richiesta coordinate IBAN non riuscita');
+              }
+              closeAllModals();
+              showFundsFeedback('ok', 'Richiesta coordinate IBAN inviata', resp.body.message || 'Coordinate richieste via email.');
+            })
+            .catch(function (err) {
+              errTxt.textContent = (err && err.message) || 'Errore richiesta bonifico';
+              errBox.hidden = false;
+            })
+            .finally(function () {
+              btn.disabled = false;
+            });
+          return;
+        }
+
+        fetchJsonWithTimeout('/api/pri-funds', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: buildAuthHeaders({ 'Content-Type': 'application/json' }),
+          body: JSON.stringify({
+            action: 'create_checkout',
+            projectId: projId,
+            amountEur: amountVal
+          })
+        }, 14000)
+          .then(function (resp) {
+            if (!resp.ok || !resp.body || !resp.body.ok || !isSafePaymentRedirectUrl(resp.body.url)) {
+              throw new Error((resp.body && resp.body.error) || 'Impossibile avviare il checkout Stripe');
+            }
+            window.location.href = resp.body.url;
+          })
+          .catch(function (err) {
+            errTxt.textContent = (err && err.message) || 'Errore avvio pagamento Stripe';
+            errBox.hidden = false;
+          })
+          .finally(function () {
+            btn.disabled = false;
+          });
       });
 
       document.getElementById('btn-close-reinvest').addEventListener('click', closeAllModals);

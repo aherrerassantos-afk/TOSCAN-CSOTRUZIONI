@@ -4,6 +4,9 @@ const {
   verifyStripeSignature,
   getDefaultLedgerStore
 } = require('../lib/pri-stripe-ledger');
+const {
+  sendBoxInvestmentConfirmationEmail
+} = require('../lib/pri-box-email');
 
 const MAX_BODY_BYTES = 1048576; // 1 MiB
 
@@ -106,6 +109,59 @@ function createWebhookHandler(deps = {}) {
       const result = await store.applyStripeEvent(event);
       if (!result || !result.ok) {
         return sendJson(res, (result && result.status) || 400, { error: (result && result.error) || 'Evento non valido' });
+      }
+      const evObj = event && event.data && event.data.object;
+      const evMeta = (evObj && evObj.metadata && typeof evObj.metadata === 'object') ? evObj.metadata : {};
+      if (
+        !result.duplicate &&
+        !result.ignored &&
+        event.type === 'checkout.session.completed' &&
+        evMeta.boxType === 'box_investimento' &&
+        (env.RESEND_API_KEY || '').trim()
+      ) {
+        const confirmKeys = [
+          result.txKey || '',
+          evObj.payment_intent ? `pi:${evObj.payment_intent}` : '',
+          evObj.id ? `cs:${evObj.id}` : '',
+          evObj.payment_intent || '',
+          evObj.id || ''
+        ].filter(Boolean);
+        let claimed = true;
+        if (typeof store.claimConfirmationEmail === 'function' && confirmKeys.length > 0) {
+          const claimMail = await store.claimConfirmationEmail(confirmKeys, new Date().toISOString());
+          claimed = Boolean(claimMail && claimMail.claimed);
+        }
+        if (claimed) {
+          try {
+            const prof = (result.clientCode && typeof store.getInvestorProfile === 'function')
+              ? await store.getInvestorProfile(result.clientCode)
+              : null;
+            const mailRes = await sendBoxInvestmentConfirmationEmail({
+              clientCode: result.clientCode || evMeta.investorId || '',
+              clientName: (prof && prof.clientName) || (evObj.customer_details && evObj.customer_details.name) || result.clientCode || '',
+              investorEmail: (evObj.customer_details && evObj.customer_details.email) || evObj.customer_email || (prof && prof.email) || '',
+              projectName: evMeta.projectName || evMeta.project_name || 'Toscan Costruzioni',
+              amountCents: Number(evObj.amount_total || 0),
+              sessionId: evObj.id || result.eventId || '',
+              paidAtIso: new Date((evObj.created ? Number(evObj.created) * 1000 : Date.now())).toISOString()
+            }, { env, fetchImpl: deps.fetchImpl || globalThis.fetch });
+            if (!mailRes || !mailRes.ok) {
+              console.error('[stripe-webhook] Invio email conferma versamento non riuscito:', (mailRes && mailRes.error) || 'unknown');
+              if (typeof store.releaseConfirmationEmail === 'function') {
+                await store.releaseConfirmationEmail(confirmKeys).catch(relErr => {
+                  console.error('[stripe-webhook] Errore rilascio claim email:', relErr && relErr.message);
+                });
+              }
+            }
+          } catch (mailErr) {
+            console.error('[stripe-webhook] Eccezione email conferma versamento:', mailErr && mailErr.message);
+            if (typeof store.releaseConfirmationEmail === 'function') {
+              await store.releaseConfirmationEmail(confirmKeys).catch(relErr => {
+                console.error('[stripe-webhook] Errore rilascio claim email:', relErr && relErr.message);
+              });
+            }
+          }
+        }
       }
       return sendJson(res, 200, {
         received: true,

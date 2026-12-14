@@ -15,3 +15,4 @@ web pague
 palazzina-holding/
 config/progetti.json
 data/storico.json
+.env*

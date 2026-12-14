@@ -591,7 +591,8 @@ test('FileStore e SupabaseStore: persistenza atomica, fail-closed su JSON corrot
     pri_transactions: [],
     pri_stripe_events: [],
     pri_pending_refunds: [],
-    pri_investment_boxes: []
+    pri_investment_boxes: [],
+    pri_project_configs: []
   };
   let seenIgnoreDuplicates = false;
   const mockFetch = async (fullUrl, opts = {}) => {

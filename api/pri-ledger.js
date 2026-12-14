@@ -13,7 +13,8 @@ const {
   maskIban
 } = require('../lib/pri-projects');
 const {
-  sendAdminCashoutEmail
+  sendAdminCashoutEmail,
+  sendBoxInvestmentConfirmationEmail
 } = require('../lib/pri-box-email');
 
 const SESSION_ID_RE = /^cs_(test_|live_)?[A-Za-z0-9_]{8,120}$/;
@@ -224,6 +225,7 @@ function createLedgerHandler(deps = {}) {
       (env.STRIPE_SECRET_KEY || '').trim() &&
       (env.STRIPE_WEBHOOK_SECRET || '').trim()
     );
+    const devClientCode = cleanId(env.PRI_DEVELOPER_CLIENT_CODE || 'DEV-ADMIN') || 'DEV-ADMIN';
 
     let reqUrl;
     try {
@@ -352,7 +354,8 @@ function createLedgerHandler(deps = {}) {
 
           const summary = await store.getClientSummary(tokenCheck.clientCode, {
             stripeConfigured,
-            nowDate
+            nowDate,
+            isAdmin: tokenCheck.clientCode === devClientCode
           });
           return sendJson(res, 200, {
             ok: true,
@@ -416,7 +419,8 @@ function createLedgerHandler(deps = {}) {
 
           const currentSummary = await store.getClientSummary(tokenCheck.clientCode, {
             stripeConfigured,
-            nowDate
+            nowDate,
+            isAdmin: tokenCheck.clientCode === devClientCode
           }).catch(async (err) => {
             await releaseClaim();
             throw err;
@@ -473,10 +477,16 @@ function createLedgerHandler(deps = {}) {
             });
           }
 
-          const summary = await store.getClientSummary(tokenCheck.clientCode, {
-            stripeConfigured,
-            nowDate
-          }).catch(() => currentSummary);
+          let summary = null;
+          try {
+            summary = await store.getClientSummary(tokenCheck.clientCode, {
+              stripeConfigured,
+              nowDate,
+              isAdmin: tokenCheck.clientCode === devClientCode
+            });
+          } catch (sumErr) {
+            console.error('[pri-ledger] Errore rilettura summary post-cashout:', sumErr && sumErr.message);
+          }
           return sendJson(res, 200, {
             ok: true,
             action: 'cashout',
@@ -576,6 +586,7 @@ function createLedgerHandler(deps = {}) {
       const sessionClient = cleanId(
         sessionMeta.client_code ||
         sessionMeta.cliente_id ||
+        sessionMeta.investorId ||
         (sessionObj && sessionObj.client_reference_id) ||
         ''
       );
@@ -608,6 +619,51 @@ function createLedgerHandler(deps = {}) {
               error: 'Impossibile registrare la sessione Stripe verificata'
             });
           }
+          if (!applyRes.duplicate && !applyRes.ignored && sessionMeta.boxType === 'box_investimento' && (env.RESEND_API_KEY || '').trim()) {
+            const confirmKeys = [
+              applyRes.txKey || '',
+              sessionObj.payment_intent ? `pi:${sessionObj.payment_intent}` : '',
+              (sessionObj.id || sessionId) ? `cs:${sessionObj.id || sessionId}` : '',
+              sessionObj.payment_intent || '',
+              sessionObj.id || sessionId
+            ].filter(Boolean);
+            let claimed = true;
+            if (typeof store.claimConfirmationEmail === 'function' && confirmKeys.length > 0) {
+              const claimMail = await store.claimConfirmationEmail(confirmKeys, nowDate.toISOString());
+              claimed = Boolean(claimMail && claimMail.claimed);
+            }
+            if (claimed) {
+              try {
+                const prof = typeof store.getInvestorProfile === 'function'
+                  ? await store.getInvestorProfile(tokenCheck.clientCode)
+                  : null;
+                const mailRes = await sendBoxInvestmentConfirmationEmail({
+                  clientCode: tokenCheck.clientCode,
+                  clientName: (prof && prof.clientName) || sessionMeta.client_name || tokenCheck.clientCode,
+                  investorEmail: (sessionObj.customer_details && sessionObj.customer_details.email) || sessionObj.customer_email || (prof && prof.email) || '',
+                  projectName: sessionMeta.projectName || sessionMeta.project_name || 'Toscan Costruzioni',
+                  amountCents: Number(sessionObj.amount_total || 0),
+                  sessionId: sessionObj.id || sessionId,
+                  paidAtIso: new Date((sessionObj.created ? Number(sessionObj.created) * 1000 : nowMs)).toISOString()
+                }, { env, fetchImpl });
+                if (!mailRes || !mailRes.ok) {
+                  console.error('[pri-ledger] Invio email conferma versamento non riuscito:', (mailRes && mailRes.error) || 'unknown');
+                  if (typeof store.releaseConfirmationEmail === 'function') {
+                    await store.releaseConfirmationEmail(confirmKeys).catch(relErr => {
+                      console.error('[pri-ledger] Errore rilascio claim email:', relErr && relErr.message);
+                    });
+                  }
+                }
+              } catch (mailErr) {
+                console.error('[pri-ledger] Eccezione email conferma versamento:', mailErr && mailErr.message);
+                if (typeof store.releaseConfirmationEmail === 'function') {
+                  await store.releaseConfirmationEmail(confirmKeys).catch(relErr => {
+                    console.error('[pri-ledger] Errore rilascio claim email:', relErr && relErr.message);
+                  });
+                }
+              }
+            }
+          }
         } catch (err) {
           console.error('[pri-ledger] Eccezione registrazione session_id:', {
             clientCode: tokenCheck.clientCode,
@@ -625,7 +681,8 @@ function createLedgerHandler(deps = {}) {
     try {
       const summary = await store.getClientSummary(tokenCheck.clientCode, {
         stripeConfigured,
-        nowDate
+        nowDate,
+        isAdmin: tokenCheck.clientCode === devClientCode
       });
       return sendJson(res, 200, summary);
     } catch (err) {

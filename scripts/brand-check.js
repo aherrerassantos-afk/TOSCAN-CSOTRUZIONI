@@ -255,7 +255,11 @@ if (vercelRaw !== null) {
     const rewrites = Array.isArray(vc.rewrites) ? vc.rewrites : [];
     rewriteSet = new Set(rewrites.map(r => String(r && r.source || '').replace(/^\//, '')).filter(Boolean));
     for (const rw of rewrites) {
-      const dest = String((rw && rw.destination) || '').replace(/^\//, '');
+      const rawDest = String((rw && rw.destination) || '').trim();
+      if (/^https:\/\/kfz8o2drcyghstil\.public\.blob\.vercel-storage\.com\/dossier\/[a-z0-9-]+\.pdf$/.test(rawDest)) {
+        continue;
+      }
+      const dest = rawDest.replace(/^\//, '');
       if (!dest || !fs.existsSync(path.join(ROOT, dest))) {
         fail('vercel.json', `Rewrite ${rw && rw.source} punta a file inesistente: ${dest}`);
       }

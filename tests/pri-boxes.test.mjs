@@ -427,7 +427,8 @@ test('SupabaseStore pri_investment_boxes: persistenza, atomic CAS anti doppio-in
     pri_transactions: [],
     pri_stripe_events: [],
     pri_pending_refunds: [],
-    pri_investment_boxes: []
+    pri_investment_boxes: [],
+    pri_project_configs: []
   };
   let failNextChildInsert = false;
   const mockFetch = createPostgrestMockFetch(tables, {
