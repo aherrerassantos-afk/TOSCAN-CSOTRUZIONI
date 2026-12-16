@@ -406,8 +406,18 @@ test('Tracking GA4 + Meta Pixel shared/v1, CSP vercel.json e rimozione vecchio b
     'index.html deve esporre link alternate a /llms.txt'
   );
   assert.ok(
-    indexRaw.includes("window.BlueArroyoTracking.track('generate_lead'"),
-    'index.html deve emettere generate_lead (GA4 + Meta Pixel Lead)'
+    indexRaw.includes("safeTrack('generate_lead'") && indexRaw.includes('window.BlueArroyoTracking.track(name, params)'),
+    'index.html deve emettere generate_lead (GA4 + Meta Pixel Lead) tramite safeTrack'
+  );
+  const dossierJs = fs.readFileSync(path.join(ROOT, 'dossier-form.js'), 'utf8');
+  const villaRaw = fs.readFileSync(path.join(ROOT, 'villa-greve-in-chianti.html'), 'utf8');
+  assert.ok(
+    dossierJs.includes("track('generate_lead'") && dossierJs.includes("fetch('/api/lead'"),
+    'dossier-form.js deve inviare a /api/lead ed emettere generate_lead'
+  );
+  assert.ok(
+    villaRaw.includes('data-pixel="1150768991036746"') && villaRaw.includes('tracking-consent.js') && villaRaw.includes('/dossier-form.js'),
+    '/villa-greve-in-chianti deve avere Pixel, tracking-consent e dossier-form.js'
   );
   assert.ok(
     /form-action[^;]*https:\/\/www\.facebook\.com/.test(csp),

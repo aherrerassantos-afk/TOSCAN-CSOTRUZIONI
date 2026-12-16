@@ -1987,6 +1987,10 @@ $$('dialog.modal').forEach(function (d) {
 });
 
 /* ---------- Schede progetto (solo progetto ufficiale da PDF) ---------- */
+function safeTrack(name, params) {
+  try { if (window.BlueArroyoTracking && typeof window.BlueArroyoTracking.track === "function") window.BlueArroyoTracking.track(name, params); }
+  catch (e) { console.warn("[tracking]", e && e.message); }
+}
 var PRJ = {
   chianti: { imgs: ['casale-pietra.jpg', 'villa-firenze.jpg'], loc: 'Greve in Chianti (Chianti)', title: 'Villa Greve in Chianti', type: 'agriturismo',
     flag: { it: 'Progetto Ufficiale · Dossier PDF', en: 'Official Project · PDF dossier' },
@@ -2023,7 +2027,7 @@ function openPrj(id) {
     d.appendChild(sm); d.appendChild(pEl); return d;
   }));
   var df = $('form[data-dossier-form]', pm);
-  if (df) { df.reset(); df.dataset.submitting = ''; var dst = $('[data-dossier-status]', df); if (dst) { dst.textContent = ''; dst.classList.remove('is-error'); } var dsb = $('button[type="submit"]', df); if (dsb) dsb.disabled = false; }
+  if (df && df.dataset.submitting !== "1") { df.reset(); df.dataset.submitting = ''; var dst = $('[data-dossier-status]', df); if (dst) { dst.textContent = ''; dst.classList.remove('is-error'); } var dsb = $('button[type="submit"]', df); if (dsb) dsb.disabled = false; }
   $('.modal-inner', pm).scrollTop = 0; openModal(pm);
 }
 track.addEventListener('click', function (e) { var c = e.target.closest('[data-prj]'); if (c) openPrj(c.dataset.prj); });
@@ -2253,7 +2257,7 @@ lf.addEventListener('submit', async function (e) {
   if (submitBtn) submitBtn.disabled = false;
   if (res.ok) {
     if (window.BlueArroyoTracking && typeof window.BlueArroyoTracking.track === 'function') {
-      window.BlueArroyoTracking.track('generate_lead', { source: 'home-form', property_type: payload.type, city: payload.city });
+      safeTrack('generate_lead', { source: 'home-form', property_type: payload.type, city: payload.city });
     }
     toast(MSG[lang].sentT, MSG[lang].sentS);
     lf.reset();
@@ -2272,10 +2276,13 @@ $('#fWa').addEventListener('click', function () {
     phone: $('#fPhone').value.trim(), email: $('#fEmail').value.trim(), note: $('#fNote').value.trim(),
     website: lf.website.value
   };
+  if (lf.dataset.waBusy === "1") return;
+  lf.dataset.waBusy = "1";
   syncLead(payload).then(function (res) {
+    lf.dataset.waBusy = "";
     if (res && res.ok) {
       if (window.BlueArroyoTracking && typeof window.BlueArroyoTracking.track === 'function') {
-        window.BlueArroyoTracking.track('contact', { source: 'home-wa', property_type: payload.type, city: payload.city });
+        safeTrack('contact', { source: 'home-wa', property_type: payload.type, city: payload.city });
       }
     } else {
       console.error('[home-wa] Salvataggio lead CRM non riuscito:', res && res.error);
@@ -2318,7 +2325,7 @@ $('#qSend').addEventListener('click', async function () {
   $('#qWa').href = waHref(body);
   if (res.ok) {
     if (window.BlueArroyoTracking && typeof window.BlueArroyoTracking.track === 'function') {
-      window.BlueArroyoTracking.track('generate_lead', { source: 'quote-modal', property_type: qType || '', city: qPayload.city });
+      safeTrack('generate_lead', { source: 'quote-modal', property_type: qType || '', city: qPayload.city });
     }
     toast(MSG[lang].sentT, MSG[lang].sentS);
   } else {
@@ -2349,7 +2356,7 @@ $('#mcSend').addEventListener('click', async function () {
   $('#mcMail').href = mailHref('[Masterclass] ' + mcTopic, body); $('#mcWa').href = waHref(body);
   if (res.ok) {
     if (window.BlueArroyoTracking && typeof window.BlueArroyoTracking.track === 'function') {
-      window.BlueArroyoTracking.track('generate_lead', { source: 'masterclass-modal', service: mcTopic || 'Masterclass' });
+      safeTrack('generate_lead', { source: 'masterclass-modal', service: mcTopic || 'Masterclass' });
     }
     toast(MSG[lang].sentT, MSG[lang].sentS);
   } else {
