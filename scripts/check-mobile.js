@@ -83,6 +83,7 @@ const DESKTOP_ROUTES = [
 const ROUTES_ALL = [
   { url: '/index.html', name: 'index-it', fullMatrix: true, hasMenu: true },
   { url: '/guida.html', name: 'guida', fullMatrix: true, hasMenu: true },
+  { url: '/villa-greve-in-chianti.html', name: 'villa-greve', fullMatrix: true, hasMenu: true },
   { url: '/tuscany-renovation-contractor.html', name: 'index-en', fullMatrix: true, hasMenu: true },
   { url: '/tuscany-hospitality-investment-general-contractor.html', name: 'hospitality-en', fullMatrix: true, hasMenu: true },
   { url: '/blog.html', name: 'blog-it', fullMatrix: true, hasMenu: true },
@@ -487,10 +488,13 @@ async function runDesktopAndSecurityAudit(browser, baseUrl, allErrors) {
   // Test BA tabs, staircase steps, modals, cookies
   const baTabCount = await page.locator('.ba-tabs button').count();
   const prjCardCount = await page.locator('#hTrack .prj[data-prj]').count();
-  if (baTabCount !== 1 || prjCardCount !== 1) {
-    allErrors.push(`[Desktop-Interactive] Atteso solo 1 progetto ufficiale (Villa Greve in Chianti): trovati ${prjCardCount} card e ${baTabCount} tab BA`);
+  if (baTabCount !== 0 || prjCardCount !== 1) {
+    allErrors.push(`[Desktop-Interactive] Atteso 1 progetto ufficiale (Villa Greve in Chianti) e nessuno slider Prima/Dopo: trovati ${prjCardCount} card e ${baTabCount} tab BA`);
   }
-  await page.locator('.ba-tabs button').first().click();
+  const dossierFormCount = await page.locator('#prjModal form[data-dossier-form]').count();
+  if (dossierFormCount !== 1) {
+    allErrors.push('[Desktop-Interactive] Form Dossier PDF mancante nella scheda Villa Greve');
+  }
   await page.locator('.stair-step').nth(2).click();
   await page.locator('[data-open="contract"]').first().click();
   const ctrText = await page.locator('#contractModal').textContent();

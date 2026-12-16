@@ -43,7 +43,8 @@ a Firenze, Siena, Chianti, Val d'Orcia, Lucca, Versilia, Pisa, Arezzo e Maremma 
 - **Progetto Ufficiale Attivo:** Villa Greve in Chianti (Greve in Chianti, Chianti, Toscana)
 - **Descrizione:** Tenuta rurale storica nel paesaggio del Chianti trasformata in destinazione ricettiva boutique con camere d'hotel, suite, serviced apartments, ristorante, spa, jacuzzi, piscina, scuderia ed esperienza winery.
 - **Dossier PDF Ufficiale:** https://toscancostruzioni.it/dossier/villa-greve-in-chianti.pdf
-- **Struttura Investimento:** Box Investimento nominativa con ciclo di **+12 mesi** solari dalla registrazione del versamento (`15% – 20% ROI annuale` indicativo, senza garanzia di rendimento fisso; alla scadenza libera scelta tra reinvestimento o incasso 100% capitale + interessi maturati).
+- **Pagina dedicata:** https://toscancostruzioni.it/villa-greve-in-chianti
+- **Ruolo di Toscan Costruzioni:** general contractor edile (ristrutturazione e conversione). Le informazioni sull'operazione sono nel dossier PDF ufficiale, richiedibile dal sito.
 - **Contatto Commerciale Ufficiale:** +39 351 038 0392 · toscancostruzioni@bluearroyo.it
 
 ## Dati Ufficiali Verificati
@@ -58,7 +59,8 @@ a Firenze, Siena, Chianti, Val d'Orcia, Lucca, Versilia, Pisa, Arezzo e Maremma 
 ## Pagine Pubbliche Principali
 
 - [Home — General Contractor a Firenze e in Toscana](https://toscancostruzioni.it/)
-- [Il Progetto Ufficiale (`/#progetti`) — 15% – 20% ROI annuale](https://toscancostruzioni.it/#progetti): Villa Greve in Chianti
+- [Villa Greve in Chianti (`/villa-greve-in-chianti`)](https://toscancostruzioni.it/villa-greve-in-chianti): progetto ufficiale, tenuta rurale storica a Greve in Chianti, dossier PDF
+- [Il Progetto Ufficiale (`/#progetti`)](https://toscancostruzioni.it/#progetti): scheda Villa Greve in Chianti
 - [Guida Interattiva "Dove clicco?" (`/guida`)](https://toscancostruzioni.it/guida)
 - [Preventivo Standard PDF e Distinta Voci (`/preventivo-tipo`)](https://toscancostruzioni.it/preventivo-tipo)
 - [Blog & Guida Edilizia + Percorso Step 1–5 (`/blog`)](https://toscancostruzioni.it/blog)

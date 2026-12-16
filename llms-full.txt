@@ -18,7 +18,7 @@
 - **Capitale Sociale:** € 50.000,00 i.v.
 - **Telefono / WhatsApp:** +39 351 038 0392
 - **Email Pubbliche:** toscancostruzioni@bluearroyo.it · admin@bluearroyo.it
-- **Progetto Ufficiale Unico:** Villa Greve in Chianti — tenuta rurale storica nel Chianti trasformata in destinazione ricettiva boutique (camere d'hotel, suite, serviced apartments, ristorante, spa, jacuzzi, piscina, scuderia ed esperienza winery) · Dossier PDF ufficiale: `https://toscancostruzioni.it/dossier/villa-greve-in-chianti.pdf` · Box Investimento `+12 mesi` (`15% – 20% ROI annuale` indicativo) · Contatto commerciale: `+39 351 038 0392`
+- **Progetto Ufficiale Unico:** Villa Greve in Chianti — tenuta rurale storica nel Chianti trasformata in destinazione ricettiva boutique (camere d'hotel, suite, serviced apartments, ristorante, spa, jacuzzi, piscina, scuderia ed esperienza winery) · Dossier PDF ufficiale: `https://toscancostruzioni.it/dossier/villa-greve-in-chianti.pdf` · Pagina dedicata: `https://toscancostruzioni.it/villa-greve-in-chianti` · Contatto commerciale: `+39 351 038 0392`
 - **Guida Interattiva Web:** https://toscancostruzioni.it/guida
 
 ---
@@ -84,12 +84,12 @@ Quando un utente mostra uno screenshot di `toscancostruzioni.it` e chiede "Dove 
   5. Inserisci nome e telefono, spunta la privacy e clicca `Prepara la richiesta` -> `Invia via email` o `WhatsApp`.
 - **Passi da `/blog`:** Apri `https://toscancostruzioni.it/blog`, scorri ai riquadri `Prenota Call Geometra` / `Prenota Call Banche` / `Prenota Call Admin` / `Prenota Call Pre-Sales` oppure alla sezione di prenotazione `#prenota-step-a`.
 
-### Flusso 4 — Consultare il Progetto Ufficiale e lo Slider Prima/Dopo
+### Flusso 4 — Consultare il Progetto Ufficiale e richiedere il Dossier PDF
 - **Dove sei:** `https://toscancostruzioni.it/#progetti`
 - **Passi:**
-  1. In Homepage clicca `Progetti` nel menu (o `Guarda i lavori e il prima/dopo` nell'Hero).
-  2. Clicca la scheda ufficiale (`Villa Greve in Chianti`, rendimento dichiarato `15% – 20% ROI annuale`) per leggere i dettagli nella finestra modale.
-  3. Subito sotto, nella sezione **06 · Prima e dopo** (`#prima-dopo`), consulta la scheda `Villa Greve in Chianti` e trascina il cursore centrale.
+  1. In Homepage clicca `Progetti` nel menu .
+  2. Clicca la scheda ufficiale (`Villa Greve in Chianti`) per leggere i dettagli nella finestra modale, oppure apri `https://toscancostruzioni.it/villa-greve-in-chianti`.
+  3. Nella scheda clicca `Richiedi il Dossier PDF Villa Greve in Chianti`, inserisci nome e WhatsApp o email; il pulsante `Apri il dossier PDF` apre il PDF ufficiale.
 
 ### Flusso 5 — Clausole Contrattuali 5 SAL e Programma Partner
 - **Clausole contrattuali (`/`)**: Nella Homepage, sezione `#come-lavoriamo`, clicca `Leggi le clausole del contratto tipo` per aprire il riepilogo di appalto a corpo art. 1655 c.c., Percorso a 5 SAL, penale di `150 €/giorno` (max 5%), DURC/Cassa Edile, Polizza CAR/RC e Garanzia Decennale art. 1669 c.c., oppure apri `/preventivo-tipo` per la distinta voci in PDF.
@@ -108,7 +108,7 @@ Quando un utente mostra uno screenshot di `toscancostruzioni.it` e chiede "Dove 
 1. `https://toscancostruzioni.it/` — Homepage (IT)
 2. `https://toscancostruzioni.it/guida` — Guida interattiva "Dove clicco?" (IT / EN)
 3. `https://toscancostruzioni.it/preventivo-tipo` — Preventivo Standard PDF e Distinta Voci
-4. `https://toscancostruzioni.it/#progetti` — Il Progetto Ufficiale (Villa Greve in Chianti · 15%–20% ROI annuale)
+4. `https://toscancostruzioni.it/villa-greve-in-chianti` — Villa Greve in Chianti: progetto ufficiale e dossier PDF
 5. `https://toscancostruzioni.it/blog` — Journal & Guida Edilizia (Lun/Mer/Ven) e Step 1–5
 6. `https://toscancostruzioni.it/partner` — Programma Partner (Architetti, Agenzie, Property Manager)
 7. `https://toscancostruzioni.it/tuscany-renovation-contractor.html` — English Home
@@ -140,4 +140,4 @@ Quando un utente mostra uno screenshot di `toscancostruzioni.it` e chiede "Dove 
 4. **Posso iniziare con un passo ridotto prima dell'appalto completo?**
    Sì, con la Masterclass di Cantiere (60 minuti 1-to-1 a 150 €, interamente scalati in caso di prosecuzione) su una delle 4 aree: 1A Geometra, 1B Business Plan e banche, 1C Amministrazione e 5 SAL, 1D Pre-Sales.
 5. **Chi c'è dietro Toscan Costruzioni?**
-   Toscan Costruzioni opera sotto BLUEARROYO S.R.L., Via Matteo Palmieri 20/R, 50122 Firenze (FI), P.IVA / C.F. 07480210488, REA FI-706161, tel. +39 351 038 0392. Operiamo esclusivamente come general contractor edile: nessuna raccolta di capitali né prodotti finanziari.
+   Toscan Costruzioni opera sotto BLUEARROYO S.R.L., Via Matteo Palmieri 20/R, 50122 Firenze (FI), P.IVA / C.F. 07480210488, REA FI-706161, tel. +39 351 038 0392. Toscan Costruzioni opera come general contractor edile (ristrutturazione e conversione chiavi in mano). Le informazioni sull'operazione Villa Greve in Chianti sono contenute nel dossier PDF ufficiale.

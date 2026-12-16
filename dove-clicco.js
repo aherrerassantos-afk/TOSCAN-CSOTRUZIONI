@@ -90,17 +90,17 @@
       id: 'progetti-ufficiali',
       cat: 'documenti',
       url: '/#progetti',
-      badge: { it: 'Progetti · 15%–20% ROI', en: 'Projects · 15%–20% ROI' },
-      title: { it: 'Guarda il Progetto Ufficiale e Prima/Dopo', en: 'View the Official Project & Before/After' },
+      badge: { it: 'Progetti · Dossier PDF', en: 'Projects · PDF dossier' },
+      title: { it: 'Guarda il Progetto Ufficiale e richiedi il Dossier PDF', en: 'View the Official Project & request the PDF dossier' },
       where: { it: 'Menu → Progetti (/#progetti)', en: 'Menu → Projects (/#progetti)' },
       steps: {
         it: [
           'In Home clicca "Progetti" e tocca la scheda ufficiale ("Villa Greve in Chianti") per aprire i dettagli.',
-          'Subito sotto, usa lo slider "Prima e dopo" (#prima-dopo).'
+          'Nella scheda clicca "Richiedi il Dossier PDF Villa Greve in Chianti" oppure apri la pagina /villa-greve-in-chianti.'
         ],
         en: [
           'On Home click "Projects" and tap the official project ("Villa Greve in Chianti") to open specs.',
-          'Drag the "Before and after" slider (#prima-dopo) right below.'
+          'In the card click "Richiedi il Dossier PDF Villa Greve in Chianti" or open the page /villa-greve-in-chianti.'
         ]
       },
       cta: { it: 'Apri il Progetto Ufficiale', en: 'Open Official Project' }

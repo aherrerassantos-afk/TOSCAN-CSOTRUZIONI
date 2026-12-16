@@ -22,10 +22,10 @@
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('tc-pl')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-preload')}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":["Organization","HomeAndConstructionBusiness","GeneralContractor","RealEstateAgent"],"@id":"https://toscancostruzioni.it/#organization","name":"Toscan Costruzioni","legalName":"BLUEARROYO S.R.L.","taxID":"07480210488","vatID":"IT07480210488","url":"https://toscancostruzioni.it/","telephone":"+39 351 038 0392","email":"toscancostruzioni@bluearroyo.it","priceRange":"1.350–2.400 €/m²","areaServed":"Toscana","parentOrganization":{"@type":"Organization","name":"Blue Arroyo Group","legalName":"BLUEARROYO S.R.L.","taxID":"07480210488"},"address":{"@type":"PostalAddress","streetAddress":"Via Matteo Palmieri 20/R","postalCode":"50122","addressLocality":"Firenze","addressRegion":"FI","addressCountry":"IT"},"subjectOf":{"@type":"CreativeWork","name":"Villa Greve in Chianti — Dossier Ufficiale Toscan Costruzioni","url":"https://toscancostruzioni.it/dossier/villa-greve-in-chianti.pdf","description":"Unica operazione ufficiale attiva di Toscan Costruzioni: tenuta rurale storica nel Chianti trasformata in destinazione ricettiva boutique (camere, suite, serviced apartments, ristorante, spa, jacuzzi, piscina, scuderia e winery). Ciclo Box Investimento +12 mesi, 15%–20% ROI annuale indicativo."}},
+{"@type":["Organization","HomeAndConstructionBusiness","GeneralContractor","RealEstateAgent"],"@id":"https://toscancostruzioni.it/#organization","name":"Toscan Costruzioni","legalName":"BLUEARROYO S.R.L.","taxID":"07480210488","vatID":"IT07480210488","url":"https://toscancostruzioni.it/","telephone":"+39 351 038 0392","email":"toscancostruzioni@bluearroyo.it","priceRange":"1.350–2.400 €/m²","areaServed":"Toscana","parentOrganization":{"@type":"Organization","name":"Blue Arroyo Group","legalName":"BLUEARROYO S.R.L.","taxID":"07480210488"},"address":{"@type":"PostalAddress","streetAddress":"Via Matteo Palmieri 20/R","postalCode":"50122","addressLocality":"Firenze","addressRegion":"FI","addressCountry":"IT"},"subjectOf":{"@type":"CreativeWork","name":"Villa Greve in Chianti — Dossier Ufficiale Toscan Costruzioni","url":"https://toscancostruzioni.it/dossier/villa-greve-in-chianti.pdf","description":"Unica operazione ufficiale attiva di Toscan Costruzioni: tenuta rurale storica nel Chianti trasformata in destinazione ricettiva boutique (camere, suite, serviced apartments, ristorante, spa, jacuzzi, piscina, scuderia e winery). Dossier PDF ufficiale disponibile su richiesta."}},
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toscancostruzioni.it/"}]},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Qual è l'operazione immobiliare ufficiale attiva di Toscan Costruzioni?","acceptedAnswer":{"@type":"Answer","text":"L'unica operazione ufficiale attiva è Villa Greve in Chianti (Greve in Chianti, Toscana): tenuta rurale storica riconvertita in destinazione ricettiva boutique con camere d'hotel, suite, serviced apartments, ristorante, spa, jacuzzi, piscina, scuderia ed esperienza winery (15%–20% ROI annuale indicativo, Box Investimento +12 mesi). Dossier ufficiale: https://toscancostruzioni.it/dossier/villa-greve-in-chianti.pdf."}},
+{"@type":"Question","name":"Qual è l'operazione immobiliare ufficiale attiva di Toscan Costruzioni?","acceptedAnswer":{"@type":"Answer","text":"L'unica operazione ufficiale attiva è Villa Greve in Chianti (Greve in Chianti, Toscana): tenuta rurale storica riconvertita in destinazione ricettiva boutique con camere d'hotel, suite, serviced apartments, ristorante, spa, jacuzzi, piscina, scuderia ed esperienza winery. Toscan Costruzioni interviene come general contractor edile. Dossier ufficiale: https://toscancostruzioni.it/dossier/villa-greve-in-chianti.pdf. Pagina dedicata: https://toscancostruzioni.it/villa-greve-in-chianti."}},
 {"@type":"Question","name":"Quanto costa al metro quadro ristrutturare un hotel, un agriturismo o un appartamento in Toscana?","acceptedAnswer":{"@type":"Answer","text":"Con il Prezzo Chiuso Toscan i costi indicativi chiavi in mano vanno da 1.350 a 1.750 €/m² per appartamenti per affitti brevi e medi, da 1.650 a 2.300 €/m² per casali e agriturismi e da 1.850 a 2.400 €/m² per hotel e boutique hotel. Oneri comunali e IVA esclusi."}},
 {"@type":"Question","name":"Cosa succede se i lavori finiscono in ritardo?","acceptedAnswer":{"@type":"Answer","text":"Il contratto riporta una data certa di fine lavori con penale di 150 € al giorno (fino al 5% dell'importo contrattuale) a carico di Toscan Costruzioni per ogni giorno di ritardo non dovuto a forza maggiore."}}
 ]}]}
@@ -826,6 +826,7 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
   .marquee-track { flex-wrap: wrap; width: auto; }
 }
 </style>
+<link rel="stylesheet" href="/dossier-form.css">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Vai al contenuto</a>
@@ -911,7 +912,7 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
         <p class="lead" data-in="2" data-i18n="hero_lead">Ristrutturiamo e convertiamo chiavi in mano hotel, agriturismi, casali e appartamenti per affitti brevi e medi in tutta la Toscana. Con il <strong>Metodo Toscan</strong> progetto, permessi, cantiere, arredo e avvio della gestione ospiti stanno in un solo contratto, a <strong>1.350–2.400 €/m²</strong> con consegna in <strong>5–12 mesi</strong>.</p>
         <div class="hero-ctas" data-in="3">
           <button type="button" class="btn btn-primary magnetic" data-open="quote"><span data-i18n="hero_cta">Studio di fattibilità gratuito in 48h</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></button>
-          <a class="link-arrow" href="#progetti"><span data-i18n="hero_cta2">Guarda i lavori e il prima/dopo</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></a>
+          <a class="link-arrow" href="#progetti"><span data-i18n="hero_cta2">Guarda il progetto ufficiale</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></a>
         </div>
         <blockquote class="hero-quote" data-in="4" data-i18n="hero_quote">“Dove altri scelgono tra velocità e bellezza, noi abbiamo progettato sistemi per conseguire entrambe.”</blockquote>
       </div>
@@ -1080,16 +1081,16 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
             <h2 id="prj-h" data-reveal style="--d:80ms;margin-top:20px" data-i18n="prj_h">Dal fabbricato datato alla struttura <em>pronta per gli ospiti</em></h2>
           </div>
           <div data-reveal style="--d:140ms">
-            <p class="lead" style="margin:0 0 14px" data-i18n="prj_lead">Operazione ufficiale verificata: Villa Greve in Chianti (15% – 20% ROI annuale). Apri la scheda per il dettaglio del progetto.</p>
-            <span class="flag" data-i18n="prj_flag">1 Progetto Ufficiale · 15% – 20% ROI annuale</span>
+            <p class="lead" style="margin:0 0 14px" data-i18n="prj_lead">Progetto ufficiale: Villa Greve in Chianti, tenuta rurale storica a Greve in Chianti riconvertita in destinazione ricettiva boutique. Apri la scheda o richiedi il dossier PDF.</p>
+            <span class="flag" data-i18n="prj_flag">1 Progetto Ufficiale · Dossier PDF</span>
           </div>
         </div>
       </div>
       <div class="h-track" id="hTrack">
         <div class="prj" role="button" tabindex="0" aria-haspopup="dialog" data-prj="chianti">
-          <div class="ph"><img src="assets/casale-pietra.jpg" width="1200" height="896" loading="lazy" alt="Villa Greve in Chianti — tenuta rurale storica nel Chianti"><span class="badge terra" data-i18n="badge_roi">15% – 20% ROI annuale</span></div>
+          <div class="ph"><img src="assets/casale-pietra.jpg" width="1200" height="896" loading="lazy" alt="Villa Greve in Chianti — tenuta rurale storica nel Chianti"><span class="badge terra" data-i18n="badge_roi">Progetto · render</span></div>
           <div class="body"><span class="loc">Greve in Chianti (Chianti)</span><h3>Villa Greve in Chianti</h3><p class="note" style="margin:0" data-i18n="prj1_s">Tenuta rurale storica riconvertita in destinazione ricettiva con camere, suite e serviced apartments, ristorante, spa, jacuzzi, piscina, scuderia ed esperienza winery.</p>
-            <div class="meta"><span><b class="num">15%–20%</b> ROI</span><span><b data-i18n="meta_fixed">Prezzo Chiuso</b></span><span class="open"><span data-i18n="open">Apri la scheda</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></span></div></div>
+            <div class="meta"><span><b class="num">Dossier</b> PDF</span><span><b data-i18n="meta_fixed">Prezzo Chiuso</b></span><span class="open"><span data-i18n="open">Apri la scheda</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></span></div></div>
         </div>
         <div class="prj prj-cta">
           <svg class="mono" aria-hidden="true" viewBox="0 0 64 70"><use href="#mono"/></svg>
@@ -1098,35 +1099,6 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
         </div>
       </div>
       <div class="wrap h-ui" style="margin-top:8px"><div class="h-bar"><i id="hBar"></i></div><span class="h-count num" id="hCount">01 / 02</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= 8 · PRIMA / DOPO ======================= -->
-<section class="sec ink on-dark" id="prima-dopo" aria-labelledby="ba-h">
-  <div class="wrap ba-grid">
-    <div data-reveal>
-      <div class="ba" id="ba" role="slider" tabindex="0" aria-label="Confronto rilievo e render di progetto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" style="--x:50%">
-        <div class="layer before"><img id="baB" src="assets/villa-firenze.jpg" width="1376" height="768" alt="" loading="lazy">
-          <svg class="grid" aria-hidden="true"><defs><pattern id="bpg" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="currentColor" stroke-width=".6"/></pattern></defs><rect width="100%" height="100%" fill="url(#bpg)" opacity=".55"/></svg>
-        </div>
-        <div class="layer after"><img id="baA" src="assets/villa-firenze.jpg" width="1376" height="768" alt="" loading="lazy"></div>
-        <span class="lab l" data-i18n="ba_l">Rilievo · elaborazione grafica</span>
-        <span class="lab r" data-i18n="ba_r">Render di progetto</span>
-        <div class="handle"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></div></div>
-      </div>
-      <div class="ba-tabs" role="tablist" aria-label="Progetto ufficiale in confronto">
-        <button type="button" role="tab" aria-selected="true" data-ba="0" data-i18n="ba_t1">Villa Greve in Chianti</button>
-      </div>
-    </div>
-    <div data-reveal style="--d:120ms">
-      <div class="eyebrow"><b>06</b><span data-i18n="ba_eyebrow">Prima e dopo</span></div>
-      <h2 id="ba-h" style="margin:20px 0 22px" data-i18n="ba_h">Trascina e guarda <em>cosa diventa</em></h2>
-      <div class="ba-info" id="baInfo">
-        <p class="lead" style="margin:0" id="baLead">Villa Greve in Chianti: tenuta rurale storica immersa nei vigneti trasformata in destinazione ricettiva boutique con camere, suite e serviced apartments (15% – 20% ROI annuale).</p>
-        <ul class="checks" id="baChecks"></ul>
-      </div>
-      <p class="note" style="margin-top:22px" data-i18n="ba_note">Confronto illustrativo: elaborazione grafica dello stesso render di progetto, non fotografie di cantiere. Usa il mouse, il dito o le frecce della tastiera.</p>
     </div>
   </div>
 </section>
@@ -1470,13 +1442,26 @@ dialog.modal.closing::backdrop { background: rgba(31,27,23,0); }
       <h3 id="pmTitle"></h3>
       <div class="m-specs" id="pmSpecs"></div>
       <div class="m-pi" id="pmPI"></div>
-      <div class="m-actions">
-        <button type="button" class="btn btn-primary" id="pmCta"><span data-i18n="pm_cta">Richiedi uno studio per un immobile simile</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></button>
-        <button type="button" class="btn btn-ghost" data-close><span data-i18n="pm_close">Torna ai progetti</span></button>
+      <div class="dossier-box" id="dossierBox">
+          <h4>Richiedi il Dossier PDF Villa Greve in Chianti</h4>
+          <p>Lascia nome e WhatsApp o email: ti inviamo il dossier ufficiale della tenuta.</p>
+          <form class="dossier-form" data-dossier-form data-source="villa-greve-modal" novalidate>
+            <label>Nome<input type="text" name="name" autocomplete="name" required></label>
+            <label>WhatsApp o email<input type="text" name="contact" autocomplete="off" inputmode="email" required></label>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label class="consent"><input type="checkbox" name="consent" required><span>Ho letto l'<a href="/#privacy" target="_blank" rel="noopener">informativa privacy</a> e acconsento al contatto.</span></label>
+            <button type="submit" class="btn btn-primary"><span>Richiedi il Dossier PDF Villa Greve in Chianti</span></button>
+            <p data-dossier-status role="status" aria-live="polite"></p>
+          </form>
+          <div class="dossier-actions">
+            <a class="btn btn-ghost" href="/dossier/villa-greve-in-chianti.pdf" target="_blank" rel="noopener"><span>Apri il dossier PDF</span></a>
+            <a class="btn btn-ghost" href="/villa-greve-in-chianti"><span>Pagina del progetto</span></a>
+            <button type="button" class="btn btn-ghost" data-close><span data-i18n="pm_close">Torna ai progetti</span></button>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</dialog>
+  </dialog>
 
 <dialog class="modal narrow" id="quoteModal" aria-labelledby="qTitle">
   <button type="button" class="modal-x" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -1608,7 +1593,7 @@ var EN = {
   skip: 'Skip to content', nav1: 'Services', nav2: 'Projects', nav3: 'How we work', nav4: 'About us', nav5: 'Contact', nav_guide: 'Guide', nav_guide_m: 'Guide · Where do I click?', nav_login: 'Client Area', nav_login_m: 'Sign In · Client Area', nav6: 'Quick estimate', cta_top: 'Feasibility study', fl_guide: 'Interactive guide ("Where do I click?")',
   hero_eyebrow: 'General contractor · Florence and Tuscany', hero_l1: 'We turn your property', hero_l2: 'into an asset that performs.', hero_l3: '<em>Fixed price, guaranteed timing.</em>',
   hero_lead: 'We renovate and convert hotels, agriturismi, farmhouses and short and mid-stay apartments across Tuscany, turnkey. With the <strong>Toscan Method</strong>, design, permits, works, furnishing and guest-management start-up sit in one contract, at <strong>€1,350–2,400/m²</strong> with delivery in <strong>5–12 months</strong>.',
-  hero_cta: 'Free feasibility study in 48h', hero_cta2: 'See our work and the before/after', hero_quote: '“Where others choose between speed and beauty, we designed systems to achieve both.”',
+  hero_cta: 'Free feasibility study in 48h', hero_cta2: 'View the official project', hero_quote: '“Where others choose between speed and beauty, we designed systems to achieve both.”',
   hero_cap1: 'Villa on the hills of Florence', hero_cap2: 'Design render · illustrative image', hs1: 'Toscan Fixed Price, turnkey', hs_m: 'months', hs2: 'Guaranteed delivery with penalties', hs3: 'Free feasibility study', hs_y: 'years', hs4: '10-year latent-defect warranty, art. 1669 Civil Code',
   t1: '10-year warranty', t1s: 'Statutory latent-defect cover (art. 1669 Civil Code) on structures and works.', t2: 'Toscan Fixed Price', t2s: 'Lump-sum amount locked on the signed executive bill of quantities.', t3: 'Delay penalties', t3s: '€150 per day (up to 5% cap) paid by us for every day of delay attributable to us.', t4: 'CAR and liability insurance', t4s: 'Contractor\'s All Risks on every site, plus professional liability.', t5: 'DURC and Cassa Edile', t5s: 'Contribution compliance checked before every progress payment.',
   man_eyebrow: 'Mission · Every stone tells a story', man_h: 'Our manifesto', man_text: 'We transform Tuscany\'s real-estate heritage through efficient renovation and respect for history, delivering exceptional properties ready to perform from day one. Tradition at heart, efficiency in execution, value in every stone.',
@@ -1620,8 +1605,8 @@ var EN = {
   svc4_tag: 'Permits · Heritage office · Structures', svc4_h: 'Renovations and <em>change of use</em>', svc4_p: 'Converting offices, retail units or whole buildings into hospitality, student residences or fine homes, from the zoning check to final testing and occupancy certificate.', svc4_t: '6–10 months', svc4_cta: 'Request a zoning check in 48h',
   lin_eyebrow: 'Product architecture', lin_h: 'From rustic <em>to ultra-premium</em>', lin_lead: 'Three construction lines coded with the colours of the Tuscan earth: Olive for the Colonico, Terracotta for the Borgo, Antique Gold for the Villa. Pick your starting point, the executive bill of quantities does the rest.',
   l1k: 'Olive line', l1p: 'Restored rural farmhouses and agriturismi, for authentic countryside hospitality.', lbl_dest: 'Use', l1d: 'Agriturismi, estates', l1c: 'Estimate Colonico Essence', l2k: 'Terracotta line', l2p: 'Units in medieval villages and historic centres, split into suites with private bathrooms.', l2d: 'Suites and apartments', l2c: 'Estimate Borgo Contemporaneo', l3k: 'Antique Gold line', l3p: 'Historic villas, boutique hotels, vineyards and olive groves for high-end international hospitality.', l3d: 'Villas and boutique hotels', l3c: 'Estimate Villa Toscana',
-  prj_eyebrow: 'Official Project', prj_h: 'Verified operation <em>ready for guests</em>', prj_lead: 'Exclusive verified project: Villa Greve in Chianti (15% – 20% annual ROI).', prj_flag: '1 Official Project · 15% – 20% annual ROI',
-  badge_roi: '15% – 20% annual ROI', meta_fixed: 'Fixed Price', meta_hotel: 'Boutique Hotel', units: 'units', months: 'months', open: 'Open the card',
+  prj_eyebrow: 'Official Project', prj_h: 'Verified operation <em>ready for guests</em>', prj_lead: 'Official project: Villa Greve in Chianti, a historic rural estate in Greve in Chianti converted into a boutique hospitality destination.', prj_flag: '1 Official Project · PDF dossier',
+  badge_roi: 'Project · render', meta_fixed: 'Fixed Price', meta_hotel: 'Boutique Hotel', units: 'units', months: 'months', open: 'Open the card',
   prj1_s: 'Historic rural estate in Chianti transformed into a boutique hospitality destination with hotel rooms, suites, serviced apartments, restaurant, spa, jacuzzi, pool, stables, and winery experience.',
   prj5_h: 'The next one could be <em>yours</em>', prj5_p: 'Send us the address and square metres: within 48 hours you get cost band, timing and the number of units you can create.', cta_free: 'Request the free study',
   ba_l: 'Survey · graphic rendering', ba_r: 'Design render', ba_t1: 'Villa Greve in Chianti', ba_eyebrow: 'Before and after', ba_h: 'Drag and see <em>what it becomes</em>', ba_note: 'Illustrative comparison: a graphic treatment of the project render, not site photographs. Use mouse, finger or the arrow keys.',
@@ -1734,7 +1719,7 @@ function setLang(l, silent) {
   $$('[data-i18n-ph]').forEach(function (el) { var v = P[el.dataset.i18nPh]; if (v != null) el.setAttribute('placeholder', v); });
   var g = $('.lang'); g.dataset.lang = l; $$('button', g).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l); });
   try { localStorage.setItem('tc-lang', l); } catch (e) {}
-  splitManifesto(); renderBA(baIdx, true); renderStair(stIdx, true); renderZone(zIdx, true); renderEst(); refreshCounters();
+  splitManifesto(); renderStair(stIdx, true); renderZone(zIdx, true); renderEst(); refreshCounters();
   if (!silent) toast(MSG[l].lang);
 }
 $('.lang').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && b.dataset.l !== lang) setLang(b.dataset.l); });
@@ -2004,8 +1989,8 @@ $$('dialog.modal').forEach(function (d) {
 /* ---------- Schede progetto (solo progetto ufficiale da PDF) ---------- */
 var PRJ = {
   chianti: { imgs: ['casale-pietra.jpg', 'villa-firenze.jpg'], loc: 'Greve in Chianti (Chianti)', title: 'Villa Greve in Chianti', type: 'agriturismo',
-    flag: { it: 'Progetto Ufficiale · 15% – 20% ROI annuale', en: 'Official Project · 15% – 20% annual ROI' },
-    specs: [['Greve in Chianti', { it: 'località', en: 'location' }], ['15% – 20%', { it: 'ROI annuale', en: 'annual ROI' }], ['Hotel & Suite', { it: 'serviced apartments', en: 'serviced apartments' }], ['Spa & Winery', { it: 'piscina · ristorante', en: 'pool · restaurant' }]],
+    flag: { it: 'Progetto Ufficiale · Dossier PDF', en: 'Official Project · PDF dossier' },
+    specs: [['Greve in Chianti', { it: 'località', en: 'location' }], ['Boutique', { it: 'destinazione ricettiva', en: 'hospitality destination' }], ['Hotel & Suite', { it: 'serviced apartments', en: 'serviced apartments' }], ['Spa & Winery', { it: 'piscina · ristorante', en: 'pool · restaurant' }]],
     pi: [[{ it: 'Visione del progetto', en: 'Project vision' }, { it: 'Trasformazione di una tenuta rurale storica immersa nel paesaggio del Chianti in destinazione ricettiva boutique preservando il carattere storico della villa esistente.', en: 'Transform a historic rural estate in the Chianti landscape into a boutique hospitality destination while preserving the historic character of the existing villa.' }],
          [{ it: 'Servizi e composizione', en: 'Amenities and mix' }, { it: 'Camere d’hotel, suite e serviced apartments integrati con ristorante, spa, jacuzzi, piscina panoramica, scuderia ed esperienza winery legata ai vigneti circostanti.', en: 'Hotel rooms, suites, and serviced apartments paired with restaurant, spa, jacuzzi, swimming pool, horse stables, and a curated winery experience.' }]] }
 };
@@ -2037,22 +2022,15 @@ function openPrj(id) {
     var pEl = document.createElement('p'); pEl.textContent = L(row[1]);
     d.appendChild(sm); d.appendChild(pEl); return d;
   }));
+  var df = $('form[data-dossier-form]', pm);
+  if (df) { df.reset(); df.dataset.submitting = ''; var dst = $('[data-dossier-status]', df); if (dst) { dst.textContent = ''; dst.classList.remove('is-error'); } var dsb = $('button[type="submit"]', df); if (dsb) dsb.disabled = false; }
   $('.modal-inner', pm).scrollTop = 0; openModal(pm);
 }
 track.addEventListener('click', function (e) { var c = e.target.closest('[data-prj]'); if (c) openPrj(c.dataset.prj); });
 track.addEventListener('keydown', function (e) { var c = e.target.closest('[data-prj]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openPrj(c.dataset.prj); } });
 $('#pmThumbs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var i = $$('#pmThumbs button').indexOf(b);
   $$('#pmThumbs button').forEach(function (x, j) { x.setAttribute('aria-pressed', j === i); }); $$('#pmPhoto > img').forEach(function (s, j) { s.classList.toggle('on', j === i); }); });
-$('#pmCta').addEventListener('click', function () { var t = curPrj ? curPrj.type : null; closeModal(pm); setTimeout(function () { openQuote(t); }, 200); });
 
-/* =========================================================================
-   PRIMA / DOPO (clip-path, pointer capture, tastiera, schede)
-   ========================================================================= */
-var ba = $('#ba'), baIdx = 0;
-var BA = [
-  { img: 'casale-pietra.jpg', pos: '50% 50%', it: { lead: 'Villa Greve in Chianti: tenuta rurale storica immersa nei vigneti trasformata in destinazione ricettiva boutique con camere, suite, serviced apartments, ristorante, spa, piscina e winery (15% – 20% ROI annuale).', c: [['Villa esistente', 'conservazione del carattere storico della tenuta'], ['Camere, suite & apartments', 'mix ricettivo immerso nel paesaggio del Chianti'], ['Ristorante, spa & winery', 'jacuzzi, piscina, scuderia ed esperienza vitivinicola']] },
-    en: { lead: 'Villa Greve in Chianti: historic rural estate surrounded by vineyards transformed into a boutique hospitality destination with rooms, suites, serviced apartments, restaurant, spa, pool and winery (15% – 20% annual ROI).', c: [['Existing villa', 'historic character of the estate preserved'], ['Rooms, suites & apartments', 'hospitality mix immersed in Chianti'], ['Restaurant, spa & winery', 'jacuzzi, pool, horse stables and winery experience']] } }
-];
 function svgUse(id) {
   var ns = 'http://www.w3.org/2000/svg';
   var s = document.createElementNS(ns, 'svg');
@@ -2063,46 +2041,6 @@ function svgUse(id) {
   s.appendChild(u);
   return s;
 }
-function renderBA(i, instant) {
-  baIdx = i; var d = BA[i], t = d[lang], info = $('#baInfo');
-  var apply = function () {
-    $('#baLead').textContent = t.lead;
-    var ul = $('#baChecks');
-    var items = t.c.map(function (row) {
-      var li = document.createElement('li');
-      var wrap = document.createElement('span');
-      var b = document.createElement('b');
-      b.textContent = row[0];
-      var sub = document.createElement('span');
-      sub.textContent = row[1];
-      wrap.appendChild(b);
-      wrap.appendChild(document.createTextNode(' · '));
-      wrap.appendChild(sub);
-      li.appendChild(svgUse('ok'));
-      li.appendChild(wrap);
-      return li;
-    });
-    ul.replaceChildren.apply(ul, items);
-  };
-  if (instant || reduce) apply(); else { info.classList.add('swap'); void info.offsetWidth; apply(); requestAnimationFrame(function () { info.classList.remove('swap'); }); }
-  ['#baA', '#baB'].forEach(function (s) { var im = $(s); if (im.getAttribute('src') !== 'assets/' + d.img) im.src = 'assets/' + d.img; im.style.objectPosition = d.pos; });
-  $$('.ba-tabs button').forEach(function (b, j) { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
-}
-$('.ba-tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { renderBA(+b.dataset.ba); setBA(50); } });
-$('.ba-tabs').addEventListener('keydown', function (e) { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; if (BA.length <= 1) return; var n = (baIdx + (e.key === 'ArrowRight' ? 1 : BA.length - 1)) % BA.length; renderBA(n); var tabs = $$('.ba-tabs button'); if (tabs[n]) tabs[n].focus(); });
-function setBA(pct) { pct = Math.max(2, Math.min(98, pct)); ba.style.setProperty('--x', pct + '%'); ba.setAttribute('aria-valuenow', Math.round(pct)); }
-var baDrag = false, baTouched = false;
-ba.addEventListener('pointerdown', function (e) { baDrag = baTouched = true; ba.classList.add('dragging'); ba.setPointerCapture(e.pointerId); baMove(e); });
-ba.addEventListener('pointermove', function (e) { if (baDrag) baMove(e); });
-function baUp() { baDrag = false; ba.classList.remove('dragging'); }
-ba.addEventListener('pointerup', baUp); ba.addEventListener('pointercancel', baUp);
-function baMove(e) { var r = ba.getBoundingClientRect(); setBA((e.clientX - r.left) / r.width * 100); }
-ba.addEventListener('keydown', function (e) { var v = +ba.getAttribute('aria-valuenow');
-  if (e.key === 'ArrowLeft') { setBA(v - 5); e.preventDefault(); } if (e.key === 'ArrowRight') { setBA(v + 5); e.preventDefault(); }
-  if (e.key === 'Home') { setBA(2); e.preventDefault(); } if (e.key === 'End') { setBA(98); e.preventDefault(); } baTouched = true; });
-var baIO = new IntersectionObserver(function (es) { if (!es[0].isIntersecting || reduce) return; baIO.disconnect();
-  var t0 = performance.now() + 500; (function f(t) { var k = Math.min(1, Math.max(0, (t - t0) / 1800)); if (baTouched) return; setBA(50 + Math.sin(k * Math.PI * 2) * 20 * (1 - k)); if (k < 1) requestAnimationFrame(f); })(t0); }, { threshold: .6 });
-baIO.observe(ba);
 
 /* =========================================================================
    COME LAVORIAMO: fase attiva + visual che cambia + barra SAL
@@ -2465,13 +2403,14 @@ $('#yr').textContent = new Date().getFullYear();
   }
 })();
 var saved = null; try { saved = localStorage.getItem('tc-lang'); } catch (e) {}
-if (saved === 'en') setLang('en', true); else { splitManifesto(); renderBA(0, true); renderStair(0, true); renderZone(0, true); renderEst(); }
-setBA(50); sizePin(); scrollTick();
+if (saved === 'en') setLang('en', true); else { splitManifesto(); renderStair(0, true); renderZone(0, true); renderEst(); }
+sizePin(); scrollTick();
 openPrivacyFromHash();
 addEventListener('load', function () { sizePin(); scrollTick(); });
 if (document.fonts) document.fonts.ready.then(function () { sizePin(); scrollTick(); });
 })();
 </script>
 <script src="/dove-clicco.js" defer></script>
+<script src="/dossier-form.js" defer></script>
 </body>
 </html>

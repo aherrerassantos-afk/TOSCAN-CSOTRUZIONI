@@ -1,0 +1,20 @@
+/* Form dossier PDF: solo variabili del brand Toscan */
+.dossier-box { background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--terracotta); border-radius: var(--radius, 2px); padding: 22px; width: 100%; max-width: 100%; margin-top: 20px; }
+.dossier-box h3, .dossier-box h4 { font-family: var(--serif, var(--font-serif, Georgia, serif)); font-weight: 600; font-size: 1.25rem; line-height: 1.2; margin: 0 0 6px; color: var(--ink); }
+.dossier-box p { margin: 0 0 14px; color: var(--muted); max-width: 60ch; }
+.dossier-form { display: grid; gap: 12px; }
+.dossier-form label { display: grid; gap: 6px; font-size: 0.9rem; font-weight: 500; color: var(--ink); min-width: 0; }
+.dossier-form input[type="text"], .dossier-form input[type="email"], .dossier-form input[type="tel"] { width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--border-control); border-radius: var(--radius, 2px); background: var(--stone); color: var(--ink); font: inherit; }
+.dossier-form input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.dossier-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.dossier-form .consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 0.85rem; }
+.dossier-form .consent input { flex: 0 0 24px; width: 24px; height: 24px; margin-top: 2px; }
+.dossier-form .consent a { text-decoration: underline; }
+.dossier-form button[type="submit"] { width: 100%; min-height: 56px; white-space: normal; text-align: center; }
+.dossier-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.dossier-actions .btn { white-space: normal; text-align: center; max-width: 100%; }
+[data-dossier-status] { min-height: 1.4em; font-size: 0.9rem; color: var(--olive); margin: 0; }
+[data-dossier-status].is-error { color: var(--terracotta-hover, var(--terracotta)); }
+.render-fig { margin: 24px 0 0; border: 1px solid var(--line); border-radius: var(--radius, 2px); background: var(--paper); overflow: hidden; }
+.render-fig img { width: 100%; height: auto; object-fit: contain; display: block; }
+.render-fig figcaption { padding: 10px 14px; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); }

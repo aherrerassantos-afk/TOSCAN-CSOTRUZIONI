@@ -13,6 +13,7 @@
   ],
   "rewrites": [
     { "source": "/guida", "destination": "/guida.html" },
+    { "source": "/villa-greve-in-chianti", "destination": "/villa-greve-in-chianti.html" },
     { "source": "/foglio-lavori", "destination": "/foglio-lavori.html" },
     { "source": "/data-room", "destination": "/data-room.html" },
     { "source": "/preventivo-tipo", "destination": "/preventivo-tipo.html" },
