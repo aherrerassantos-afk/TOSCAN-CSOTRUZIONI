@@ -485,7 +485,12 @@ async function runDesktopAndSecurityAudit(browser, baseUrl, allErrors) {
   }
 
   // Test BA tabs, staircase steps, modals, cookies
-  await page.locator('.ba-tabs button').nth(1).click();
+  const baTabCount = await page.locator('.ba-tabs button').count();
+  const prjCardCount = await page.locator('#hTrack .prj[data-prj]').count();
+  if (baTabCount !== 1 || prjCardCount !== 1) {
+    allErrors.push(`[Desktop-Interactive] Atteso solo 1 progetto ufficiale (Villa Greve in Chianti): trovati ${prjCardCount} card e ${baTabCount} tab BA`);
+  }
+  await page.locator('.ba-tabs button').first().click();
   await page.locator('.stair-step').nth(2).click();
   await page.locator('[data-open="contract"]').first().click();
   const ctrText = await page.locator('#contractModal').textContent();
@@ -558,9 +563,7 @@ async function runDesktopAndSecurityAudit(browser, baseUrl, allErrors) {
       }
     },
     verifiedProjects: [
-      { projectId: 'villa-greve-chianti', name: 'Villa Greve in Chianti', location: 'Greve in Chianti (Chianti)', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Tenuta rurale storica nel Chianti.', dossierUrl: '/dossier/villa-greve-in-chianti.pdf', dossierDownloadName: 'Villa-Greve-in-Chianti-Dossier-Toscan-Costruzioni.pdf', raisedEur: 10000, fundingCapEur: null, manualSoldOut: false, isSoldOut: false },
-      { projectId: 'via-della-billona-lucca', name: 'Via della Billona', location: 'Via della Billona, Lucca', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Complesso rurale storico a Lucca.', dossierUrl: '/dossier/via-della-billona-lucca.pdf', dossierDownloadName: 'Via-della-Billona-Lucca-Dossier-Toscan-Costruzioni.pdf', raisedEur: 5000, fundingCapEur: null, manualSoldOut: false, isSoldOut: false },
-      { projectId: 'hotel-boutique-firenze', name: 'Hotel Boutique Firenze', location: 'Firenze', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Boutique hotel a Firenze.', dossierUrl: '/dossier/hotel-boutique-firenze.pdf', dossierDownloadName: 'Hotel-Boutique-Firenze-Dossier-Toscan-Costruzioni.pdf', raisedEur: 25000, fundingCapEur: 25000, manualSoldOut: false, isSoldOut: true }
+      { projectId: 'villa-greve-chianti', name: 'Villa Greve in Chianti', location: 'Greve in Chianti (Chianti)', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Tenuta rurale storica nel Chianti.', dossierUrl: '/dossier/villa-greve-in-chianti.pdf', dossierDownloadName: 'Villa-Greve-in-Chianti-Dossier-Toscan-Costruzioni.pdf', raisedEur: 10000, fundingCapEur: null, manualSoldOut: false, isSoldOut: false }
     ],
     investmentBoxes: [
       {
@@ -580,9 +583,9 @@ async function runDesktopAndSecurityAudit(browser, baseUrl, allErrors) {
       },
       {
         boxId: 'BOX-ARCH-1',
-        projectId: 'via-della-billona-lucca',
-        projectName: 'Via della Billona',
-        projectLocation: 'Via della Billona, Lucca',
+        projectId: 'villa-greve-chianti',
+        projectName: 'Villa Greve in Chianti',
+        projectLocation: 'Greve in Chianti (Chianti)',
         capitalCents: 500000,
         roiAnnualPercent: 15,
         roiLabel: '15% – 20% ROI annuale',
@@ -710,17 +713,21 @@ async function runDesktopAndSecurityAudit(browser, baseUrl, allErrors) {
     allErrors.push('[Desktop-StatoCantiere] Box errore foto visibile con 0 foto');
   }
   const dossierLinkCount = await page.locator('#pri-verified-projects-grid a[href^="/dossier/"]').count();
-  if (dossierLinkCount < 6) {
-    allErrors.push(`[Desktop-StatoCantiere] Attesi almeno 6 link dossier (Apri + Scarica x 3 progetti), trovati ${dossierLinkCount}`);
+  if (dossierLinkCount < 2) {
+    allErrors.push(`[Desktop-StatoCantiere] Attesi almeno 2 link dossier (Apri + Scarica x 1 progetto), trovati ${dossierLinkCount}`);
+  }
+  const removedProjectCards = await page.locator('#pri-verified-projects-grid [data-project-id="via-della-billona-lucca"], #pri-verified-projects-grid [data-project-id="hotel-boutique-firenze"]').count();
+  if (removedProjectCards > 0) {
+    allErrors.push('[Desktop-StatoCantiere] Progetti dismessi (Billona / Hotel Boutique) ancora presenti nella griglia');
   }
   await page.locator('#btn-open-add-funds').click();
   await page.waitForSelector('#pri-add-funds-modal:not([hidden])');
   for (const e of await evaluateViewportState(page, 'stato-cantiere-add-funds-desktop')) {
     allErrors.push(`[Desktop-StatoCantiere | add-funds] ${e}`);
   }
-  const soldOutChipDisabled = await page.locator('#add-funds-project-chips [data-add-project="hotel-boutique-firenze"]').isDisabled();
-  if (!soldOutChipDisabled) {
-    allErrors.push('[Desktop-StatoCantiere] Chip SOLD OUT non disabilitato nel modale Aggiungi fondi');
+  const chiantiChipEnabled = await page.locator('#add-funds-project-chips [data-add-project="villa-greve-chianti"]').isEnabled();
+  if (!chiantiChipEnabled) {
+    allErrors.push('[Desktop-StatoCantiere] Chip Villa Greve in Chianti non abilitato nel modale Aggiungi fondi');
   }
   await page.fill('#contract-signer-name', 'Cliente Test');
   await page.fill('#contract-signer-email', 'cliente@test.it');
@@ -863,9 +870,7 @@ async function runMobileChecks() {
                   contract: { accepted: false, contractVersion: 'TOSCAN-INV-2026-v1', acceptedAt: '', contractHash: '' }
                 },
                 verifiedProjects: [
-                  { projectId: 'villa-greve-chianti', name: 'Villa Greve in Chianti', location: 'Greve in Chianti (Chianti)', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Tenuta rurale storica nel Chianti.', dossierUrl: '/dossier/villa-greve-in-chianti.pdf', dossierDownloadName: 'Villa-Greve-in-Chianti-Dossier-Toscan-Costruzioni.pdf', raisedEur: 10000, fundingCapEur: null, manualSoldOut: false, isSoldOut: false },
-                  { projectId: 'via-della-billona-lucca', name: 'Via della Billona', location: 'Via della Billona, Lucca', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Complesso rurale storico a Lucca.', dossierUrl: '/dossier/via-della-billona-lucca.pdf', dossierDownloadName: 'Via-della-Billona-Lucca-Dossier-Toscan-Costruzioni.pdf', raisedEur: 5000, fundingCapEur: null, manualSoldOut: false, isSoldOut: false },
-                  { projectId: 'hotel-boutique-firenze', name: 'Hotel Boutique Firenze', location: 'Firenze', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Boutique hotel a Firenze.', dossierUrl: '/dossier/hotel-boutique-firenze.pdf', dossierDownloadName: 'Hotel-Boutique-Firenze-Dossier-Toscan-Costruzioni.pdf', raisedEur: 25000, fundingCapEur: 25000, manualSoldOut: false, isSoldOut: true }
+                  { projectId: 'villa-greve-chianti', name: 'Villa Greve in Chianti', location: 'Greve in Chianti (Chianti)', roiLabel: '15% – 20% ROI annuale', summaryIt: 'Tenuta rurale storica nel Chianti.', dossierUrl: '/dossier/villa-greve-in-chianti.pdf', dossierDownloadName: 'Villa-Greve-in-Chianti-Dossier-Toscan-Costruzioni.pdf', raisedEur: 10000, fundingCapEur: null, manualSoldOut: false, isSoldOut: false }
                 ],
                 investmentBoxes: [
                   {

@@ -91,19 +91,19 @@
       cat: 'documenti',
       url: '/#progetti',
       badge: { it: 'Progetti · 15%–20% ROI', en: 'Projects · 15%–20% ROI' },
-      title: { it: 'Guarda i 3 Progetti Ufficiali e Prima/Dopo', en: 'View the 3 Official Projects & Before/After' },
+      title: { it: 'Guarda il Progetto Ufficiale e Prima/Dopo', en: 'View the Official Project & Before/After' },
       where: { it: 'Menu → Progetti (/#progetti)', en: 'Menu → Projects (/#progetti)' },
       steps: {
         it: [
-          'In Home clicca "Progetti" e tocca una delle 3 schede ufficiali ("Villa Greve in Chianti", "Via della Billona", "Hotel Boutique Firenze") per aprire i dettagli.',
+          'In Home clicca "Progetti" e tocca la scheda ufficiale ("Villa Greve in Chianti") per aprire i dettagli.',
           'Subito sotto, usa lo slider "Prima e dopo" (#prima-dopo).'
         ],
         en: [
-          'On Home click "Projects" and tap any of the 3 official projects ("Villa Greve in Chianti", "Via della Billona", "Hotel Boutique Firenze") to open specs.',
+          'On Home click "Projects" and tap the official project ("Villa Greve in Chianti") to open specs.',
           'Drag the "Before and after" slider (#prima-dopo) right below.'
         ]
       },
-      cta: { it: 'Apri i 3 Progetti', en: 'Open Official Projects' }
+      cta: { it: 'Apri il Progetto Ufficiale', en: 'Open Official Project' }
     },
     {
       id: 'partner-kit',

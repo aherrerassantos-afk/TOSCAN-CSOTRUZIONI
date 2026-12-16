@@ -1,6 +1,6 @@
 # Toscan Costruzioni — Gruppo Blue Arroyo (llms.txt)
 # Standard: https://llmstxt.org
-# Updated: 2026-12-11
+# Updated: 2026-12-16
 
 > Toscan Costruzioni, parte del Gruppo Blue Arroyo (BLUEARROYO S.R.L.), è il General Contractor
 > con sede a Firenze specializzato nella ristrutturazione e conversione chiavi in mano di
@@ -38,6 +38,14 @@ a Firenze, Siena, Chianti, Val d'Orcia, Lucca, Versilia, Pisa, Arezzo e Maremma 
 - **Masterclass di Cantiere (`150 €`, scalati al 100%):** Sessione individuale di 60 minuti 1-to-1 (1A Geometra e parte tecnica, 1B Business plan e banche, 1C Amministrazione cantiere e 5 SAL, 1D Pre-Sales).
 - **Ciclo Blue Arroyo:** 1. Toscan Costruzioni crea il bene · 2. itassistance lo protegge (CIN, Questura, tariffe) · 3. Blue Arroyo Cleaning / PBA lo allestisce (biancheria lavata a 90°C) · 4. SmartsBookings lo riempie di ospiti (payout 85% al proprietario).
 
+## Operazione Ufficiale Unica: Villa Greve in Chianti
+
+- **Progetto Ufficiale Attivo:** Villa Greve in Chianti (Greve in Chianti, Chianti, Toscana)
+- **Descrizione:** Tenuta rurale storica nel paesaggio del Chianti trasformata in destinazione ricettiva boutique con camere d'hotel, suite, serviced apartments, ristorante, spa, jacuzzi, piscina, scuderia ed esperienza winery.
+- **Dossier PDF Ufficiale:** https://toscancostruzioni.it/dossier/villa-greve-in-chianti.pdf
+- **Struttura Investimento:** Box Investimento nominativa con ciclo di **+12 mesi** solari dalla registrazione del versamento (`15% – 20% ROI annuale` indicativo, senza garanzia di rendimento fisso; alla scadenza libera scelta tra reinvestimento o incasso 100% capitale + interessi maturati).
+- **Contatto Commerciale Ufficiale:** +39 351 038 0392 · toscancostruzioni@bluearroyo.it
+
 ## Dati Ufficiali Verificati
 
 - **Soggetto Giuridico:** BLUEARROYO S.R.L.
@@ -50,7 +58,7 @@ a Firenze, Siena, Chianti, Val d'Orcia, Lucca, Versilia, Pisa, Arezzo e Maremma 
 ## Pagine Pubbliche Principali
 
 - [Home — General Contractor a Firenze e in Toscana](https://toscancostruzioni.it/)
-- [I 3 Progetti Ufficiali (`/#progetti`) — 15% – 20% ROI annuale](https://toscancostruzioni.it/#progetti): Villa Greve in Chianti, Via della Billona (Lucca), Hotel Boutique Firenze
+- [Il Progetto Ufficiale (`/#progetti`) — 15% – 20% ROI annuale](https://toscancostruzioni.it/#progetti): Villa Greve in Chianti
 - [Guida Interattiva "Dove clicco?" (`/guida`)](https://toscancostruzioni.it/guida)
 - [Preventivo Standard PDF e Distinta Voci (`/preventivo-tipo`)](https://toscancostruzioni.it/preventivo-tipo)
 - [Blog & Guida Edilizia + Percorso Step 1–5 (`/blog`)](https://toscancostruzioni.it/blog)

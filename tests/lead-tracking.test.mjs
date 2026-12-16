@@ -261,7 +261,7 @@ test('api/lead.js: invia POST S2S verso Holding con site=toscan, canale=FORM_TOS
       email: 'MARIO@EXAMPLE.COM',
       city: 'Firenze',
       sqm: '320',
-      project: 'Hotel Boutique',
+      project: 'Villa Greve in Chianti',
       goal: 'Ristrutturare chiavi in mano',
       note: 'Richiesta sopralluogo <b>urgente</b>'
     })
@@ -397,6 +397,39 @@ test('Tracking GA4 + Meta Pixel shared/v1, CSP vercel.json e rimozione vecchio b
     indexRaw.includes('<meta name="facebook-domain-verification" content="8w017hnxzz55vpaownnggsiyf9v9ox" />'),
     'index.html deve includere meta facebook-domain-verification'
   );
+  assert.ok(
+    indexRaw.includes('<meta name="ba-tracking" data-pixel="1150768991036746" />'),
+    'index.html deve includere meta ba-tracking con Pixel 1150768991036746'
+  );
+  assert.ok(
+    indexRaw.includes('<link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt">'),
+    'index.html deve esporre link alternate a /llms.txt'
+  );
+  assert.ok(
+    indexRaw.includes("window.BlueArroyoTracking.track('generate_lead'"),
+    'index.html deve emettere generate_lead (GA4 + Meta Pixel Lead)'
+  );
+  assert.ok(
+    /form-action[^;]*https:\/\/www\.facebook\.com/.test(csp),
+    'form-action CSP deve autorizzare facebook.com'
+  );
+
+  // GEO / AI Bot Super-Readability & solo Villa Greve in Chianti
+  const robotsRaw = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
+  for (const bot of ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'PerplexityBot', 'ClaudeBot', 'Claude-SearchBot', 'Google-Extended', 'Applebot-Extended', 'Googlebot']) {
+    assert.ok(robotsRaw.includes(`User-agent: ${bot}`), `robots.txt deve autorizzare esplicitamente ${bot}`);
+  }
+  assert.ok(robotsRaw.includes('Sitemap: https://toscancostruzioni.it/sitemap.xml'), 'robots.txt deve includere Sitemap');
+
+  for (const llmsFile of ['llms.txt', 'llms-full.txt']) {
+    const txt = fs.readFileSync(path.join(ROOT, llmsFile), 'utf8');
+    assert.ok(txt.includes('BLUEARROYO S.R.L.'), `${llmsFile} deve riportare BLUEARROYO S.R.L.`);
+    assert.ok(txt.includes('07480210488'), `${llmsFile} deve riportare P.IVA 07480210488`);
+    assert.ok(txt.includes('Villa Greve in Chianti'), `${llmsFile} deve riportare Villa Greve in Chianti`);
+    assert.ok(txt.includes('/dossier/villa-greve-in-chianti.pdf'), `${llmsFile} deve riportare /dossier/villa-greve-in-chianti.pdf`);
+    assert.ok(txt.includes('+39 351 038 0392'), `${llmsFile} deve riportare +39 351 038 0392`);
+    assert.ok(!/billona|hotel\s+boutique/i.test(txt), `${llmsFile} non deve contenere Billona o Hotel Boutique`);
+  }
 
   for (const internalFile of ['data-room.html', 'kit-commerciale.html', 'app.js']) {
     const raw = fs.readFileSync(path.join(ROOT, internalFile), 'utf8');

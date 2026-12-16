@@ -112,10 +112,20 @@ function createWebhookHandler(deps = {}) {
       }
       const evObj = event && event.data && event.data.object;
       const evMeta = (evObj && evObj.metadata && typeof evObj.metadata === 'object') ? evObj.metadata : {};
+      const resolvedClientCode = result.clientCode || evMeta.client_code || evMeta.cliente_id || evMeta.investorId || (evObj && evObj.client_reference_id) || '';
+      const isPaidCheckoutEvent = Boolean(
+        evObj &&
+        (
+          event.type === 'checkout.session.async_payment_succeeded' ||
+          (event.type === 'checkout.session.completed' && evObj.payment_status === 'paid')
+        )
+      );
+      const canSendConfirmation = !result.duplicate || typeof store.claimConfirmationEmail === 'function';
       if (
-        !result.duplicate &&
+        canSendConfirmation &&
         !result.ignored &&
-        event.type === 'checkout.session.completed' &&
+        isPaidCheckoutEvent &&
+        resolvedClientCode &&
         evMeta.boxType === 'box_investimento' &&
         (env.RESEND_API_KEY || '').trim()
       ) {

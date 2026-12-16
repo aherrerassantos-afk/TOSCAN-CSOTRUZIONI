@@ -78,16 +78,26 @@ async function callStripeForm(path, method, params, stripeSecretKey, fetchImpl =
   const res = await fetchImpl(url, opts);
   const txt = await res.text().catch(() => '');
   let parsed = null;
+  let jsonInvalid = false;
   try {
     parsed = txt ? JSON.parse(txt) : null;
-  } catch (_) {}
+  } catch (_) {
+    jsonInvalid = true;
+  }
   if (!res || !res.ok) {
     const errMsg = (parsed && parsed.error && parsed.error.message) || `Stripe HTTP ${res && res.status}`;
     const err = new Error(errMsg);
     err.statusCode = res && res.status === 404 ? 404 : 502;
+    err.code = 'STRIPE_UPSTREAM_ERROR';
     throw err;
   }
-  return parsed || {};
+  if (jsonInvalid || !parsed || typeof parsed !== 'object') {
+    const err = new Error('Risposta Stripe non valida (JSON mancante o malformato)');
+    err.statusCode = 502;
+    err.code = 'STRIPE_INVALID_RESPONSE';
+    throw err;
+  }
+  return parsed;
 }
 
 async function ensureStripeCustomer({
@@ -249,7 +259,14 @@ function createPriFundsHandler(deps = {}) {
 
       const action = typeof body.action === 'string' ? body.action.trim().toLowerCase() : '';
 
-      if (action === 'accept_contract' || action === 'bank_transfer_request') {
+      if (
+        action === 'accept_contract' ||
+        action === 'bank_transfer_request' ||
+        action === 'create_checkout' ||
+        action === 'setup_payment_method' ||
+        action === 'payment_portal' ||
+        action === 'confirm_setup_session'
+      ) {
         const rate = checkInvestorMutationRateLimit(clientCode, nowMs);
         if (!rate.allowed) {
           res.setHeader('Retry-After', String(rate.retryAfterSec || 60));
@@ -457,6 +474,12 @@ function createPriFundsHandler(deps = {}) {
           success_url: `${origin}/stato-cantiere?setup_session_id={CHECKOUT_SESSION_ID}`,
           cancel_url: `${origin}/stato-cantiere?setup_cancel=1`
         }, stripeSecretKey, fetchImpl);
+        if (!session || typeof session.url !== 'string' || !session.url) {
+          const urlErr = new Error('URL sessione Stripe mancante nella risposta');
+          urlErr.statusCode = 502;
+          urlErr.code = 'STRIPE_MISSING_URL';
+          throw urlErr;
+        }
 
         return sendJson(res, 200, {
           ok: true,
@@ -487,6 +510,12 @@ function createPriFundsHandler(deps = {}) {
           customer: stripeCustomerId,
           return_url: `${origin}/stato-cantiere`
         }, stripeSecretKey, fetchImpl);
+        if (!portal || typeof portal.url !== 'string' || !portal.url) {
+          const urlErr = new Error('URL portale Stripe mancante nella risposta');
+          urlErr.statusCode = 502;
+          urlErr.code = 'STRIPE_MISSING_URL';
+          throw urlErr;
+        }
         return sendJson(res, 200, {
           ok: true,
           action: 'payment_portal',
@@ -508,7 +537,7 @@ function createPriFundsHandler(deps = {}) {
         if (!proj) {
           return sendJson(res, 400, {
             authenticated: true,
-            error: 'Seleziona uno dei 3 progetti ufficiali Toscan Costruzioni.',
+            error: 'Seleziona il progetto ufficiale Toscan Costruzioni (Villa Greve in Chianti).',
             code: 'INVALID_PROJECT_ID'
           });
         }
@@ -537,7 +566,7 @@ function createPriFundsHandler(deps = {}) {
         if (projState && projState.isSoldOut) {
           return sendJson(res, 409, {
             authenticated: true,
-            error: `Il progetto ${proj.name} risulta SOLD OUT. Puoi investire in un altro progetto aperto.`,
+            error: `Il progetto ${proj.name} risulta SOLD OUT al momento.`,
             code: 'PROJECT_SOLD_OUT'
           });
         }
@@ -637,6 +666,12 @@ function createPriFundsHandler(deps = {}) {
         };
 
         const session = await callStripeForm('/checkout/sessions', 'POST', checkoutParams, stripeSecretKey, fetchImpl);
+        if (!session || typeof session.url !== 'string' || !session.url) {
+          const urlErr = new Error('URL checkout Stripe mancante nella risposta');
+          urlErr.statusCode = 502;
+          urlErr.code = 'STRIPE_MISSING_URL';
+          throw urlErr;
+        }
         return sendJson(res, 200, {
           ok: true,
           action: 'create_checkout',
@@ -653,16 +688,17 @@ function createPriFundsHandler(deps = {}) {
       });
     } catch (err) {
       console.error('[pri-funds] Errore operazione:', err && err.message);
-      const status = (err && Number.isInteger(err.statusCode) && err.statusCode >= 400 && err.statusCode < 600)
-        ? err.statusCode
-        : 500;
+      const isTimeout = Boolean(err && (err.name === 'AbortError' || err.name === 'TimeoutError'));
+      const status = isTimeout
+        ? 504
+        : ((err && Number.isInteger(err.statusCode) && err.statusCode >= 400 && err.statusCode < 600) ? err.statusCode : 500);
       const clientMessage = status < 500 && err && err.message
         ? err.message
-        : 'Errore interno servizio fondi';
+        : (isTimeout ? 'Timeout comunicazione con il servizio pagamenti' : 'Errore interno servizio fondi');
       return sendJson(res, status, {
         authenticated: true,
         error: clientMessage,
-        code: (err && err.code) || 'INTERNAL_ERROR'
+        code: isTimeout ? 'UPSTREAM_TIMEOUT' : ((err && err.code) || 'INTERNAL_ERROR')
       });
     }
   };

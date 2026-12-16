@@ -333,7 +333,7 @@ function createLedgerHandler(deps = {}) {
           if (!proj) {
             return sendJson(res, 400, {
               authenticated: true,
-              error: 'Seleziona uno dei 3 progetti ufficiali Toscan Costruzioni',
+              error: 'Seleziona il progetto ufficiale Toscan Costruzioni (Villa Greve in Chianti)',
               code: 'INVALID_PROJECT_ID'
             });
           }
@@ -413,7 +413,9 @@ function createLedgerHandler(deps = {}) {
                 clientCode: tokenCheck.clientCode,
                 boxId,
                 claimToken: claimRes.claimToken || claimToken
-              }).catch(() => {});
+              }).catch((relErr) => {
+                console.error('[pri-ledger] Errore rilascio lock cashout:', relErr && relErr.message);
+              });
             }
           };
 

@@ -183,9 +183,9 @@ test('cantiere-media: anti-IDOR ignora clientCode in query string e mappa URL al
           projects: [
             {
               id: 'tp_1',
-              projectCode: 'PRJ-FI',
-              title: 'Hotel Boutique Firenze',
-              location: 'Firenze',
+              projectCode: 'PRJ-CHIANTI',
+              title: 'Villa Greve in Chianti',
+              location: 'Greve in Chianti (Chianti)',
               salPhase: 'SAL1_MURARIE_25',
               coverUrl: 'https://abc123.public.blob.vercel-storage.com/secret-cover.jpg',
               coverPhotoId: 'photo_cover_001',
@@ -238,7 +238,7 @@ test('cantiere-media: anti-IDOR ignora clientCode in query string e mappa URL al
   assert.equal(body.authenticated, true);
   assert.equal(body.clientCode, 'CLI-REAL-42');
   assert.equal(body.projects.length, 1);
-  assert.equal(body.projects[0].projectCode, 'PRJ-FI');
+  assert.equal(body.projects[0].projectCode, 'PRJ-CHIANTI');
   assert.equal(body.projects[0].coverUrl, '/api/cantiere-media?photoId=photo_cover_001');
   assert.equal(body.projects[0].photos.length, 1);
   assert.equal(body.projects[0].photos[0].url, '/api/cantiere-media?photoId=photo_sal1_001');

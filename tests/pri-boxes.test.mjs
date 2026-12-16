@@ -48,18 +48,20 @@ function buildStripeSig(rawBody, secret, timestampSec) {
   return `t=${timestampSec},v1=${sig}`;
 }
 
-test('Catalogo esclusivo: soli 3 progetti veridici dai PDF e ROI 15% - 20%', () => {
+test('Catalogo esclusivo: 1 progetto veridico da PDF (Villa Greve in Chianti) e ROI 15% - 20%', () => {
   const projs = projectsLib.getVerifiedProjects();
-  assert.equal(projs.length, 3);
+  assert.equal(projs.length, 1);
   assert.deepEqual(
     projs.map(p => p.name),
-    ['Villa Greve in Chianti', 'Via della Billona', 'Hotel Boutique Firenze']
+    ['Villa Greve in Chianti']
   );
   for (const p of projs) {
     assert.equal(p.roiMinPct, 15);
     assert.equal(p.roiMaxPct, 20);
     assert.equal(p.roiLabel, '15% – 20% ROI annuale');
   }
+  assert.equal(projectsLib.getVerifiedProjectById('via-della-billona-lucca'), null);
+  assert.equal(projectsLib.getVerifiedProjectById('hotel-boutique-firenze'), null);
   assert.equal(projectsLib.getVerifiedProjectById('villa-claudia'), null);
   assert.equal(projectsLib.getVerifiedProjectById('santa-croce'), null);
 });
@@ -89,7 +91,7 @@ test('Calcolo esatto +12 mesi e validazione IBAN MOD-97', () => {
   assert.equal(badLen.ok, false);
 });
 
-test('Box Investimento: 1 Box = 1 bonifico, maturazione, Reinvesti nei 3 progetti, Incassa con email completa admin, anti-IDOR, fail-closed e anti doppio-incasso', async () => {
+test('Box Investimento: 1 Box = 1 bonifico, maturazione, Reinvesti nel progetto ufficiale, Incassa con email completa admin, anti-IDOR, fail-closed e anti doppio-incasso', async () => {
   const closedMs = Date.UTC(2025, 0, 13, 10, 0, 0); // 13 gennaio 2025
   const beforeReopenMs = Date.UTC(2026, 0, 12, 23, 59, 0); // 12 gennaio 2026 (ancora MATURING)
   const afterReopenMs = Date.UTC(2026, 0, 13, 10, 0, 1); // 13 gennaio 2026 (+12 mesi -> REOPENED)
@@ -138,7 +140,7 @@ test('Box Investimento: 1 Box = 1 bonifico, maturazione, Reinvesti nei 3 progett
   // Aggiungiamo una seconda Box su CLI-A per testare separatamente Reinvesti e Incassa
   const boxCashout = await store.upsertBox('CLI-A', {
     boxId: 'BOX-BON-2',
-    projectId: 'via-della-billona-lucca',
+    projectId: 'villa-greve-chianti',
     capitalCents: 1000000, // 10.000,00 EUR
     roiAnnualPercent: 18,
     paymentTrace: 'CRO-99112233',
@@ -182,7 +184,7 @@ test('Box Investimento: 1 Box = 1 bonifico, maturazione, Reinvesti nei 3 progett
   const resEarly = makeRes();
   await handler(makeReq({
     headers: { authorization: `Bearer ${tokenA}` },
-    bodyObj: { action: 'reinvest', boxId: 'BOX-BON-2', targetProjectId: 'hotel-boutique-firenze' }
+    bodyObj: { action: 'reinvest', boxId: 'BOX-BON-2', targetProjectId: 'villa-greve-chianti' }
   }), resEarly);
   assert.equal(resEarly.statusCode, 409);
   assert.equal(resEarly.json().code, 'BOX_NOT_REOPENED_YET');
@@ -193,7 +195,7 @@ test('Box Investimento: 1 Box = 1 bonifico, maturazione, Reinvesti nei 3 progett
   await handler(makeReq({ method: 'GET', headers: { authorization: `Bearer ${tokenA}` } }), getRes);
   assert.equal(getRes.statusCode, 200);
   const getJson = getRes.json();
-  assert.equal(getJson.verifiedProjects.length, 3);
+  assert.equal(getJson.verifiedProjects.length, 1);
   assert.equal(getJson.investmentBoxes.length, 2);
   const b1 = getJson.investmentBoxes.find(b => b.paymentTrace === 'CRO-88441122');
   const b2 = getJson.investmentBoxes.find(b => b.boxId === 'BOX-BON-2');
@@ -213,11 +215,11 @@ test('Box Investimento: 1 Box = 1 bonifico, maturazione, Reinvesti nei 3 progett
   const resCsrf = makeRes();
   await handler(makeReq({
     headers: { authorization: `Bearer ${tokenA}`, origin: 'https://evil.example', host: 'toscancostruzioni.it' },
-    bodyObj: { action: 'reinvest', boxId: b1.boxId, targetProjectId: 'hotel-boutique-firenze' }
+    bodyObj: { action: 'reinvest', boxId: b1.boxId, targetProjectId: 'villa-greve-chianti' }
   }), resCsrf);
   assert.equal(resCsrf.statusCode, 403);
 
-  // Reinvesti rifiuta progetto finto non presente tra i 3 ufficiali
+  // Reinvesti rifiuta progetto finto o dismesso non presente nel catalogo ufficiale
   const resFakeProj = makeRes();
   await handler(makeReq({
     headers: { authorization: `Bearer ${tokenA}` },
@@ -226,17 +228,17 @@ test('Box Investimento: 1 Box = 1 bonifico, maturazione, Reinvesti nei 3 progett
   assert.equal(resFakeProj.statusCode, 400);
   assert.equal(resFakeProj.json().code, 'INVALID_PROJECT_ID');
 
-  // Reinvesti su uno dei 3 progetti ufficiali (Hotel Boutique Firenze) -> crea nuova Box +12 mesi
+  // Reinvesti sul progetto ufficiale (Villa Greve in Chianti) -> crea nuova Box +12 mesi
   const resReinvest = makeRes();
   await handler(makeReq({
     headers: { authorization: `Bearer ${tokenA}` },
-    bodyObj: { action: 'reinvest', boxId: b1.boxId, targetProjectId: 'hotel-boutique-firenze' }
+    bodyObj: { action: 'reinvest', boxId: b1.boxId, targetProjectId: 'villa-greve-chianti' }
   }), resReinvest);
   assert.equal(resReinvest.statusCode, 200);
   const reinvJson = resReinvest.json();
   assert.equal(reinvJson.ok, true);
-  assert.equal(reinvJson.newBox.projectId, 'hotel-boutique-firenze');
-  assert.equal(reinvJson.newBox.projectName, 'Hotel Boutique Firenze');
+  assert.equal(reinvJson.newBox.projectId, 'villa-greve-chianti');
+  assert.equal(reinvJson.newBox.projectName, 'Villa Greve in Chianti');
   assert.equal(reinvJson.newBox.status, 'MATURING');
   assert.equal(reinvJson.newBox.capitalCents, 2000000);
   assert.equal(reinvJson.newBox.reopenAt, '2027-01-13T10:00:01.000Z');
@@ -299,7 +301,7 @@ test('Box Investimento: 1 Box = 1 bonifico, maturazione, Reinvesti nei 3 progett
   assert.match(emailSent.text, /Elena Bianchi/);
   assert.match(emailSent.text, new RegExp(makeValidTestIban()));
   assert.match(emailSent.text, /BOX-BON-2/);
-  assert.match(emailSent.text, /Via della Billona/);
+  assert.match(emailSent.text, /Villa Greve in Chianti/);
   assert.match(emailSent.text, /Bonifico SEPA CRO-99112233/);
   assert.match(emailSent.text, /CRO-99112233/);
   assert.match(emailSent.text, /18%/);
@@ -478,7 +480,7 @@ test('SupabaseStore pri_investment_boxes: persistenza, atomic CAS anti doppio-in
 
   // Cross-client collision su boxId esistente -> fail 409
   await assert.rejects(
-    () => sb.upsertBox('CLI-OTHER', { boxId, projectId: 'hotel-boutique-firenze', capitalCents: 100000 }),
+    () => sb.upsertBox('CLI-OTHER', { boxId, projectId: 'villa-greve-chianti', capitalCents: 100000 }),
     (err) => err && err.statusCode === 409
   );
 
@@ -567,7 +569,7 @@ test('SupabaseStore pri_investment_boxes: persistenza, atomic CAS anti doppio-in
   const boxReinvId = 'BOX-SB-REINV-1';
   await sb.upsertBox('CLI-SB', {
     boxId: boxReinvId,
-    projectId: 'via-della-billona-lucca',
+    projectId: 'villa-greve-chianti',
     capitalCents: 1000000,
     roiAnnualPercent: 16,
     paymentTrace: 'CRO-SB-REINV',
@@ -578,7 +580,7 @@ test('SupabaseStore pri_investment_boxes: persistenza, atomic CAS anti doppio-in
   await assert.rejects(() => sb.reinvestBox({
     clientCode: 'CLI-SB',
     boxId: boxReinvId,
-    targetProjectId: 'hotel-boutique-firenze',
+    targetProjectId: 'villa-greve-chianti',
     nowDate: nowAfter
   }));
   const rolledBack = await sb.getClientBox('CLI-SB', boxReinvId, nowAfter);
@@ -603,7 +605,7 @@ test('SupabaseStore pri_investment_boxes: persistenza, atomic CAS anti doppio-in
   const lockExpiryBoxId = 'BOX-SB-TTL-1';
   await sb.upsertBox('CLI-SB', {
     boxId: lockExpiryBoxId,
-    projectId: 'hotel-boutique-firenze',
+    projectId: 'villa-greve-chianti',
     capitalCents: 1000000,
     roiAnnualPercent: 18,
     paymentTrace: 'CRO-SB-TTL',
@@ -657,7 +659,7 @@ test('SupabaseStore pri_investment_boxes: persistenza, atomic CAS anti doppio-in
         id: 'pi_custom_box_1',
         amount_received: 1000000,
         currency: 'eur',
-        metadata: { client_code: 'CLI-SB', project_id: 'via-della-billona-lucca' }
+        metadata: { client_code: 'CLI-SB', project_id: 'villa-greve-chianti' }
       }
     }
   };
@@ -685,7 +687,7 @@ test('SupabaseStore pri_investment_boxes: persistenza, atomic CAS anti doppio-in
 
   await sb.upsertBox('CLI-SB', {
     boxId: 'BOX-CUSTOM-SOURCE-1',
-    projectId: 'via-della-billona-lucca',
+    projectId: 'villa-greve-chianti',
     capitalCents: 1000000,
     roiAnnualPercent: 20,
     paymentTrace: 'CRO-CUSTOM-1',
@@ -747,7 +749,7 @@ test('Red Team edge cases: rimborso dopo Reinvesti riduce Box figlia, FileLedger
   const reinv = await store.reinvestBox({
     clientCode: 'CLI-CHAIN',
     boxId: parentId,
-    targetProjectId: 'hotel-boutique-firenze',
+    targetProjectId: 'villa-greve-chianti',
     nowDate: new Date(t1)
   });
   assert.equal(reinv.ok, true);

@@ -51,21 +51,21 @@ function makeToken(clientCode, ttlSec = 3600) {
   return ledgerLib.signClientToken(clientCode, TOKEN_SECRET, ttlSec, NOW_MS);
 }
 
-test('3 dossier PDF reali: catalogo ufficiale e rewrite puliti in vercel.json', () => {
+test('1 dossier PDF reale (Villa Greve in Chianti): catalogo ufficiale e rewrite pulito in vercel.json', () => {
   const projs = projectsLib.getVerifiedProjects();
-  assert.equal(projs.length, 3);
+  assert.equal(projs.length, 1);
   assert.deepEqual(
     projs.map(p => p.dossierUrl),
-    [
-      '/dossier/villa-greve-in-chianti.pdf',
-      '/dossier/via-della-billona-lucca.pdf',
-      '/dossier/hotel-boutique-firenze.pdf'
-    ]
+    ['/dossier/villa-greve-in-chianti.pdf']
   );
+  assert.equal(projectsLib.getVerifiedProjectById('via-della-billona-lucca'), null);
+  assert.equal(projectsLib.getVerifiedProjectById('hotel-boutique-firenze'), null);
 
   const vcPath = path.resolve(process.cwd(), 'vercel.json');
   const vc = JSON.parse(fs.readFileSync(vcPath, 'utf8'));
   const rewrites = new Map((vc.rewrites || []).map(r => [r.source, r.destination]));
+  assert.equal(rewrites.has('/dossier/via-della-billona-lucca.pdf'), false);
+  assert.equal(rewrites.has('/dossier/hotel-boutique-firenze.pdf'), false);
   for (const p of projs) {
     const dest = rewrites.get(p.dossierUrl);
     assert.ok(dest && dest.startsWith('https://kfz8o2drcyghstil.public.blob.vercel-storage.com/dossier/'));
@@ -415,11 +415,11 @@ test('Contratto obbligatorio al 1o investimento (400 CONTRACT_REQUIRED), PDF %PD
   const resBankOk = makeRes();
   await fundsHandler(makeReq({
     headers: { authorization: `Bearer ${token}` },
-    bodyObj: { action: 'bank_transfer_request', projectId: 'via-della-billona-lucca', amountEur: 5000 }
+    bodyObj: { action: 'bank_transfer_request', projectId: 'villa-greve-chianti', amountEur: 5000 }
   }), resBankOk);
   assert.equal(resBankOk.statusCode, 200);
   assert.equal(bankEmails.length, 1);
-  assert.equal(bankEmails[0].project.projectId, 'via-della-billona-lucca');
+  assert.equal(bankEmails[0].project.projectId, 'villa-greve-chianti');
   assert.equal(bankEmails[0].amountEur, 5000);
 
   // 8) Verifica session_id via GET /api/pri-ledger -> registra Box +12 mesi e invia conferma
@@ -533,7 +533,7 @@ test('Acquisti illimitati su progetto aperto + SOLD OUT automatico al raggiungim
     nowMs: () => NOW_MS
   });
 
-  // Default: tutti i 3 progetti sono illimitati (fundingCapEur: null, isSoldOut: false) -> acquisti multipli consentiti
+  // Default: Villa Greve in Chianti è illimitato (fundingCapEur: null, isSoldOut: false) -> acquisti multipli consentiti
   for (let i = 0; i < 3; i++) {
     const r = makeRes();
     await handler(makeReq({
@@ -590,7 +590,7 @@ test('Acquisti illimitati su progetto aperto + SOLD OUT automatico al raggiungim
   // Reinvestimento su progetto SOLD OUT -> bloccato 409 PROJECT_SOLD_OUT
   await store.upsertBox('CLI-OPEN', {
     boxId: 'BOX-REOPENED-CAP',
-    projectId: 'via-della-billona-lucca',
+    projectId: 'villa-greve-chianti',
     capitalCents: 400000,
     status: 'REOPENED',
     closedAt: '2025-01-01T10:00:00.000Z',
@@ -606,26 +606,25 @@ test('Acquisti illimitati su progetto aperto + SOLD OUT automatico al raggiungim
   assert.equal(rReinvestSoldOut.status, 409);
   assert.equal(rReinvestSoldOut.code, 'PROJECT_SOLD_OUT');
 
-  // Tetto parziale su Via della Billona (tetto 5000, raccolto 0 -> 6000 bloccato 409 PROJECT_CAP_EXCEEDED)
+  // Tetto parziale su Villa Greve (raccolto 19.000 -> tetto 25.000 -> +7.000 bloccato 409 PROJECT_CAP_EXCEEDED, +5.000 ok)
   await handler(makeReq({
     headers: { authorization: `Bearer ${adminToken}` },
-    bodyObj: { action: 'admin_update_project', projectId: 'via-della-billona-lucca', fundingCapEur: 10000, manualSoldOut: false }
+    bodyObj: { action: 'admin_update_project', projectId: 'villa-greve-chianti', fundingCapEur: 25000, manualSoldOut: false }
   }), makeRes());
   const rCapExceeded = makeRes();
   await handler(makeReq({
     headers: { authorization: `Bearer ${clientToken}` },
-    bodyObj: { action: 'create_checkout', projectId: 'via-della-billona-lucca', amountEur: 11000 }
+    bodyObj: { action: 'create_checkout', projectId: 'villa-greve-chianti', amountEur: 7000 }
   }), rCapExceeded);
   assert.equal(rCapExceeded.statusCode, 409);
   assert.equal(rCapExceeded.json().code, 'PROJECT_CAP_EXCEEDED');
 
-  // Gli altri 2 progetti restano aperti e investibili al 100% entro tetto (4000 + 5000 <= 10000)
-  const rBillona = makeRes();
+  const rChiantiOk = makeRes();
   await handler(makeReq({
     headers: { authorization: `Bearer ${clientToken}` },
-    bodyObj: { action: 'create_checkout', projectId: 'via-della-billona-lucca', amountEur: 5000 }
-  }), rBillona);
-  assert.equal(rBillona.statusCode, 200);
+    bodyObj: { action: 'create_checkout', projectId: 'villa-greve-chianti', amountEur: 5000 }
+  }), rChiantiOk);
+  assert.equal(rChiantiOk.statusCode, 200);
 
   // Admin azzera il tetto (illimitato) -> Villa Greve torna subito aperta
   const rAdminReset = makeRes();
@@ -641,8 +640,8 @@ test('SupabaseStore e cantiere-media payload guard: contract/stripe/projectConfi
   const sbState = {
     clients: [{ client_code: 'CLI-SB-1', client_name: 'Sofia Neri', email: 'login@sofia.it', total_budget_cents: 0, total_portfolio_cents: 0 }],
     projects: [],
-    txs: [{ tx_key: 'pi:pi_sb_1', client_code: 'CLI-SB-1', project_id: 'hotel-boutique-firenze', project_name: 'Hotel Boutique Firenze', currency: 'eur', gross_cents: 500000, refunded_cents: 0, occurred_at: '2026-10-01T10:00:00.000Z', confirmation_email_sent_at: null }],
-    boxes: [{ box_id: 'BOX-SB-1', client_code: 'CLI-SB-1', project_id: 'hotel-boutique-firenze', capital_cents: 500000, status: 'MATURING', closed_at: '2026-10-01T10:00:00.000Z', reopen_at: '2027-10-01T10:00:00.000Z', payment_trace: 'pi_sb_1', source_tx_key: 'pi:pi_sb_1' }],
+    txs: [{ tx_key: 'pi:pi_sb_1', client_code: 'CLI-SB-1', project_id: 'villa-greve-chianti', project_name: 'Villa Greve in Chianti', currency: 'eur', gross_cents: 500000, refunded_cents: 0, occurred_at: '2026-10-01T10:00:00.000Z', confirmation_email_sent_at: null }],
+    boxes: [{ box_id: 'BOX-SB-1', client_code: 'CLI-SB-1', project_id: 'villa-greve-chianti', capital_cents: 500000, status: 'MATURING', closed_at: '2026-10-01T10:00:00.000Z', reopen_at: '2027-10-01T10:00:00.000Z', payment_trace: 'pi_sb_1', source_tx_key: 'pi:pi_sb_1' }],
     configs: [],
     failConfigsQuery: false
   };
@@ -706,13 +705,13 @@ test('SupabaseStore e cantiere-media payload guard: contract/stripe/projectConfi
     // Login email originale preservata!
     assert.equal(sbState.clients[0].email, 'login@sofia.it');
 
-    const cfgUp = await sbStore.updateProjectFundingConfig('hotel-boutique-firenze', { fundingCapEur: 5000, manualSoldOut: false });
+    const cfgUp = await sbStore.updateProjectFundingConfig('villa-greve-chianti', { fundingCapEur: 5000, manualSoldOut: false });
     assert.equal(cfgUp.ok, true);
     assert.equal(cfgUp.project.isSoldOut, true);
 
     const summary = await sbStore.getClientSummary('CLI-SB-1');
     assert.equal(summary.investorProfile.contract.accepted, true);
-    assert.equal(summary.verifiedProjects.find(p => p.projectId === 'hotel-boutique-firenze').isSoldOut, true);
+    assert.equal(summary.verifiedProjects.find(p => p.projectId === 'villa-greve-chianti').isSoldOut, true);
 
     // claimConfirmationEmail deve matchare tx_key='pi:pi_sb_1' anche con chiave grezza 'pi_sb_1' e bloccare la seconda chiamata
     const c1 = await sbStore.claimConfirmationEmail(['pi_sb_1', 'cs_sb_1'], '2026-12-14T15:10:00.000Z');
@@ -790,4 +789,116 @@ test('cantiere-media usa TOSCAN_CANTIERE_SYNC_SECRET verso SmartsBookings e rest
   assert.equal(res.statusCode, 200);
   assert.deepEqual(res.json().projects, []);
   assert.equal(seenAuth[0], 'toscan_dedicated_sync_secret_2026');
+});
+
+test('Red Team regression guard: retry di checkout.session.completed unpaid non invia mail, Stripe 200 HTML -> 502 STRIPE_INVALID_RESPONSE e PDF NFKD', async () => {
+  // 1) stripe-webhook: retry su checkout.session.completed unpaid non deve bruciare claim né inviare mail
+  const store = ledgerLib.createMemoryLedgerStore();
+  await store.upsertClient('CLI-SEPA', { clientName: 'Marco Verdi', email: 'marco@verdi.it' });
+  const whSecret = 'whsec_test_sepa_retry_2026';
+  const sentUrls = [];
+  const wh = createWebhookHandler({
+    store,
+    env: {
+      STRIPE_WEBHOOK_SECRET: whSecret,
+      RESEND_API_KEY: 're_test_sepa_key',
+      EMAIL_FROM: 'Toscan Costruzioni <noreply@bluearroyo.it>'
+    },
+    nowSeconds: () => Math.floor(NOW_MS / 1000),
+    fetchImpl: async (url) => {
+      sentUrls.push(String(url));
+      return new Response(JSON.stringify({ id: 'em_sepa_1' }), { status: 201 });
+    }
+  });
+  const unpaidEvt = JSON.stringify({
+    id: 'evt_sepa_unpaid_1',
+    type: 'checkout.session.completed',
+    created: Math.floor(NOW_MS / 1000),
+    data: {
+      object: {
+        id: 'cs_sepa_1',
+        payment_status: 'unpaid',
+        payment_intent: 'pi_sepa_1',
+        amount_total: 500000,
+        currency: 'eur',
+        metadata: {
+          client_code: 'CLI-SEPA',
+          project_id: 'villa-greve-chianti',
+          project_name: 'Villa Greve in Chianti',
+          boxType: 'box_investimento'
+        }
+      }
+    }
+  });
+  const sig = `t=${Math.floor(NOW_MS / 1000)},v1=${crypto.createHmac('sha256', whSecret).update(`${Math.floor(NOW_MS / 1000)}.${unpaidEvt}`).digest('hex')}`;
+  for (let i = 0; i < 2; i++) {
+    const r = makeRes();
+    const req = makeReq({ method: 'POST', url: '/api/stripe-webhook', headers: { 'stripe-signature': sig } });
+    req.rawBody = unpaidEvt;
+    await wh(req, r);
+    assert.equal(r.statusCode, 200);
+  }
+  assert.equal(sentUrls.length, 0, 'Retry su checkout.session.completed unpaid non deve mai inviare email');
+
+  // Quando arriva checkout.session.async_payment_succeeded, l'email di conferma parte correttamente
+  const asyncPaidEvt = JSON.stringify({
+    id: 'evt_sepa_paid_1',
+    type: 'checkout.session.async_payment_succeeded',
+    created: Math.floor(NOW_MS / 1000) + 10,
+    data: {
+      object: {
+        id: 'cs_sepa_1',
+        payment_status: 'paid',
+        payment_intent: 'pi_sepa_1',
+        amount_total: 500000,
+        currency: 'eur',
+        metadata: {
+          client_code: 'CLI-SEPA',
+          project_id: 'villa-greve-chianti',
+          project_name: 'Villa Greve in Chianti',
+          boxType: 'box_investimento'
+        }
+      }
+    }
+  });
+  const sigPaid = `t=${Math.floor(NOW_MS / 1000)},v1=${crypto.createHmac('sha256', whSecret).update(`${Math.floor(NOW_MS / 1000)}.${asyncPaidEvt}`).digest('hex')}`;
+  const rPaid = makeRes();
+  const reqPaid = makeReq({ method: 'POST', url: '/api/stripe-webhook', headers: { 'stripe-signature': sigPaid } });
+  reqPaid.rawBody = asyncPaidEvt;
+  await wh(reqPaid, rPaid);
+  assert.equal(rPaid.statusCode, 200);
+  assert.equal(sentUrls.length, 1);
+
+  // 2) pri-funds: risposta Stripe 200 HTML non-JSON -> 502 STRIPE_INVALID_RESPONSE
+  await store.acceptInvestorContract('CLI-SEPA', {
+    contractVersion: contractLib.CONTRACT_VERSION,
+    acceptedAt: new Date(NOW_MS).toISOString(),
+    acceptedIp: '203.0.113.10',
+    contractHash: 'a'.repeat(64),
+    acceptedByName: 'Łukasz Żółć',
+    acceptedByEmail: 'marco@verdi.it'
+  });
+  const fundsHtmlHandler = createPriFundsHandler({
+    env: { PRI_CLIENT_TOKEN_SECRET: TOKEN_SECRET, STRIPE_SECRET_KEY: 'sk_test_mock' },
+    store,
+    nowMs: () => NOW_MS,
+    fetchImpl: async () => new Response('<html>Bad Proxy</html>', { status: 200, headers: { 'content-type': 'text/html' } })
+  });
+  const rBadStripe = makeRes();
+  await fundsHtmlHandler(makeReq({
+    headers: { authorization: `Bearer ${makeToken('CLI-SEPA')}` },
+    bodyObj: { action: 'create_checkout', projectId: 'villa-greve-chianti', amountEur: 5000 }
+  }), rBadStripe);
+  assert.equal(rBadStripe.statusCode, 502);
+  assert.equal(rBadStripe.json().code, 'STRIPE_INVALID_RESPONSE');
+
+  // 3) Contratto PDF: traslitterazione diacritici internazionali (Łukasz Żółć -> Lukasz Z\363lc in WinAnsi)
+  const pdfBuf = contractLib.buildSignedContractPdfBuffer({
+    clientCode: 'CLI-SEPA',
+    acceptedByName: 'Łukasz Żółć',
+    acceptedByEmail: 'marco@verdi.it',
+    acceptedAt: new Date(NOW_MS).toISOString(),
+    contractHash: 'a'.repeat(64)
+  });
+  assert.ok(pdfBuf.toString('latin1').includes('Lukasz Z\\363lc'));
 });

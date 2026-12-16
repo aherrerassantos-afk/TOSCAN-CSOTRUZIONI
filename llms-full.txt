@@ -1,7 +1,7 @@
 # Toscan Costruzioni — Mappa Completa "Dove clicco?" & Guida Click-by-Click (llms-full.txt)
 # Standard: https://llmstxt.org
 # Dominio Ufficiale: https://toscancostruzioni.it
-# Updated: 2026-12-11
+# Updated: 2026-12-16
 
 > Documento operativo pubblico per visitatori, proprietari di immobili, albergatori, partner tecnici e assistenti AI che analizzano screenshot o guidano un utente sul sito https://toscancostruzioni.it.
 > Contiene esclusivamente rotte pubbliche verificabili, etichette UI reali dei pulsanti e dei menu pubblici, percorsi click-by-click e dati societari ufficiali.
@@ -18,6 +18,7 @@
 - **Capitale Sociale:** € 50.000,00 i.v.
 - **Telefono / WhatsApp:** +39 351 038 0392
 - **Email Pubbliche:** toscancostruzioni@bluearroyo.it · admin@bluearroyo.it
+- **Progetto Ufficiale Unico:** Villa Greve in Chianti — tenuta rurale storica nel Chianti trasformata in destinazione ricettiva boutique (camere d'hotel, suite, serviced apartments, ristorante, spa, jacuzzi, piscina, scuderia ed esperienza winery) · Dossier PDF ufficiale: `https://toscancostruzioni.it/dossier/villa-greve-in-chianti.pdf` · Box Investimento `+12 mesi` (`15% – 20% ROI annuale` indicativo) · Contatto commerciale: `+39 351 038 0392`
 - **Guida Interattiva Web:** https://toscancostruzioni.it/guida
 
 ---
@@ -83,12 +84,12 @@ Quando un utente mostra uno screenshot di `toscancostruzioni.it` e chiede "Dove 
   5. Inserisci nome e telefono, spunta la privacy e clicca `Prepara la richiesta` -> `Invia via email` o `WhatsApp`.
 - **Passi da `/blog`:** Apri `https://toscancostruzioni.it/blog`, scorri ai riquadri `Prenota Call Geometra` / `Prenota Call Banche` / `Prenota Call Admin` / `Prenota Call Pre-Sales` oppure alla sezione di prenotazione `#prenota-step-a`.
 
-### Flusso 4 — Consultare i 3 Progetti Ufficiali e lo Slider Prima/Dopo
+### Flusso 4 — Consultare il Progetto Ufficiale e lo Slider Prima/Dopo
 - **Dove sei:** `https://toscancostruzioni.it/#progetti`
 - **Passi:**
   1. In Homepage clicca `Progetti` nel menu (o `Guarda i lavori e il prima/dopo` nell'Hero).
-  2. Clicca una delle 3 schede ufficiali (`Villa Greve in Chianti`, `Via della Billona` a Lucca, `Hotel Boutique Firenze`, rendimento dichiarato `15% – 20% ROI annuale`) per leggere i dettagli nella finestra modale.
-  3. Subito sotto, nella sezione **06 · Prima e dopo** (`#prima-dopo`), seleziona una scheda (`Villa Greve in Chianti`, `Via della Billona · Lucca`, `Hotel Boutique Firenze`) e trascina il cursore centrale.
+  2. Clicca la scheda ufficiale (`Villa Greve in Chianti`, rendimento dichiarato `15% – 20% ROI annuale`) per leggere i dettagli nella finestra modale.
+  3. Subito sotto, nella sezione **06 · Prima e dopo** (`#prima-dopo`), consulta la scheda `Villa Greve in Chianti` e trascina il cursore centrale.
 
 ### Flusso 5 — Clausole Contrattuali 5 SAL e Programma Partner
 - **Clausole contrattuali (`/`)**: Nella Homepage, sezione `#come-lavoriamo`, clicca `Leggi le clausole del contratto tipo` per aprire il riepilogo di appalto a corpo art. 1655 c.c., Percorso a 5 SAL, penale di `150 €/giorno` (max 5%), DURC/Cassa Edile, Polizza CAR/RC e Garanzia Decennale art. 1669 c.c., oppure apri `/preventivo-tipo` per la distinta voci in PDF.
@@ -107,7 +108,7 @@ Quando un utente mostra uno screenshot di `toscancostruzioni.it` e chiede "Dove 
 1. `https://toscancostruzioni.it/` — Homepage (IT)
 2. `https://toscancostruzioni.it/guida` — Guida interattiva "Dove clicco?" (IT / EN)
 3. `https://toscancostruzioni.it/preventivo-tipo` — Preventivo Standard PDF e Distinta Voci
-4. `https://toscancostruzioni.it/#progetti` — I 3 Progetti Ufficiali (Villa Greve in Chianti, Via della Billona, Hotel Boutique Firenze · 15%–20% ROI annuale)
+4. `https://toscancostruzioni.it/#progetti` — Il Progetto Ufficiale (Villa Greve in Chianti · 15%–20% ROI annuale)
 5. `https://toscancostruzioni.it/blog` — Journal & Guida Edilizia (Lun/Mer/Ven) e Step 1–5
 6. `https://toscancostruzioni.it/partner` — Programma Partner (Architetti, Agenzie, Property Manager)
 7. `https://toscancostruzioni.it/tuscany-renovation-contractor.html` — English Home
